@@ -14,6 +14,8 @@
     composes: py-2.5 from global;
     composes: text-colorDefault from global;
     min-height: 2.125rem;
+    font-weight: 100;
+    color: #515151;
 }
 
 .input {

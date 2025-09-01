@@ -1,7 +1,12 @@
 .input {
     composes: input from '../Field/field.module.css';
-
     composes: disabled_text-subtle from global;
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: var(--loew-medium-500);
+    font-family: var(--loew-medium);
+    color: hsl(var(--spanish-gray));
+    background-color: rgb(223, 223, 223);
 }
 
 .input_error {

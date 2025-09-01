@@ -1,44 +1,39 @@
 .root {
     composes: auto-cols-fr from global;
     composes: bg-header from global;
-    composes: border-b from global;
-    composes: border-subtle from global;
     composes: grid from global;
     composes: h-auto from global;
     composes: justify-center from global;
-    composes: px-4 from global;
     composes: top-0 from global;
     composes: sticky from global;
     composes: w-full from global;
     composes: z-header from global;
-
-    composes: lg_px-8 from global;
+    z-index: 200;
 }
 
+.switchersContainer {
+    composes: hidden from global;
+    composes: w-full from global;
+    background-color: hsl(var(--onyx));
+}
 .switchers {
-    composes: auto-cols-max from global;
     composes: grid from global;
     composes: grid-flow-col from global;
-    composes: justify-end from global;
     composes: max-w-site from global;
     composes: mx-auto from global;
     composes: relative from global;
     composes: w-full from global;
     composes: z-menu from global;
-}
-
-.switchersContainer {
-    composes: bg-gray-100 from global;
-    composes: hidden from global;
     composes: px-8 from global;
-    composes: w-full from global;
 }
 
 /* Large screen styles */
 .switchersContainer {
     composes: sm_block from global;
 }
-
+:global .scrolling {
+    font-weight: 400;
+}
 .open {
     composes: root;
 }
@@ -46,13 +41,21 @@
 .closed {
     composes: root;
 }
-
+:global .scrolled {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.toolbarContainer {
+    composes: w-full from global;
+}
 .toolbar {
     composes: border-0 from global;
     composes: content-center from global;
     composes: gap-x-4 from global;
+    composes: px-4 from global;
     composes: grid from global;
-    composes: grid-cols-3 from global;
+
     composes: grid-rows-header from global;
     composes: h-14 from global;
     composes: items-center from global;
@@ -62,8 +65,12 @@
     composes: z-header from global;
 
     composes: lg_h-20 from global;
-    composes: lg_gap-x-8 from global;
     composes: lg_grid-cols-12 from global;
+    composes: lg_px-8 from global;
+}
+
+.toolbar.isCheckoutPage {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
 }
 
 .logo {
@@ -87,8 +94,13 @@
     composes: lg_col-end-3 from global;
     composes: lg_col-start-1 from global;
     composes: lg_justify-self-start from global;
-    composes: lg_mr-8 from global;
     composes: lg_row-start-1 from global;
+}
+
+.searchWrapper {
+    display: flex;
+    grid-column-start: 3;
+    grid-column-end: 11;
 }
 
 .secondaryActions {
@@ -101,8 +113,40 @@
     composes: w-max from global;
 
     composes: lg_col-end-13 from global;
-    composes: lg_col-start-10 from global;
+    /* composes: lg_col-start-10 from global; */
     composes: lg_gap-x-4 from global;
+    grid-column-start: 11;
+}
+.secondaryActions .comparison {
+    text-decoration: none !important;
+}
+
+.comparison {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    row-gap: 5px;
+    position: relative;
+}
+
+.comparison > span:nth-of-type(2) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    width: 17px;
+    height: 17px;
+    background-color: hsl(var(--international-orange));
+    color: hsl(var(--white));
+    font-size: 13px;
+    font-family: var(--loew-bold);
+    font-weight: var(--loew-bold-700);
 }
 
 .searchFallback {
@@ -169,5 +213,46 @@
     }
     40% {
         box-shadow: 0 var(--dot-size) 0 0;
+    }
+}
+
+.megaMenuContainer {
+    composes: w-full from global;
+    position: relative;
+    border-block: 1px solid hsl(var(--cultured));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.megaMenuContainer.categoriesPage {
+    display: none;
+}
+
+.megaMenuWrapper {
+    display: flex;
+    column-gap: 17px;
+    align-items: center;
+    composes: px-4 from global;
+    padding-block: 15px;
+    border-block: 1px solid hsl(var(--cultured));
+    font-size: 16px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    color: hsl(var(--dark-liver));
+    overflow-x: scroll;
+
+    composes: lg_px-8 from global;
+}
+
+@media (max-width: 992px) {
+    .root {
+        z-index: 10;
+    }
+    .toolbar,
+    .toolbar.isCheckoutPage {
+        grid-template-columns: auto 1fr auto;
+    }
+    .megaMenuContainer > nav > button {
+        display: none;
     }
 }

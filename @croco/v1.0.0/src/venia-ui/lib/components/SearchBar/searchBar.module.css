@@ -28,8 +28,6 @@
     composes: inline-flex from global;
     composes: items-center from global;
     composes: justify-center from global;
-    composes: max-w-[24rem] from global;
-    composes: pb-xs from global;
     composes: relative from global;
     composes: w-full from global;
 }
@@ -43,4 +41,26 @@
     composes: grid from global;
     /* composes: relative from global; */
     composes: z-menu from global;
+}
+.search > span:nth-child(1) > span:nth-child(3) {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .search > span:nth-child(1) > span:nth-child(3) {
+        display: block;
+        position: absolute;
+        inset-inline: 12px;
+        bottom: 0;
+        background-color: hsl(var(--white));
+    }
+    .search > span:nth-child(1) > span:nth-child(3) > button {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    .search > span:nth-child(1) > span:nth-child(3) > button > span > svg {
+        width: 22px;
+        height: 22px;
+        stroke: hsl(var(--dark-liver)) !important;
+    }
 }

@@ -1,6 +1,15 @@
 .heading {
-    composes: pt-3 from global;
-    composes: text-sm from global;
-    composes: text-subtle from global;
-    composes: uppercase from global;
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: var(--loew-bold-700);
+    font-family: var(--loew-bold);
+    color: hsl(var(--dark-liver));
+    padding-block: 16px;
+}
+
+@media (max-width: 992px) {
+    .heading {
+        font-size: 14px;
+        line-height: 14px;
+    }
 }

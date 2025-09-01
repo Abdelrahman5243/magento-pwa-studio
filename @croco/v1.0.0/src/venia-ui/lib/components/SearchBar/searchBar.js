@@ -10,12 +10,11 @@ import SearchField from './searchField';
 import defaultClasses from './searchBar.module.css';
 
 const SearchBar = React.forwardRef((props, ref) => {
-    const { isOpen } = props;
+    const { isOpen, placeholder } = props;
     const talonProps = useSearchBar();
     const {
         containerRef,
         handleChange,
-        handleFocus,
         handleSubmit,
         initialValues,
         isAutoCompleteOpen,
@@ -26,6 +25,12 @@ const SearchBar = React.forwardRef((props, ref) => {
     const classes = useStyle(defaultClasses, props.classes);
     const rootClassName = isOpen ? classes.root_open : classes.root;
     const { formatMessage } = useIntl();
+    const onSearchClick = value => {
+        handleChange(value);
+        if (valid) {
+            handleSubmit({ search_query: value });
+        }
+    };
     return (
         <div className={rootClassName} data-cy="SearchBar-root" ref={ref}>
             <div ref={containerRef} className={classes.container}>
@@ -41,9 +46,12 @@ const SearchBar = React.forwardRef((props, ref) => {
                                 id: 'global.clearText',
                                 defaultMessage: 'Clear Text'
                             })}
-                            isSearchOpen={isOpen}
+                            isSearchOpen={false}
                             onChange={handleChange}
-                            onFocus={handleFocus}
+                            placeholder={placeholder}
+                            onFocus={() => setIsAutoCompleteOpen(true)}
+                            onSearchClick={onSearchClick}
+                            isAutocompleteOpen={isAutoCompleteOpen}
                         />
                         <div className={classes.autocomplete}>
                             <Autocomplete
@@ -70,5 +78,6 @@ SearchBar.propTypes = {
         root_open: string,
         search: string
     }),
-    isOpen: bool
+    isOpen: bool,
+    placeholder: string
 };

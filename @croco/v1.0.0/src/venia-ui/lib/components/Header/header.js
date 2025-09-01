@@ -1,95 +1,163 @@
-import React, { Fragment, Suspense } from 'react';
+import React, {
+    useEffect,
+    useState,
+    Fragment,
+} from 'react';
 import { shape, string } from 'prop-types';
-import { Link, Route } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import Logo from '../Logo';
 import AccountTrigger from './accountTrigger';
 import CartTrigger from './cartTrigger';
-import NavTrigger from './navTrigger';
-import SearchTrigger from './searchTrigger';
 import OnlineIndicator from './onlineIndicator';
 import { useHeader } from '@magento/peregrine/lib/talons/Header/useHeader';
 import resourceUrl from '@magento/peregrine/lib/util/makeUrl';
 
 import { useStyle } from '../../classify';
 import defaultClasses from './header.module.css';
-import StoreSwitcher from './storeSwitcher';
-import CurrencySwitcher from './currencySwitcher';
 import MegaMenu from '../MegaMenu';
-import PageLoadingIndicator from '../PageLoadingIndicator';
 import { useIntl } from 'react-intl';
-
-const SearchBar = React.lazy(() => import('../SearchBar'));
+import SearchBar from '../SearchBar';
+import { useWindowSize } from '@magento/peregrine';
 
 const Header = props => {
-    const {
-        handleSearchTriggerClick,
-        hasBeenOffline,
-        isOnline,
-        isSearchOpen,
-        searchRef,
-        searchTriggerRef
-    } = useHeader();
+    const { pathname } = useLocation();
+    const { hasBeenOffline, isOnline, isSearchOpen, searchRef } = useHeader();
 
     const classes = useStyle(defaultClasses, props.classes);
     const rootClass = isSearchOpen ? classes.open : classes.closed;
-
-    const searchBarFallback = (
-        <div className={classes.searchFallback} ref={searchRef}>
-            <div className={classes.input}>
-                <div className={classes.loader}>
-                    <div className={classes.loaderBefore} />
-                    <div className={classes.loaderAfter} />
-                </div>
-            </div>
-        </div>
-    );
-    const searchBar = isSearchOpen ? (
-        <Suspense fallback={searchBarFallback}>
-            <Route>
-                <SearchBar isOpen={isSearchOpen} ref={searchRef} />
-            </Route>
-        </Suspense>
-    ) : null;
+    const { innerWidth } = useWindowSize();
+    const isDesktop = innerWidth > 992;
+    const isCategoriesPage = !isDesktop && pathname === '/categories';
+    const isCheckoutPage = pathname === '/checkout';
 
     const { formatMessage } = useIntl();
-    const title = formatMessage({ id: 'logo.title', defaultMessage: 'Veniahjkh' });
+    const title = formatMessage({
+        id: 'logo.title',
+        defaultMessage: 'Alsannat'
+    });
+    const comparisonText = formatMessage({
+        id: 'header.comparison',
+        defaultMessage: 'Comparison List'
+    });
+    const searchPlaceHolderText = formatMessage({
+        id: 'header.searchPlaceHolder',
+        defaultMessage: "What's on your mind?"
+    });
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.scrollY > 50) {
+                setIsScrolled(true);
+            } else {
+                setIsScrolled(false);
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+        };
+    }, []);
+
+    const headerClass = `${rootClass} ${isScrolled ? 'scrolling' : ''}`;
 
     return (
         <Fragment>
             <div className={classes.switchersContainer}>
                 <div className={classes.switchers} data-cy="Header-switchers">
-                    <StoreSwitcher />
-                    <CurrencySwitcher />
                 </div>
             </div>
-            <header className={rootClass} data-cy="Header-root">
-                <div className={classes.toolbar}>
-                    <div className={classes.primaryActions}>
-                        <NavTrigger />
+            <div className={headerClass}>
+                <header className={rootClass} data-cy="Header-root">
+                    <div className={classes.toolbarContainer}>
+                        <div
+                            className={`${classes.toolbar} ${
+                                isCheckoutPage ? classes.isCheckoutPage : ''
+                            }`}
+                        >
+                            {isDesktop && (
+                                <>
+                                    <Link
+                                        aria-label={title}
+                                        to={resourceUrl('/')}
+                                        className={classes.logoContainer}
+                                        data-cy="Header-logoContainer"
+                                    >
+                                        <Logo
+                                            classes={{ logo: classes.logo }}
+                                        />
+                                    </Link>
+                                    <div className={classes.searchWrapper}>
+                                        <SearchBar
+                                            isOpen={true}
+                                            ref={searchRef}
+                                            placeholder={searchPlaceHolderText}
+                                        />
+                                    </div>
+                                    <div className={classes.secondaryActions}>
+                                        {/* <Link
+                                    to="/comparison-list"
+                                    className={classes.comparison}
+                                >
+                                    <img
+                                        src={comparisonIcon}
+                                        alt="comparison-icon"
+                                    />
+                                    <span>{comparisonText}</span>
+                                    {!!items.length && (
+                                        <span>
+                                            {items.length <= 3
+                                                ? items.length
+                                                : 3}
+                                        </span>
+                                    )}
+                                </Link> */}
+                                        <AccountTrigger />
+                                        {!isCheckoutPage && <CartTrigger />}
+                                    </div>
+                                </>
+                            )}
+                            {!isDesktop && (
+                                <>
+                                    <Link
+                                        aria-label={title}
+                                        to={resourceUrl('/')}
+                                        className={classes.mobileLogoContainer}
+                                        data-cy="Header-logoContainer"
+                                    >
+                                        <Logo
+                                            classes={{ logo: classes.logo }}
+                                            isDesktop={isDesktop}
+                                        />
+                                    </Link>
+                                    <div
+                                        className={classes.mobileSearchWrapper}
+                                    >
+                                        <SearchBar
+                                            isOpen={true}
+                                            ref={searchRef}
+                                            placeholder={searchPlaceHolderText}
+                                        />
+                                    </div>
+                                    <Link to="/wishlist">
+                                        
+                                    </Link>
+                                </>
+                            )}
+                        </div>
                     </div>
-
-                    <Link
-                        aria-label={title}
-                        to={resourceUrl('/')}
-                        className={classes.logoContainer}
-                        data-cy="Header-logoContainer"
+                    <div
+                        className={`${classes.megaMenuContainer} ${
+                            isCategoriesPage ? classes.categoriesPage : ''
+                        }`}
                     >
-                        {/* <Logo classes={{ logo: classes.logo }} /> */}
-                    </Link>
-                    <MegaMenu />
-                    <div className={classes.secondaryActions}>
-                        <SearchTrigger
-                            onClick={handleSearchTriggerClick}
-                            ref={searchTriggerRef}
-                        />
-                        <AccountTrigger />
-                        <CartTrigger />
+                        <MegaMenu />
                     </div>
-                </div>
-                {searchBar}
-                <PageLoadingIndicator absolute />
-            </header>
+                    {/* <PageLoadingIndicator absolute /> */}
+                </header>
+            </div>
             <OnlineIndicator
                 hasBeenOffline={hasBeenOffline}
                 isOnline={isOnline}

@@ -7,6 +7,40 @@
     --venia-global-anim-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
     /* color */
+    --white: 0, 0%, 100%;
+    --black: 0, 0%, 0%;
+    --gray: 0, 0%, 50%, 1;
+    --onyx: 252, 9%, 22%;
+    --international-orange: 359, 64%, 46%;
+    --cultured: 0, 0%, 96%;
+    --spanish-gray: 0, 0%, 59%;
+    --vivid-red: 358, 91%, 51%;
+    --platinum: 0, 0%, 90%;
+    --dark-liver: 0, 0%, 32%;
+    --american-silver: 0, 0%, 82%;
+    --light-silver: 0, 0%, 85%;
+    --anti-flash-white: 0, 0%, 94%;
+    --red: 0, 100%, 49%;
+    --philippine-silver: 0, 0%, 70%;
+    --deep-green-cyan-turquoise: 170, 84%, 26%;
+    --chinese-white: 0, 0%, 88%;
+    --gainsboro: 0, 0%, 87%;
+    --chinese-silver: 0, 0%, 79%;
+    --silver-sand: 227, 15%, 76%;
+    --ghost-white: 210, 40%, 98%;
+    --argent: 0, 0%, 76%;
+    --bright-gray: 0, 0%, 92%;
+    --green: 146, 78%, 36%;
+    --amaranth-red: 358, 72%, 49%;
+    /* --light-silver: 18, 10%, 84%; */
+    --yellow-green: 102, 96%, 35%;
+    --lotion: 0, 0%, 98%;
+    --blood: 358, 78%, 36%;
+    --american-red: 354, 73%, 43%;
+    --misty-rose: 0, 67%, 94%;
+    --antique-ruby: 354, 71%, 32%;
+    --auroMetalSaurus: 224, 8%, 47%;
+    --orange-yellow: 43, 86%, 53%;
     --venia-global-color-blue-100: var(--color-blue-100);
     --venia-global-color-blue-400: var(--color-blue-400);
     /* --venia-global-color-blue-500: 51 109 255; */

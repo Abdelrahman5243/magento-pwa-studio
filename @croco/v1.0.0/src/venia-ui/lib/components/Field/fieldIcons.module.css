@@ -15,12 +15,17 @@
 }
 
 .input > input {
-    padding-left: calc(
-        theme(spacing[7.5]) * var(--iconsBefore) + theme(spacing[2.5])
-    );
-    padding-right: calc(
-        theme(spacing[7.5]) * var(--iconsAfter) + theme(spacing[2.5])
-    );
+    padding-inline: 1rem !important;
+
+    border: none;
+    box-shadow: none !important;
+    box-shadow: none !important;
+    background: hsl(var(--ghost-white));
+    color: hsl(var(--onyx));
+    font-size: 16px;
+    line-height: 16px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
 }
 
 .before,
@@ -28,22 +33,48 @@
     composes: flex from global;
     composes: items-center from global;
     composes: justify-center from global;
-    composes: mx-0.5 from global;
     composes: my-0 from global;
     composes: pointer-events-none from global;
-    composes: w-[2.5rem] from global;
     composes: z-foreground from global;
     composes: empty_hidden from global;
+    width: 3.5rem;
 }
 
 .before {
-    grid-area: before;
+    grid-area: after;
+    background-color: hsl(var(--international-orange));
+    border-radius: 0 0.375rem 0.375rem 0;
+    transition: all 0.3s ease;
+    @media (max-width: 992px) {
+        display: none;
+    }
+}
+.before:hover {
+    background-color: hsl(var(--blood));
+}
+.before > span {
+    filter: brightness(10);
+}
+
+.before > button {
+    width: 100%;
+    height: 100%;
 }
 
 .after {
-    grid-area: after;
+    grid-area: before;
 }
 
 .before svg {
-    @apply stroke-gray-600;
+    stroke: hsl(var(--white));
+}
+
+@media (max-width: 992px) {
+    .input > input {
+        padding-inline: 12px !important;
+        font-size: 12px;
+        line-height: 12px;
+        font-family: var(--loew-medium);
+        font-weight: var(--loew-medium-500);
+    }
 }
