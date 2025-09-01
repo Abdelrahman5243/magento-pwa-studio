@@ -1,0 +1,12 @@
+module.exports = componentOverride = {
+    /* --------------------------------- Global --------------------------------- */
+    [`@magento/peregrine/lib/util/getOutOfStockVariants.js`]: '@croco/v1.0.0/src/peregrine/lib/util/getOutOfStockVariants.js',
+
+    /* --------------------------------- Talons --------------------------------- */
+    [`@magento/peregrine/lib/talons/SearchPage/useSearchPage.js`]:'@croco/v1.0.0/src/peregrine/lib/talons/SearchPage/useSearchPage.js',
+
+    /* ------------------------------- Components ------------------------------- */
+    [`@magento/venia-ui/lib/components/App/app.js`]: `@croco/v1.0.0/src/venia-ui/lib/components/App/app.js`,
+    [`@magento/venia-ui/lib/components/Main/main.js`]: `@croco/v1.0.0/src/venia-ui/lib/components/Main/main.js`,
+    [`@magento/venia-ui/lib/components/Header/header.js`]: `@croco/v1.0.0/src/venia-ui/lib/components/Header/header.js`,
+};
