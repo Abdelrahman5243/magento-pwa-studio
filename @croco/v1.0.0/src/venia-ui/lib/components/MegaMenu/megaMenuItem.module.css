@@ -1,22 +1,70 @@
 .megaMenuItem {
-    composes: px-3 from global;
-    composes: py-0 from global;
+    composes: flex from global;
+    background-color: hsl(var(--white));
 }
 
 .megaMenuLink {
     composes: items-center from global;
     composes: inline-flex from global;
-    min-height: 5rem;
+    justify-content: flex-start;
+    color: hsl(var(--dark-liver));
+    font-size: 16px;
+    font-weight: var(--loew-medium-500);
+    font-family: var(--loew-medium);
+    text-wrap: wrap;
+    white-space: normal;
+    flex-grow: 1;
+    width: 100%;
+    padding-block: 5px;
+}
+:global(.restMegaMenu) .megaMenuItem {
+    width: 235px;
+    height: 116px;
+    border-right: 2px solid hsl(var(--american-silver));
+}
+:global(.restMegaMenu) .megaMenuItem:first-of-type,
+:global(.restMegaMenu) .megaMenuItem:last-of-type {
+    height: 90px;
 }
 
 .megaMenuLinkActive {
     composes: megaMenuLink;
-    composes: underline from global;
+    background-color: hsl(var(--international-orange));
+    font-family: var(--loew-bold);
+    font-weight: var(--loew-bold-700);
+    border-radius: 4px;
+    padding-inline: 7px;
+    color: hsl(var(--cultured));
+}
+
+:global(.restMegaMenu) .megaMenuLinkActive {
+    color: hsl(var(--onyx));
+    font-family: var(--loew-extra-bold);
+    font-weight: var(--loew-extra-bold-800);
+    background-color: transparent;
+    text-decoration: underline;
 }
 
 .megaMenuItem_active {
     composes: megaMenuItem;
     composes: flex from global;
+}
+.megaMenuItem_active .megaMenuLink {
+    position: relative;
+}
+:global(.restMegaMenu) .megaMenuItem_active.hasChildren .megaMenuLink::after {
+    content: '';
+    position: absolute;
+    right: -9px;
+    z-index: 10;
+    top: unset;
+    transform: rotate(45deg);
+    width: 15px;
+    height: 15px;
+    background-color: hsl(var(--white));
+    border: 2px solid hsl(var(--american-silver));
+    border-left: 0;
+    border-bottom: 0;
 }
 
 .arrowDown {
@@ -24,7 +72,25 @@
     composes: pl-2xs from global;
 }
 
-.megaMenuItem:hover .megaMenuLink,
-.megaMenuItem:focus .megaMenuLink {
+.megaMenuLink:hover {
     @apply underline;
+}
+
+@media (max-width: 992px) {
+    .megaMenuLinkActive {
+        border-radius: 0;
+        background-color: rgba(213, 35, 40, 0.3);
+        color: hsl(var(--onyx));
+    }
+    .megaMenuItem {
+        height: 100%;
+        padding: 0 !important;
+    }
+    .megaMenuLink {
+        font-size: 11px;
+        line-height: 11px;
+        padding-inline: 12px;
+        text-wrap: nowrap;
+        white-space: nowrap;
+    }
 }

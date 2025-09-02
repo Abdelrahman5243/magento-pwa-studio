@@ -1,0 +1,2742 @@
+magento-pwa-studio/
+├── .editorconfig
+├── .eslintignore
+├── .eslintrc.js
+├── .gitignore
+├── .graphqlconfig
+├── .yarnrc.yml
+├── @croco/
+│   └── v1.0.0/
+│       ├── package.json
+│       └── src/
+│           ├── babel-preset-peregrine/
+│           │   ├── index.js
+│           │   ├── lib/
+│           │   │   ├── __tests__/
+│           │   │   │   └── index.spec.js
+│           │   │   ├── browserslist.js
+│           │   │   └── index.js
+│           │   ├── package.json
+│           │   └── README.md
+│           ├── componentOverrideMapping.js
+│           ├── directive-parser/
+│           │   ├── LICENSE
+│           │   ├── package.json
+│           │   ├── README.md
+│           │   └── src/
+│           │       ├── __tests__/
+│           │       │   ├── index.spec.js
+│           │       │   └── Parser.spec.js
+│           │       ├── index.js
+│           │       ├── Lexer.js
+│           │       └── Parser.js
+│           ├── eslint-config/
+│           │   ├── index.js
+│           │   ├── package.json
+│           │   └── README.md
+│           ├── firebase.js
+│           ├── index.js
+│           ├── intercept.js
+│           ├── moduleOverrideWebpackPlugin.js
+│           ├── pagebuilder/
+│           │   ├── lib/
+│           │   │   ├── __tests__/
+│           │   │   │   ├── __snapshots__/
+│           │   │   │   │   ├── parseStorageHtml.spec.js.snap
+│           │   │   │   │   └── utils.spec.js.snap
+│           │   │   │   ├── config.spec.js
+│           │   │   │   ├── detectPageBuilder.spec.js
+│           │   │   │   ├── factory.spec.js
+│           │   │   │   ├── handleHtmlContentClick.spec.js
+│           │   │   │   ├── pagebuilder-targets.spec.js
+│           │   │   │   ├── parseStorageHtml.spec.js
+│           │   │   │   ├── resolveLinkProps.spec.js
+│           │   │   │   └── utils.spec.js
+│           │   │   ├── config.js
+│           │   │   ├── ContentTypes/
+│           │   │   │   ├── Banner/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   ├── banner.shimmer.spec.js.snap
+│           │   │   │   │   │   │   └── banner.spec.js.snap
+│           │   │   │   │   │   ├── banner.shimmer.spec.js
+│           │   │   │   │   │   ├── banner.spec.js
+│           │   │   │   │   │   └── configAggregator.spec.js
+│           │   │   │   │   ├── banner.js
+│           │   │   │   │   ├── banner.module.css
+│           │   │   │   │   ├── banner.shimmer.js
+│           │   │   │   │   ├── banner.shimmer.module.css
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── Block/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── block.spec.js.snap
+│           │   │   │   │   │   ├── block.spec.js
+│           │   │   │   │   │   └── configAggregator.spec.js
+│           │   │   │   │   ├── block.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── ButtonItem/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── buttonItem.spec.js.snap
+│           │   │   │   │   │   ├── buttonItem.spec.js
+│           │   │   │   │   │   └── configAggregator.spec.js
+│           │   │   │   │   ├── buttonItem.js
+│           │   │   │   │   ├── buttonItem.module.css
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── Buttons/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── buttons.spec.js.snap
+│           │   │   │   │   │   ├── buttons.spec.js
+│           │   │   │   │   │   └── configAggregator.spec.js
+│           │   │   │   │   ├── buttons.js
+│           │   │   │   │   ├── buttons.module.css
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── Column/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── column.spec.js.snap
+│           │   │   │   │   │   ├── column.spec.js
+│           │   │   │   │   │   └── configAggregator.spec.js
+│           │   │   │   │   ├── column.js
+│           │   │   │   │   ├── column.module.css
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── ColumnGroup/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── columnGroup.spec.js.snap
+│           │   │   │   │   │   ├── columnGroup.spec.js
+│           │   │   │   │   │   └── configAggregator.spec.js
+│           │   │   │   │   ├── columnGroup.js
+│           │   │   │   │   ├── columnGroup.module.css
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── ColumnLine/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── columnLine.spec.js.snap
+│           │   │   │   │   │   ├── columnLine.spec.js
+│           │   │   │   │   │   └── configAggregator.spec.js
+│           │   │   │   │   ├── columnLine.js
+│           │   │   │   │   ├── columnLine.module.css
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── CustomContentTypeList.js
+│           │   │   │   ├── customContentTypes.js
+│           │   │   │   ├── Divider/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── divider.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── divider.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── divider.js
+│           │   │   │   │   ├── divider.module.css
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── DynamicBlock/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   ├── dynamicBlock.ce.spec.js.snap
+│           │   │   │   │   │   │   ├── dynamicBlock.ee.spec.js.snap
+│           │   │   │   │   │   │   └── dynamicBlock.shimmer.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   ├── dynamicBlock.ce.spec.js
+│           │   │   │   │   │   ├── dynamicBlock.ee.spec.js
+│           │   │   │   │   │   └── dynamicBlock.shimmer.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── dynamicBlock.ce.js
+│           │   │   │   │   ├── dynamicBlock.ee.js
+│           │   │   │   │   ├── dynamicBlock.module.css
+│           │   │   │   │   ├── dynamicBlock.shimmer.js
+│           │   │   │   │   ├── dynamicBlock.shimmer.module.css
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── Heading/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── heading.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── heading.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── heading.js
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── Html/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── html.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── html.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── html.js
+│           │   │   │   │   ├── html.module.css
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── Image/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   ├── image.shimmer.spec.js.snap
+│           │   │   │   │   │   │   └── image.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   ├── image.shimmer.spec.js
+│           │   │   │   │   │   └── image.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── image.js
+│           │   │   │   │   ├── image.module.css
+│           │   │   │   │   ├── image.shimmer.js
+│           │   │   │   │   ├── image.shimmer.module.css
+│           │   │   │   │   └── index.js
+│           │   │   │   ├── Map/
+│           │   │   │   │   ├── __mocks__/
+│           │   │   │   │   │   └── loadGoogleMapsApi.js
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── map.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── map.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── map.js
+│           │   │   │   │   └── map.module.css
+│           │   │   │   ├── Products/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── products.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── products.spec.js
+│           │   │   │   │   ├── Carousel/
+│           │   │   │   │   │   ├── __fixtures__/
+│           │   │   │   │   │   │   └── apolloMocks.js
+│           │   │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   │   └── carousel.spec.js.snap
+│           │   │   │   │   │   │   ├── carousel.spec.js
+│           │   │   │   │   │   │   └── useCarousel.spec.js
+│           │   │   │   │   │   ├── carousel.gql.ce.js
+│           │   │   │   │   │   ├── carousel.gql.ee.js
+│           │   │   │   │   │   ├── carousel.js
+│           │   │   │   │   │   ├── index.js
+│           │   │   │   │   │   └── useCarousel.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── products.js
+│           │   │   │   │   └── products.module.css
+│           │   │   │   ├── Row/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── row.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── row.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── row.js
+│           │   │   │   │   └── row.module.css
+│           │   │   │   ├── Slider/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   ├── slider.shimmer.spec.js.snap
+│           │   │   │   │   │   │   └── slider.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   ├── slider.shimmer.spec.js
+│           │   │   │   │   │   └── slider.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── slider.js
+│           │   │   │   │   ├── slider.module.css
+│           │   │   │   │   ├── slider.shimmer.js
+│           │   │   │   │   └── slider.shimmer.module.css
+│           │   │   │   ├── TabItem/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── tabItem.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── tabItem.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── tabItem.js
+│           │   │   │   │   └── tabItem.module.css
+│           │   │   │   ├── Tabs/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── tabs.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── tabs.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── tabs.js
+│           │   │   │   │   └── tabs.module.css
+│           │   │   │   ├── Text/
+│           │   │   │   │   ├── __tests__/
+│           │   │   │   │   │   ├── __snapshots__/
+│           │   │   │   │   │   │   └── text.spec.js.snap
+│           │   │   │   │   │   ├── configAggregator.spec.js
+│           │   │   │   │   │   └── text.spec.js
+│           │   │   │   │   ├── configAggregator.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── text.js
+│           │   │   │   │   └── text.module.css
+│           │   │   │   └── Video/
+│           │   │   │       ├── __tests__/
+│           │   │   │       │   ├── __snapshots__/
+│           │   │   │       │   │   └── video.spec.js.snap
+│           │   │   │       │   ├── configAggregator.spec.js
+│           │   │   │       │   └── video.spec.js
+│           │   │   │       ├── configAggregator.js
+│           │   │   │       ├── index.js
+│           │   │   │       ├── video.js
+│           │   │   │       └── video.module.css
+│           │   │   ├── declare.js
+│           │   │   ├── detectPageBuilder.js
+│           │   │   ├── factory.js
+│           │   │   ├── handleHtmlContentClick.js
+│           │   │   ├── index.js
+│           │   │   ├── intercept.js
+│           │   │   ├── pagebuilder.js
+│           │   │   ├── parseStorageHtml.js
+│           │   │   ├── resolveLinkProps.js
+│           │   │   └── utils.js
+│           │   └── package.json
+│           ├── peregrine/
+│           │   ├── CHANGELOG.md
+│           │   ├── docs/
+│           │   │   ├── RestApi.md
+│           │   │   └── Router.md
+│           │   ├── lib/
+│           │   │   ├── Apollo/
+│           │   │   │   ├── attachClientToStore.js
+│           │   │   │   ├── clearCartDataFromCache.js
+│           │   │   │   ├── clearCustomerDataFromCache.js
+│           │   │   │   ├── client-schema.graphql
+│           │   │   │   ├── constants.js
+│           │   │   │   ├── links/
+│           │   │   │   │   ├── authLink.js
+│           │   │   │   │   ├── errorLink.js
+│           │   │   │   │   ├── gqlCacheLink.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── mutationQueueLink.js
+│           │   │   │   │   ├── retryLink.js
+│           │   │   │   │   └── storeLink.js
+│           │   │   │   ├── magentoGqlCacheLink.js
+│           │   │   │   └── policies/
+│           │   │   │       └── index.js
+│           │   │   ├── ContainerChild/
+│           │   │   │   ├── containerChild.js
+│           │   │   │   └── index.js
+│           │   │   ├── context/
+│           │   │   │   ├── app.js
+│           │   │   │   ├── cart.js
+│           │   │   │   ├── catalog.js
+│           │   │   │   ├── checkout.js
+│           │   │   │   ├── eventing.js
+│           │   │   │   ├── rootComponents.js
+│           │   │   │   ├── style.js
+│           │   │   │   ├── unhandledErrors.js
+│           │   │   │   └── user.js
+│           │   │   ├── hooks/
+│           │   │   │   ├── hook-wrappers/
+│           │   │   │   │   └── useInformedFieldStateWrapper.js
+│           │   │   │   ├── useAwaitQuery.js
+│           │   │   │   ├── useCarousel.js
+│           │   │   │   ├── useCustomerWishlistSkus/
+│           │   │   │   │   ├── __fixtures__/
+│           │   │   │   │   │   └── apolloMocks.js
+│           │   │   │   │   ├── customerWishlist.gql.ce.js
+│           │   │   │   │   ├── customerWishlist.gql.ee.js
+│           │   │   │   │   └── useCustomerWishlistSkus.js
+│           │   │   │   ├── useDelayedTransition.js
+│           │   │   │   ├── useDetectScrollWidth.js
+│           │   │   │   ├── useDropdown.js
+│           │   │   │   ├── useEventListener.js
+│           │   │   │   ├── useGoogleReCaptcha/
+│           │   │   │   │   ├── googleReCaptchaConfig.gql.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   └── useGoogleReCaptcha.js
+│           │   │   │   ├── useInternalLink.js
+│           │   │   │   ├── useIntersectionObserver.js
+│           │   │   │   ├── useIsInViewport.js
+│           │   │   │   ├── useMediaQuery.js
+│           │   │   │   ├── usePagination.js
+│           │   │   │   ├── useResetForm.js
+│           │   │   │   ├── useRestApi.js
+│           │   │   │   ├── useRestResponse.js
+│           │   │   │   ├── useScript.js
+│           │   │   │   ├── useScrollIntoView.js
+│           │   │   │   ├── useScrollLock.js
+│           │   │   │   ├── useScrollTopOnChange.js
+│           │   │   │   ├── useSearchParam.js
+│           │   │   │   ├── useSort.js
+│           │   │   │   ├── useTypePolicies.js
+│           │   │   │   └── useWindowSize.js
+│           │   │   ├── index.js
+│           │   │   ├── List/
+│           │   │   │   ├── index.js
+│           │   │   │   ├── item.js
+│           │   │   │   ├── items.js
+│           │   │   │   ├── list.js
+│           │   │   │   └── useListState.js
+│           │   │   ├── PeregrineContextProvider/
+│           │   │   │   ├── index.js
+│           │   │   │   └── peregrineContextProvider.js
+│           │   │   ├── Price/
+│           │   │   │   ├── index.js
+│           │   │   │   └── price.js
+│           │   │   ├── RestApi/
+│           │   │   │   ├── index.js
+│           │   │   │   └── Magento2/
+│           │   │   │       ├── index.js
+│           │   │   │       ├── M2ApiRequest.js
+│           │   │   │       ├── M2ApiResponseError.js
+│           │   │   │       └── MulticastCache.js
+│           │   │   ├── Router/
+│           │   │   │   ├── index.js
+│           │   │   │   ├── resolveUnknownRoute.js
+│           │   │   │   ├── router.js
+│           │   │   │   └── webpackInterop.js
+│           │   │   ├── store/
+│           │   │   │   ├── actions/
+│           │   │   │   │   ├── app/
+│           │   │   │   │   │   ├── actions.js
+│           │   │   │   │   │   ├── asyncActions.js
+│           │   │   │   │   │   └── index.js
+│           │   │   │   │   ├── cart/
+│           │   │   │   │   │   ├── actions.js
+│           │   │   │   │   │   ├── asyncActions.js
+│           │   │   │   │   │   └── index.js
+│           │   │   │   │   ├── catalog/
+│           │   │   │   │   │   ├── actions.js
+│           │   │   │   │   │   ├── asyncActions.js
+│           │   │   │   │   │   └── index.js
+│           │   │   │   │   ├── checkout/
+│           │   │   │   │   │   ├── actions.js
+│           │   │   │   │   │   ├── asyncActions.js
+│           │   │   │   │   │   └── index.js
+│           │   │   │   │   ├── checkoutReceipt/
+│           │   │   │   │   │   ├── actions.js
+│           │   │   │   │   │   └── index.js
+│           │   │   │   │   └── user/
+│           │   │   │   │       ├── actions.js
+│           │   │   │   │       ├── asyncActions.js
+│           │   │   │   │       └── index.js
+│           │   │   │   ├── enhancers/
+│           │   │   │   │   ├── errorHandler.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   └── middleware.js
+│           │   │   │   ├── index.js
+│           │   │   │   ├── middleware/
+│           │   │   │   │   ├── auth.js
+│           │   │   │   │   ├── log.js
+│           │   │   │   │   └── thunk.js
+│           │   │   │   ├── README.md
+│           │   │   │   └── reducers/
+│           │   │   │       ├── app.js
+│           │   │   │       ├── cart.js
+│           │   │   │       ├── catalog.js
+│           │   │   │       ├── checkout.js
+│           │   │   │       ├── index.js
+│           │   │   │       └── user.js
+│           │   │   ├── talons/
+│           │   │   │   ├── Accordion/
+│           │   │   │   │   └── useAccordion.js
+│           │   │   │   ├── AccountChip/
+│           │   │   │   │   └── useAccountChip.js
+│           │   │   │   ├── AccountInformationPage/
+│           │   │   │   │   └── useAccountInformationPage.js
+│           │   │   │   ├── AccountMenu/
+│           │   │   │   │   └── useAccountMenuItems.js
+│           │   │   │   ├── Adapter/
+│           │   │   │   │   └── useAdapter.js
+│           │   │   │   ├── AddressBookPage/
+│           │   │   │   │   ├── addressBookFragments.gql.js
+│           │   │   │   │   ├── addressBookPage.gql.js
+│           │   │   │   │   └── useAddressBookPage.js
+│           │   │   │   ├── AddToCartDialog/
+│           │   │   │   │   ├── addToCartDialog.gql.js
+│           │   │   │   │   └── useAddToCartDialog.js
+│           │   │   │   ├── App/
+│           │   │   │   │   └── useApp.js
+│           │   │   │   ├── AuthBar/
+│           │   │   │   │   └── useAuthBar.js
+│           │   │   │   ├── AuthModal/
+│           │   │   │   │   ├── authModal.gql.js
+│           │   │   │   │   └── useAuthModal.js
+│           │   │   │   ├── Breadcrumbs/
+│           │   │   │   │   ├── breadcrumbs.gql.js
+│           │   │   │   │   └── useBreadcrumbs.js
+│           │   │   │   ├── CartPage/
+│           │   │   │   │   ├── cartPage.gql.js
+│           │   │   │   │   ├── cartPageFragments.gql.js
+│           │   │   │   │   ├── GiftCards/
+│           │   │   │   │   │   ├── giftCardFragments.gql.ee.js
+│           │   │   │   │   │   ├── giftCardFragments.gql.js
+│           │   │   │   │   │   ├── giftCardQueries.gql.ee.js
+│           │   │   │   │   │   ├── useGiftCard.js
+│           │   │   │   │   │   └── useGiftCards.js
+│           │   │   │   │   ├── PriceAdjustments/
+│           │   │   │   │   │   ├── CouponCode/
+│           │   │   │   │   │   │   ├── couponCode.gql.js
+│           │   │   │   │   │   │   ├── couponCodeFragments.gql.js
+│           │   │   │   │   │   │   └── useCouponCode.js
+│           │   │   │   │   │   ├── GiftOptions/
+│           │   │   │   │   │   │   ├── giftOptions.gql.js
+│           │   │   │   │   │   │   ├── giftOptionsFragments.gql.js
+│           │   │   │   │   │   │   └── useGiftOptions.js
+│           │   │   │   │   │   ├── giftOptionsSection.gql.js
+│           │   │   │   │   │   ├── ShippingMethods/
+│           │   │   │   │   │   │   ├── shippingMethods.gql.js
+│           │   │   │   │   │   │   ├── shippingMethodsFragments.gql.js
+│           │   │   │   │   │   │   ├── useShippingForm.js
+│           │   │   │   │   │   │   ├── useShippingMethods.js
+│           │   │   │   │   │   │   └── useShippingRadios.js
+│           │   │   │   │   │   └── useGiftOptionsSection.js
+│           │   │   │   │   ├── PriceSummary/
+│           │   │   │   │   │   ├── __fixtures__/
+│           │   │   │   │   │   │   └── priceSummary.js
+│           │   │   │   │   │   ├── discountSummary.gql.js
+│           │   │   │   │   │   ├── priceSummary.gql.js
+│           │   │   │   │   │   ├── priceSummaryFragments.gql.js
+│           │   │   │   │   │   ├── queries/
+│           │   │   │   │   │   │   ├── giftCardSummary.ce.js
+│           │   │   │   │   │   │   ├── giftCardSummary.ee.js
+│           │   │   │   │   │   │   ├── giftOptionsSummary.ce.js
+│           │   │   │   │   │   │   └── giftOptionsSummary.ee.js
+│           │   │   │   │   │   ├── shippingSummary.gql.js
+│           │   │   │   │   │   ├── taxSummary.gql.js
+│           │   │   │   │   │   ├── useDiscountSummary.js
+│           │   │   │   │   │   └── usePriceSummary.js
+│           │   │   │   │   ├── ProductListing/
+│           │   │   │   │   │   ├── EditModal/
+│           │   │   │   │   │   │   ├── __fixtures__/
+│           │   │   │   │   │   │   │   ├── configurableProduct.js
+│           │   │   │   │   │   │   │   └── configurableThumbnailSource.js
+│           │   │   │   │   │   │   ├── productForm.gql.js
+│           │   │   │   │   │   │   ├── productFormFragment.gql.js
+│           │   │   │   │   │   │   ├── useEditModal.js
+│           │   │   │   │   │   │   └── useProductForm.js
+│           │   │   │   │   │   ├── product.gql.js
+│           │   │   │   │   │   ├── productListing.gql.ce.js
+│           │   │   │   │   │   ├── productListing.gql.ee.js
+│           │   │   │   │   │   ├── productListingFragments.gql.js
+│           │   │   │   │   │   ├── useProduct.js
+│           │   │   │   │   │   ├── useProductListing.js
+│           │   │   │   │   │   └── useQuantity.js
+│           │   │   │   │   └── useCartPage.js
+│           │   │   │   ├── CategoryList/
+│           │   │   │   │   ├── categoryList.gql.js
+│           │   │   │   │   ├── useCategoryList.js
+│           │   │   │   │   └── useCategoryTile.js
+│           │   │   │   ├── CategoryTree/
+│           │   │   │   │   ├── categoryTree.gql.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── useCategoryBranch.js
+│           │   │   │   │   ├── useCategoryLeaf.js
+│           │   │   │   │   └── useCategoryTree.js
+│           │   │   │   ├── Checkout/
+│           │   │   │   │   ├── Receipt/
+│           │   │   │   │   │   └── useReceipt.js
+│           │   │   │   │   ├── useAddressForm.js
+│           │   │   │   │   ├── useEditableForm.js
+│           │   │   │   │   ├── useFlow.js
+│           │   │   │   │   ├── useForm.js
+│           │   │   │   │   ├── useOverview.js
+│           │   │   │   │   ├── usePaymentsForm.js
+│           │   │   │   │   ├── usePaymentsFormItems.js
+│           │   │   │   │   └── useShippingForm.js
+│           │   │   │   ├── CheckoutPage/
+│           │   │   │   │   ├── AddressBook/
+│           │   │   │   │   │   ├── addressBook.gql.js
+│           │   │   │   │   │   ├── addressBookFragments.gql.js
+│           │   │   │   │   │   ├── useAddressBook.js
+│           │   │   │   │   │   └── useAddressCard.js
+│           │   │   │   │   ├── BillingAddress/
+│           │   │   │   │   │   ├── billingAddress.gql.js
+│           │   │   │   │   │   ├── client-schema.graphql
+│           │   │   │   │   │   └── useBillingAddress.js
+│           │   │   │   │   ├── CheckoutError.js
+│           │   │   │   │   ├── checkoutPage.gql.js
+│           │   │   │   │   ├── checkoutPageFragments.gql.js
+│           │   │   │   │   ├── GuestSignIn/
+│           │   │   │   │   │   └── useGuestSignIn.js
+│           │   │   │   │   ├── ItemsReview/
+│           │   │   │   │   │   ├── __fixtures__/
+│           │   │   │   │   │   │   └── cartItems.js
+│           │   │   │   │   │   ├── itemsReview.gql.js
+│           │   │   │   │   │   ├── itemsReviewFragments.gql.js
+│           │   │   │   │   │   └── useItemsReview.js
+│           │   │   │   │   ├── OrderConfirmationPage/
+│           │   │   │   │   │   ├── createAccount.gql.js
+│           │   │   │   │   │   ├── orderConfirmationPage.gql.js
+│           │   │   │   │   │   ├── orderConfirmationPageFragments.gql.js
+│           │   │   │   │   │   ├── useCreateAccount.js
+│           │   │   │   │   │   └── useOrderConfirmationPage.js
+│           │   │   │   │   ├── PaymentInformation/
+│           │   │   │   │   │   ├── braintreeSummary.gql.js
+│           │   │   │   │   │   ├── client-schema.graphql
+│           │   │   │   │   │   ├── creditCard.gql.js
+│           │   │   │   │   │   ├── editModal.gql.js
+│           │   │   │   │   │   ├── paymentInformation.gql.js
+│           │   │   │   │   │   ├── paymentMethods.gql.js
+│           │   │   │   │   │   ├── summary.gql.js
+│           │   │   │   │   │   ├── useBraintreeSummary.js
+│           │   │   │   │   │   ├── useCreditCard.js
+│           │   │   │   │   │   ├── useEditModal.js
+│           │   │   │   │   │   ├── usePaymentInformation.js
+│           │   │   │   │   │   ├── usePaymentMethods.js
+│           │   │   │   │   │   └── useSummary.js
+│           │   │   │   │   ├── PlaceOrderErrors.js
+│           │   │   │   │   ├── ShippingInformation/
+│           │   │   │   │   │   ├── AddressForm/
+│           │   │   │   │   │   │   ├── customerForm.gql.js
+│           │   │   │   │   │   │   ├── guestForm.gql.js
+│           │   │   │   │   │   │   ├── useCustomerForm.js
+│           │   │   │   │   │   │   └── useGuestForm.js
+│           │   │   │   │   │   ├── shippingInformation.gql.js
+│           │   │   │   │   │   ├── shippingInformationFragments.gql.js
+│           │   │   │   │   │   ├── useEditModal.js
+│           │   │   │   │   │   └── useShippingInformation.js
+│           │   │   │   │   ├── ShippingMethod/
+│           │   │   │   │   │   ├── shippingMethod.gql.js
+│           │   │   │   │   │   ├── shippingMethodFragments.gql.js
+│           │   │   │   │   │   └── useShippingMethod.js
+│           │   │   │   │   └── useCheckoutPage.js
+│           │   │   │   ├── Cms/
+│           │   │   │   │   ├── cmsPage.gql.js
+│           │   │   │   │   └── useCmsPage.js
+│           │   │   │   ├── CmsDynamicBlock/
+│           │   │   │   │   ├── client-schema.graphql
+│           │   │   │   │   ├── cmsDynamicBlock.gql.js
+│           │   │   │   │   └── useCmsDynamicBlock.js
+│           │   │   │   ├── CommunicationsPage/
+│           │   │   │   │   ├── communicationsPage.gql.js
+│           │   │   │   │   └── useCommunicationsPage.js
+│           │   │   │   ├── ContactPage/
+│           │   │   │   │   ├── contactUs.gql.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── useContactLink.js
+│           │   │   │   │   └── useContactPage.js
+│           │   │   │   ├── Country/
+│           │   │   │   │   └── useCountry.js
+│           │   │   │   ├── CreateAccount/
+│           │   │   │   │   ├── createAccount.gql.js
+│           │   │   │   │   └── useCreateAccount.js
+│           │   │   │   ├── CreateAccountPage/
+│           │   │   │   │   └── useCreateAccountPage.js
+│           │   │   │   ├── FilterModal/
+│           │   │   │   │   ├── filterModal.gql.js
+│           │   │   │   │   ├── helpers.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── useFilterBlock.js
+│           │   │   │   │   ├── useFilterFooter.js
+│           │   │   │   │   ├── useFilterList.js
+│           │   │   │   │   ├── useFilterModal.js
+│           │   │   │   │   └── useFilterState.js
+│           │   │   │   ├── FilterSidebar/
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   └── useFilterSidebar.js
+│           │   │   │   ├── Footer/
+│           │   │   │   │   ├── footer.gql.js
+│           │   │   │   │   └── useFooter.js
+│           │   │   │   ├── ForgotPassword/
+│           │   │   │   │   └── useForgotPassword.js
+│           │   │   │   ├── ForgotPasswordPage/
+│           │   │   │   │   └── useForgotPasswordPage.js
+│           │   │   │   ├── FormError/
+│           │   │   │   │   └── useFormError.js
+│           │   │   │   ├── Gallery/
+│           │   │   │   │   ├── __fixtures__/
+│           │   │   │   │   │   └── apolloMocks.js
+│           │   │   │   │   ├── addToCart.gql.js
+│           │   │   │   │   ├── gallery.gql.ce.js
+│           │   │   │   │   ├── gallery.gql.ee.js
+│           │   │   │   │   ├── isSupportedProductType.js
+│           │   │   │   │   ├── useAddToCartButton.js
+│           │   │   │   │   ├── useGallery.js
+│           │   │   │   │   └── useGalleryItem.js
+│           │   │   │   ├── Header/
+│           │   │   │   │   ├── accountMenu.gql.js
+│           │   │   │   │   ├── cartTriggerFragments.gql.js
+│           │   │   │   │   ├── client-schema.graphql
+│           │   │   │   │   ├── currencySwitcher.gql.js
+│           │   │   │   │   ├── storeSwitcher.gql.js
+│           │   │   │   │   ├── useAccountMenu.js
+│           │   │   │   │   ├── useAccountTrigger.js
+│           │   │   │   │   ├── useCartTrigger.js
+│           │   │   │   │   ├── useCurrencySwitcher.js
+│           │   │   │   │   ├── useHeader.js
+│           │   │   │   │   ├── useNavigationTrigger.js
+│           │   │   │   │   ├── useSearchTrigger.js
+│           │   │   │   │   └── useStoreSwitcher.js
+│           │   │   │   ├── Image/
+│           │   │   │   │   ├── useImage.js
+│           │   │   │   │   ├── usePlaceholderImage.js
+│           │   │   │   │   └── useResourceImage.js
+│           │   │   │   ├── LegacyMiniCart/
+│           │   │   │   │   ├── useBody.js
+│           │   │   │   │   ├── useCartOptions.js
+│           │   │   │   │   ├── useEditItem.js
+│           │   │   │   │   ├── useEmptyMiniCart.js
+│           │   │   │   │   ├── useHeader.js
+│           │   │   │   │   ├── useKebab.js
+│           │   │   │   │   ├── useLegacyMiniCart.js
+│           │   │   │   │   └── useProduct.js
+│           │   │   │   ├── Link/
+│           │   │   │   │   └── useLink.js
+│           │   │   │   ├── MagentoRoute/
+│           │   │   │   │   ├── helpers.js
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── magentoRoute.gql.js
+│           │   │   │   │   └── useMagentoRoute.js
+│           │   │   │   ├── MegaMenu/
+│           │   │   │   │   ├── megaMenu.gql.js
+│           │   │   │   │   ├── useMegaMenu.js
+│           │   │   │   │   ├── useMegaMenuItem.js
+│           │   │   │   │   └── useSubMenu.js
+│           │   │   │   ├── MiniCart/
+│           │   │   │   │   ├── miniCart.gql.js
+│           │   │   │   │   ├── miniCartFragments.gql.js
+│           │   │   │   │   ├── ProductList/
+│           │   │   │   │   │   └── productListFragments.gql.js
+│           │   │   │   │   ├── useItem.js
+│           │   │   │   │   └── useMiniCart.js
+│           │   │   │   ├── MyAccount/
+│           │   │   │   │   ├── useMyAccount.js
+│           │   │   │   │   └── useResetPassword.js
+│           │   │   │   ├── Navigation/
+│           │   │   │   │   ├── navigation.gql.js
+│           │   │   │   │   ├── useNavigation.js
+│           │   │   │   │   └── useNavigationHeader.js
+│           │   │   │   ├── Newsletter/
+│           │   │   │   │   ├── newsletter.gql.js
+│           │   │   │   │   └── useNewsletter.js
+│           │   │   │   ├── OrderHistoryPage/
+│           │   │   │   │   ├── orderHistoryContext.gql.js
+│           │   │   │   │   ├── orderHistoryContext.js
+│           │   │   │   │   ├── orderHistoryPage.gql.js
+│           │   │   │   │   ├── orderRow.gql.js
+│           │   │   │   │   ├── useOrderHistoryPage.js
+│           │   │   │   │   └── useOrderRow.js
+│           │   │   │   ├── PageLoadingIndicator/
+│           │   │   │   │   └── usePageLoadingIndicator.js
+│           │   │   │   ├── Pagination/
+│           │   │   │   │   └── usePagination.js
+│           │   │   │   ├── Password/
+│           │   │   │   │   └── usePassword.js
+│           │   │   │   ├── Postcode/
+│           │   │   │   │   └── usePostcode.js
+│           │   │   │   ├── ProductFullDetail/
+│           │   │   │   │   ├── CustomAttributes/
+│           │   │   │   │   │   └── AttributeType/
+│           │   │   │   │   │       └── useAttributeType.js
+│           │   │   │   │   ├── productFullDetail.gql.ce.js
+│           │   │   │   │   ├── productFullDetail.gql.ee.js
+│           │   │   │   │   └── useProductFullDetail.js
+│           │   │   │   ├── ProductImageCarousel/
+│           │   │   │   │   ├── useProductImageCarousel.js
+│           │   │   │   │   └── useThumbnail.js
+│           │   │   │   ├── ProductOptions/
+│           │   │   │   │   ├── useOption.js
+│           │   │   │   │   ├── useOptions.js
+│           │   │   │   │   ├── useSwatch.js
+│           │   │   │   │   └── useTile.js
+│           │   │   │   ├── QuantityStepper/
+│           │   │   │   │   └── useQuantityStepper.js
+│           │   │   │   ├── README.md
+│           │   │   │   ├── Region/
+│           │   │   │   │   └── useRegion.js
+│           │   │   │   ├── RootComponents/
+│           │   │   │   │   ├── Category/
+│           │   │   │   │   │   ├── category.gql.js
+│           │   │   │   │   │   ├── categoryContent.gql.js
+│           │   │   │   │   │   ├── categoryFragments.gql.js
+│           │   │   │   │   │   ├── index.js
+│           │   │   │   │   │   ├── useCategory.js
+│           │   │   │   │   │   ├── useCategoryContent.js
+│           │   │   │   │   │   └── useNoProductsFound.js
+│           │   │   │   │   └── Product/
+│           │   │   │   │       ├── product.gql.js
+│           │   │   │   │       ├── productDetailFragment.gql.js
+│           │   │   │   │       └── useProduct.js
+│           │   │   │   ├── SavedPaymentsPage/
+│           │   │   │   │   ├── creditCard.gql.js
+│           │   │   │   │   ├── savedPaymentsPage.gql.js
+│           │   │   │   │   ├── useCreditCard.js
+│           │   │   │   │   └── useSavedPaymentsPage.js
+│           │   │   │   ├── SearchBar/
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── useAutocomplete.js
+│           │   │   │   │   ├── useSearchBar.js
+│           │   │   │   │   ├── useSearchField.js
+│           │   │   │   │   ├── useSuggestedCategory.js
+│           │   │   │   │   ├── useSuggestedProduct.js
+│           │   │   │   │   └── useSuggestions.js
+│           │   │   │   ├── SearchPage/
+│           │   │   │   │   ├── searchPage.gql.js
+│           │   │   │   │   └── useSearchPage.js
+│           │   │   │   ├── SignIn/
+│           │   │   │   │   ├── signIn.gql.js
+│           │   │   │   │   └── useSignIn.js
+│           │   │   │   ├── SignInPage/
+│           │   │   │   │   └── useSignInPage.js
+│           │   │   │   ├── StockStatusMessage/
+│           │   │   │   │   └── useStockStatusMessage.js
+│           │   │   │   ├── Wishlist/
+│           │   │   │   │   ├── AddToListButton/
+│           │   │   │   │   │   ├── addToListButton.gql.js
+│           │   │   │   │   │   ├── client-schema.graphql
+│           │   │   │   │   │   ├── helpers/
+│           │   │   │   │   │   │   └── useSingleWishlist.js
+│           │   │   │   │   │   ├── useAddToListButton.ce.js
+│           │   │   │   │   │   └── useAddToListButton.ee.js
+│           │   │   │   │   └── WishlistDialog/
+│           │   │   │   │       ├── CreateWishlistForm/
+│           │   │   │   │       │   ├── createWishlistForm.gql.js
+│           │   │   │   │       │   └── useCreateWishlistForm.js
+│           │   │   │   │       ├── useWishlistDialog.js
+│           │   │   │   │       └── wishlistDialog.gql.js
+│           │   │   │   └── WishlistPage/
+│           │   │   │       ├── createWishlist.gql.js
+│           │   │   │       ├── useActionMenu.js
+│           │   │   │       ├── useCreateWishlist.js
+│           │   │   │       ├── useWishlist.js
+│           │   │   │       ├── useWishlistItem.js
+│           │   │   │       ├── useWishlistItems.js
+│           │   │   │       ├── useWishlistPage.js
+│           │   │   │       ├── wishlist.gql.js
+│           │   │   │       ├── wishlistConfig.gql.ce.js
+│           │   │   │       ├── wishlistConfig.gql.ee.js
+│           │   │   │       ├── wishlistFragment.gql.ee.js
+│           │   │   │       ├── wishlistFragment.gql.js
+│           │   │   │       ├── wishlistItem.gql.js
+│           │   │   │       ├── wishlistItemFragments.gql.js
+│           │   │   │       └── wishlistPage.gql.js
+│           │   │   ├── targets/
+│           │   │   │   ├── HookInterceptorSet.js
+│           │   │   │   ├── JestPeregrineTargetSerializer.js
+│           │   │   │   ├── peregrine-declare.js
+│           │   │   │   ├── peregrine-intercept.js
+│           │   │   │   └── TargetableHook.js
+│           │   │   ├── Toasts/
+│           │   │   │   ├── index.js
+│           │   │   │   ├── useToastContext.js
+│           │   │   │   └── useToasts.js
+│           │   │   ├── util/
+│           │   │   │   ├── __fixtures__/
+│           │   │   │   │   └── product.js
+│           │   │   │   ├── appendOptionsToPayload.js
+│           │   │   │   ├── bindActionCreators.js
+│           │   │   │   ├── composeEnhancers.js
+│           │   │   │   ├── configuredVariant.js
+│           │   │   │   ├── createErrorRecord.js
+│           │   │   │   ├── createProductVariants.js
+│           │   │   │   ├── createTestInstance.js
+│           │   │   │   ├── deriveErrorMessage.js
+│           │   │   │   ├── findAllMatchingVariants.js
+│           │   │   │   ├── findMatchingProductVariant.js
+│           │   │   │   ├── fromRenderProp.js
+│           │   │   │   ├── getCombinations.js
+│           │   │   │   ├── getCurrencyCode.js
+│           │   │   │   ├── getOutOfStockIndexes.js
+│           │   │   │   ├── getOutOfStockVariants.js
+│           │   │   │   ├── getOutOfStockVariantsWithInitialSelection.js
+│           │   │   │   ├── htmlStringImgUrlConverter.js
+│           │   │   │   ├── images.js
+│           │   │   │   ├── imageUtils.js
+│           │   │   │   ├── index.js
+│           │   │   │   ├── intlPatches.js
+│           │   │   │   ├── isObjectEmpty.js
+│           │   │   │   ├── isProductConfigurable.js
+│           │   │   │   ├── isSupportedProductType.js
+│           │   │   │   ├── magentoRouteData.js
+│           │   │   │   ├── makeUrl.js
+│           │   │   │   ├── resolveLinkProps.js
+│           │   │   │   ├── shallowMerge.js
+│           │   │   │   ├── shrinkQuery.js
+│           │   │   │   ├── simplePersistence.js
+│           │   │   │   ├── swUtils.js
+│           │   │   │   ├── unaryMemoize.js
+│           │   │   │   └── withLogger.js
+│           │   │   └── validators/
+│           │   │       ├── iterable.js
+│           │   │       ├── map.js
+│           │   │       └── set.js
+│           │   ├── LICENSE
+│           │   ├── package.json
+│           │   └── README.md
+│           ├── pwa-buildpack/
+│           │   ├── __mocks__/
+│           │   │   ├── apicache.js
+│           │   │   ├── devcert.js
+│           │   │   ├── hastily.js
+│           │   │   └── word-wrap.js
+│           │   ├── .eslintrc.js
+│           │   ├── bin/
+│           │   │   └── buildpack
+│           │   ├── docs/
+│           │   │   ├── MagentoResolver.md
+│           │   │   ├── MagentoRootComponentsPlugin.md
+│           │   │   ├── PWADevServer.md
+│           │   │   └── ServiceWorkerPlugin.md
+│           │   ├── envVarDefinitions.json
+│           │   ├── lib/
+│           │   │   ├── __fixtures__/
+│           │   │   │   ├── mock-package-lock.json
+│           │   │   │   ├── mock-package.json
+│           │   │   │   └── mock-yarn.lock
+│           │   │   ├── BuildBus/
+│           │   │   │   ├── BuildBus.js
+│           │   │   │   ├── declare-base.js
+│           │   │   │   ├── index.js
+│           │   │   │   ├── intercept-base.js
+│           │   │   │   ├── mapHooksToTargets.js
+│           │   │   │   ├── Target.js
+│           │   │   │   ├── TargetProvider.js
+│           │   │   │   └── Trackable.js
+│           │   │   ├── cli/
+│           │   │   │   ├── create-custom-origin.js
+│           │   │   │   ├── create-env-file.js
+│           │   │   │   ├── create-project.js
+│           │   │   │   ├── generate-build-report.js
+│           │   │   │   ├── load-env.js
+│           │   │   │   └── serve.js
+│           │   │   ├── index.js
+│           │   │   ├── queries/
+│           │   │   │   ├── getAvailableStoresConfigData.graphql
+│           │   │   │   ├── getSchemaTypes.graphql
+│           │   │   │   ├── getStoreConfigData.graphql
+│           │   │   │   ├── getStoreMediaUrl.graphql
+│           │   │   │   └── index.js
+│           │   │   ├── TestHelpers/
+│           │   │   │   ├── evaluateScripts.js
+│           │   │   │   ├── index.js
+│           │   │   │   ├── testBabelPlugin/
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   └── MockBabelNodePath.js
+│           │   │   │   ├── testFullBuild.js
+│           │   │   │   ├── testTargets/
+│           │   │   │   │   ├── index.js
+│           │   │   │   │   ├── MockedBuildBus.js
+│           │   │   │   │   └── testTargets.js
+│           │   │   │   ├── testWebpackCompiler.js
+│           │   │   │   └── testWebpackLoader/
+│           │   │   │       ├── index.js
+│           │   │   │       ├── MockedWebpackLoaderContext.js
+│           │   │   │       └── testWebpackLoader.js
+│           │   │   ├── util/
+│           │   │   │   ├── debug.js
+│           │   │   │   ├── deep-defaults.js
+│           │   │   │   ├── klaw-bound-fs.js
+│           │   │   │   ├── options-validator.js
+│           │   │   │   └── pretty-logger.js
+│           │   │   ├── Utilities/
+│           │   │   │   ├── addImgOptMiddleware.js
+│           │   │   │   ├── CompatEnvAdapter.js
+│           │   │   │   ├── configureHost.js
+│           │   │   │   ├── createDotEnvFile.js
+│           │   │   │   ├── createProject.js
+│           │   │   │   ├── getBuildpackInstructions.js
+│           │   │   │   ├── getEnvVarDefinitions.js
+│           │   │   │   ├── graphQL.js
+│           │   │   │   ├── index.js
+│           │   │   │   ├── loadEnvironment.js
+│           │   │   │   ├── runEnvValidators.js
+│           │   │   │   └── serve.js
+│           │   │   └── WebpackTools/
+│           │   │       ├── configureWebpack/
+│           │   │       │   ├── configureWebpack.js
+│           │   │       │   ├── getClientConfig.js
+│           │   │       │   ├── getModuleRules.js
+│           │   │       │   ├── getResolveLoader.js
+│           │   │       │   ├── getSpecialFlags.js
+│           │   │       │   └── index.js
+│           │   │       ├── index.js
+│           │   │       ├── insertCss.js
+│           │   │       ├── loaders/
+│           │   │       │   ├── buildbus-babel-loader.js
+│           │   │       │   ├── export-esm-collection-loader.js
+│           │   │       │   ├── identity-obj-proxy-loader.js
+│           │   │       │   ├── isomorphic-style-loader.js
+│           │   │       │   ├── splice-source-loader.js
+│           │   │       │   └── wrap-esm-loader.js
+│           │   │       ├── MagentoResolver.js
+│           │   │       ├── ModuleTransformConfig.js
+│           │   │       ├── plugins/
+│           │   │       │   ├── BuildBusPlugin.js
+│           │   │       │   ├── LocalizationPlugin.js
+│           │   │       │   ├── RootComponentsPlugin.js
+│           │   │       │   ├── ServiceWorkerPlugin.js
+│           │   │       │   ├── UpwardDevServerPlugin.js
+│           │   │       │   └── UpwardIncludePlugin.js
+│           │   │       ├── PWADevServer.js
+│           │   │       └── targetables/
+│           │   │           ├── BabelModifyJSXPlugin/
+│           │   │           │   ├── index.js
+│           │   │           │   ├── JSXModifier.js
+│           │   │           │   ├── JSXSnippetParser.js
+│           │   │           │   ├── Operation.js
+│           │   │           │   ├── operations/
+│           │   │           │   │   ├── addClassName.js
+│           │   │           │   │   ├── append.js
+│           │   │           │   │   ├── prepend.js
+│           │   │           │   │   ├── removeProps.js
+│           │   │           │   │   ├── replace.js
+│           │   │           │   │   ├── setProps.js
+│           │   │           │   │   └── surround.js
+│           │   │           │   └── plugin.js
+│           │   │           ├── index.js
+│           │   │           ├── SingleImportStatement.js
+│           │   │           ├── TargetableESModule.js
+│           │   │           ├── TargetableESModuleArray.js
+│           │   │           ├── TargetableESModuleObject.js
+│           │   │           ├── TargetableModule.js
+│           │   │           ├── TargetableReactComponent.js
+│           │   │           └── TargetableSet.js
+│           │   ├── LICENSE.txt
+│           │   ├── package.json
+│           │   ├── README.md
+│           │   ├── sampleBackends.json
+│           │   └── scripts/
+│           │       └── fetch-mock.js
+│           ├── pwa-theme-venia/
+│           │   ├── data/
+│           │   │   └── colors.js
+│           │   ├── lib/
+│           │   │   ├── __tests__/
+│           │   │   │   ├── __snapshots__/
+│           │   │   │   │   └── colors.spec.js.snap
+│           │   │   │   └── colors.spec.js
+│           │   │   └── colors.js
+│           │   ├── package.json
+│           │   ├── plugins/
+│           │   │   ├── index.js
+│           │   │   └── root.js
+│           │   ├── tailwind.preset.js
+│           │   ├── tw-issues.txt
+│           │   └── tw-progress.txt
+│           ├── upward-js/
+│           │   ├── bin/
+│           │   │   └── server
+│           │   ├── lib/
+│           │   │   ├── buildResponse.js
+│           │   │   ├── compiledResources/
+│           │   │   │   ├── AbstractCompiledResource.js
+│           │   │   │   ├── GraphQLDocument.js
+│           │   │   │   ├── index.js
+│           │   │   │   ├── JSONDocument.js
+│           │   │   │   └── MustacheTemplate.js
+│           │   │   ├── Context.js
+│           │   │   ├── ContextPath.js
+│           │   │   ├── createUpwardServer.js
+│           │   │   ├── index.js
+│           │   │   ├── IOAdapter.js
+│           │   │   ├── isPrimitive.js
+│           │   │   ├── middleware.js
+│           │   │   ├── resolvers/
+│           │   │   │   ├── AbstractResolver.js
+│           │   │   │   ├── ComputedResolver.js
+│           │   │   │   ├── ConditionalResolver.js
+│           │   │   │   ├── DirectoryResolver.js
+│           │   │   │   ├── FileResolver.js
+│           │   │   │   ├── index.js
+│           │   │   │   ├── InlineResolver.js
+│           │   │   │   ├── ProxyResolver.js
+│           │   │   │   ├── ServiceResolver.js
+│           │   │   │   ├── TemplateResolver.js
+│           │   │   │   └── UrlResolver.js
+│           │   │   ├── ResolverVisitor.js
+│           │   │   └── UpwardServerError.js
+│           │   ├── package.json
+│           │   ├── README.md
+│           │   └── test_spec.sh
+│           ├── upward-security-headers/
+│           │   ├── intercept.js
+│           │   ├── package.json
+│           │   └── upward.yml
+│           └── venia-ui/
+│               ├── i18n/
+│               │   └── en_US.json
+│               ├── lib/
+│               │   ├── __mocks__/
+│               │   │   └── classify.js
+│               │   ├── classify.js
+│               │   ├── components/
+│               │   │   ├── Accordion/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── accordion.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── accordion.spec.js.snap
+│               │   │   │   │   └── accordion.spec.js
+│               │   │   │   ├── accordion.js
+│               │   │   │   ├── accordion.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── section.js
+│               │   │   │   └── section.module.css
+│               │   │   ├── AccountChip/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── accountChip.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── accountChip.spec.js.snap
+│               │   │   │   │   └── accountChip.spec.js
+│               │   │   │   ├── accountChip.gql.js
+│               │   │   │   ├── accountChip.js
+│               │   │   │   ├── accountChip.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── AccountInformationPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── accountInformationPage.spec.js.snap
+│               │   │   │   │   │   ├── editForm.spec.js.snap
+│               │   │   │   │   │   └── editModal.spec.js.snap
+│               │   │   │   │   ├── accountInformationPage.spec.js
+│               │   │   │   │   ├── editForm.spec.js
+│               │   │   │   │   └── editModal.spec.js
+│               │   │   │   ├── accountInformationPage.gql.js
+│               │   │   │   ├── accountInformationPage.js
+│               │   │   │   ├── accountInformationPage.module.css
+│               │   │   │   ├── accountInformationPageFragment.gql.js
+│               │   │   │   ├── editForm.js
+│               │   │   │   ├── editForm.module.css
+│               │   │   │   ├── editModal.js
+│               │   │   │   ├── editModal.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── AccountMenu/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── accountMenu.spec.js.snap
+│               │   │   │   │   │   └── accountMenuItems.spec.js.snap
+│               │   │   │   │   ├── accountMenu.spec.js
+│               │   │   │   │   └── accountMenuItems.spec.js
+│               │   │   │   ├── accountMenu.js
+│               │   │   │   ├── accountMenu.module.css
+│               │   │   │   ├── accountMenuItems.js
+│               │   │   │   ├── accountMenuItems.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Adapter/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── adapter.spec.js.snap
+│               │   │   │   │   └── adapter.spec.js
+│               │   │   │   ├── adapter.js
+│               │   │   │   └── index.js
+│               │   │   ├── AddressBookPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── addEditDialog.spec.js.snap
+│               │   │   │   │   │   ├── addressBookPage.spec.js.snap
+│               │   │   │   │   │   └── addressCard.spec.js.snap
+│               │   │   │   │   ├── addEditDialog.spec.js
+│               │   │   │   │   ├── addressBookPage.spec.js
+│               │   │   │   │   └── addressCard.spec.js
+│               │   │   │   ├── addEditDialog.js
+│               │   │   │   ├── addEditDialog.module.css
+│               │   │   │   ├── addressBookPage.js
+│               │   │   │   ├── addressBookPage.module.css
+│               │   │   │   ├── addressCard.js
+│               │   │   │   ├── addressCard.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── AddToCartDialog/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── addToCartDialog.spec.js.snap
+│               │   │   │   │   └── addToCartDialog.spec.js
+│               │   │   │   ├── addToCartDialog.js
+│               │   │   │   ├── addToCartDialog.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── App/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── app.spec.js.snap
+│               │   │   │   │   │   ├── container.spec.js.snap
+│               │   │   │   │   │   ├── contextProvider.spec.js.snap
+│               │   │   │   │   │   └── useErrorBoundary.spec.js.snap
+│               │   │   │   │   ├── app.spec.js
+│               │   │   │   │   ├── container.spec.js
+│               │   │   │   │   ├── contextProvider.spec.js
+│               │   │   │   │   ├── localeProvider.spec.js
+│               │   │   │   │   └── useErrorBoundary.spec.js
+│               │   │   │   ├── app.js
+│               │   │   │   ├── container.js
+│               │   │   │   ├── contextProvider.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── localeProvider.js
+│               │   │   │   └── useErrorBoundary.js
+│               │   │   ├── AriaButton/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── ariaButton.spec.js.snap
+│               │   │   │   │   └── ariaButton.spec.js
+│               │   │   │   ├── ariaButton.js
+│               │   │   │   └── index.js
+│               │   │   ├── AuthBar/
+│               │   │   │   ├── authBar.js
+│               │   │   │   ├── authBar.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── AuthModal/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── authModal.spec.js.snap
+│               │   │   │   │   └── authModal.spec.js
+│               │   │   │   ├── authModal.js
+│               │   │   │   ├── authModal.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Breadcrumbs/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── breadcrumbs.spec.js.snap
+│               │   │   │   │   └── breadcrumbs.spec.js
+│               │   │   │   ├── breadcrumbs.js
+│               │   │   │   ├── breadcrumbs.module.css
+│               │   │   │   ├── breadcrumbs.shimmer.js
+│               │   │   │   └── index.js
+│               │   │   ├── Button/
+│               │   │   │   ├── button.js
+│               │   │   │   ├── button.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── ButtonGroup/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── buttonGroup.spec.js
+│               │   │   │   ├── button.js
+│               │   │   │   ├── button.module.css
+│               │   │   │   ├── buttonGroup.js
+│               │   │   │   ├── buttonGroup.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── ButtonTab/
+│               │   │   │   ├── button.module.css
+│               │   │   │   ├── buttonTab.js
+│               │   │   │   └── index.js
+│               │   │   ├── CartPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── cartPage.spec.js.snap
+│               │   │   │   │   └── cartPage.spec.js
+│               │   │   │   ├── cartPage.js
+│               │   │   │   ├── cartPage.module.css
+│               │   │   │   ├── GiftCards/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── giftCard.spec.js.snap
+│               │   │   │   │   │   │   └── giftCards.spec.js.snap
+│               │   │   │   │   │   ├── giftCard.spec.js
+│               │   │   │   │   │   └── giftCards.spec.js
+│               │   │   │   │   ├── giftCard.js
+│               │   │   │   │   ├── giftCard.module.css
+│               │   │   │   │   ├── giftCards.js
+│               │   │   │   │   ├── giftCards.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── PriceAdjustments/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── giftCardSection.ee.spec.js.snap
+│               │   │   │   │   │   │   ├── giftOptionsSection.ce.spec.js.snap
+│               │   │   │   │   │   │   ├── giftOptionsSection.ee.spec.js.snap
+│               │   │   │   │   │   │   └── priceAdjustments.spec.js.snap
+│               │   │   │   │   │   ├── giftCardSection.ce.spec.js
+│               │   │   │   │   │   ├── giftCardSection.ee.spec.js
+│               │   │   │   │   │   ├── giftOptionsSection.ce.spec.js
+│               │   │   │   │   │   ├── giftOptionsSection.ee.spec.js
+│               │   │   │   │   │   └── priceAdjustments.spec.js
+│               │   │   │   │   ├── CouponCode/
+│               │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   └── couponCode.spec.js.snap
+│               │   │   │   │   │   │   └── couponCode.spec.js
+│               │   │   │   │   │   ├── couponCode.js
+│               │   │   │   │   │   ├── couponCode.module.css
+│               │   │   │   │   │   └── index.js
+│               │   │   │   │   ├── giftCardSection.ce.js
+│               │   │   │   │   ├── giftCardSection.ee.js
+│               │   │   │   │   ├── GiftOptions/
+│               │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   └── giftOptions.spec.js.snap
+│               │   │   │   │   │   │   └── giftOptions.spec.js
+│               │   │   │   │   │   ├── giftOptions.js
+│               │   │   │   │   │   ├── giftOptions.module.css
+│               │   │   │   │   │   └── index.js
+│               │   │   │   │   ├── giftOptionsSection.ce.js
+│               │   │   │   │   ├── giftOptionsSection.ee.js
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── priceAdjustments.js
+│               │   │   │   │   ├── priceAdjustments.module.css
+│               │   │   │   │   └── ShippingMethods/
+│               │   │   │   │       ├── __tests__/
+│               │   │   │   │       │   ├── __snapshots__/
+│               │   │   │   │       │   │   ├── shippingForm.spec.js.snap
+│               │   │   │   │       │   │   ├── shippingMethods.spec.js.snap
+│               │   │   │   │       │   │   └── shippingRadios.spec.js.snap
+│               │   │   │   │       │   ├── shippingForm.spec.js
+│               │   │   │   │       │   ├── shippingMethods.spec.js
+│               │   │   │   │       │   └── shippingRadios.spec.js
+│               │   │   │   │       ├── index.js
+│               │   │   │   │       ├── shippingForm.js
+│               │   │   │   │       ├── shippingForm.module.css
+│               │   │   │   │       ├── shippingMethods.js
+│               │   │   │   │       ├── shippingMethods.module.css
+│               │   │   │   │       ├── shippingRadio.js
+│               │   │   │   │       ├── shippingRadio.module.css
+│               │   │   │   │       ├── shippingRadios.js
+│               │   │   │   │       └── shippingRadios.module.css
+│               │   │   │   ├── PriceSummary/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── discountSummary.spec.js.snap
+│               │   │   │   │   │   │   ├── giftCardSummary.ce.spec.js.snap
+│               │   │   │   │   │   │   ├── giftCardSummary.ee.spec.js.snap
+│               │   │   │   │   │   │   ├── giftOptionsSummary.ce.spec.js.snap
+│               │   │   │   │   │   │   ├── giftOptionsSummary.ee.spec.js.snap
+│               │   │   │   │   │   │   ├── priceSummary.spec.js.snap
+│               │   │   │   │   │   │   ├── shippingSummary.spec.js.snap
+│               │   │   │   │   │   │   └── taxSummary.spec.js.snap
+│               │   │   │   │   │   ├── discountSummary.spec.js
+│               │   │   │   │   │   ├── giftCardSummary.ce.spec.js
+│               │   │   │   │   │   ├── giftCardSummary.ee.spec.js
+│               │   │   │   │   │   ├── giftOptionsSummary.ce.spec.js
+│               │   │   │   │   │   ├── giftOptionsSummary.ee.spec.js
+│               │   │   │   │   │   ├── priceSummary.spec.js
+│               │   │   │   │   │   ├── shippingSummary.spec.js
+│               │   │   │   │   │   └── taxSummary.spec.js
+│               │   │   │   │   ├── discountSummary.js
+│               │   │   │   │   ├── discountSummary.module.css
+│               │   │   │   │   ├── giftCardSummary.ce.js
+│               │   │   │   │   ├── giftCardSummary.ee.js
+│               │   │   │   │   ├── giftOptionsSummary.ce.js
+│               │   │   │   │   ├── giftOptionsSummary.ee.js
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── priceSummary.js
+│               │   │   │   │   ├── priceSummary.module.css
+│               │   │   │   │   ├── shippingSummary.js
+│               │   │   │   │   └── taxSummary.js
+│               │   │   │   └── ProductListing/
+│               │   │   │       ├── __tests__/
+│               │   │   │       │   ├── __snapshots__/
+│               │   │   │       │   │   ├── errorMessage.spec.js.snap
+│               │   │   │       │   │   ├── product.spec.js.snap
+│               │   │   │       │   │   ├── productListing.spec.js.snap
+│               │   │   │       │   │   └── quantity.spec.js.snap
+│               │   │   │       │   ├── errorMessage.spec.js
+│               │   │   │       │   ├── product.spec.js
+│               │   │   │       │   ├── productListing.spec.js
+│               │   │   │       │   └── quantity.spec.js
+│               │   │   │       ├── EditModal/
+│               │   │   │       │   ├── __tests__/
+│               │   │   │       │   │   ├── __snapshots__/
+│               │   │   │       │   │   │   ├── editModal.spec.js.snap
+│               │   │   │       │   │   │   ├── productDetail.spec.js.snap
+│               │   │   │       │   │   │   └── productForm.spec.js.snap
+│               │   │   │       │   │   ├── editModal.spec.js
+│               │   │   │       │   │   ├── productDetail.spec.js
+│               │   │   │       │   │   └── productForm.spec.js
+│               │   │   │       │   ├── editModal.js
+│               │   │   │       │   ├── index.js
+│               │   │   │       │   ├── productDetail.js
+│               │   │   │       │   ├── productDetail.module.css
+│               │   │   │       │   ├── productForm.js
+│               │   │   │       │   └── productForm.module.css
+│               │   │   │       ├── errorMessage.js
+│               │   │   │       ├── errorMessage.module.css
+│               │   │   │       ├── index.js
+│               │   │   │       ├── product.js
+│               │   │   │       ├── product.module.css
+│               │   │   │       ├── productListing.js
+│               │   │   │       ├── productListing.module.css
+│               │   │   │       └── quantity.js
+│               │   │   ├── CategoryList/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── categoryList.spec.js
+│               │   │   │   ├── categoryList.js
+│               │   │   │   ├── categoryList.module.css
+│               │   │   │   ├── categoryTile.js
+│               │   │   │   ├── categoryTile.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── CategoryTree/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── categoryBranch.spec.js.snap
+│               │   │   │   │   │   ├── categoryLeaf.spec.js.snap
+│               │   │   │   │   │   └── categoryTree.spec.js.snap
+│               │   │   │   │   ├── categoryBranch.spec.js
+│               │   │   │   │   ├── categoryLeaf.spec.js
+│               │   │   │   │   └── categoryTree.spec.js
+│               │   │   │   ├── categoryBranch.js
+│               │   │   │   ├── categoryBranch.module.css
+│               │   │   │   ├── categoryLeaf.js
+│               │   │   │   ├── categoryLeaf.module.css
+│               │   │   │   ├── categoryTree.js
+│               │   │   │   ├── categoryTree.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Checkbox/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── checkbox.spec.js.snap
+│               │   │   │   │   └── checkbox.spec.js
+│               │   │   │   ├── checkbox.js
+│               │   │   │   ├── checkbox.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Checkout/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── braintreeDropin.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── addressForm.spec.js.snap
+│               │   │   │   │   │   ├── braintreeDropin.spec.js.snap
+│               │   │   │   │   │   ├── checkoutButton.spec.js.snap
+│               │   │   │   │   │   ├── editableForm.spec.js.snap
+│               │   │   │   │   │   ├── form.spec.js.snap
+│               │   │   │   │   │   ├── label.spec.js.snap
+│               │   │   │   │   │   ├── overview.spec.js.snap
+│               │   │   │   │   │   ├── paymentsForm.spec.js.snap
+│               │   │   │   │   │   ├── section.spec.js.snap
+│               │   │   │   │   │   └── shippingform.spec.js.snap
+│               │   │   │   │   ├── addressForm.spec.js
+│               │   │   │   │   ├── braintreeDropin.spec.js
+│               │   │   │   │   ├── checkoutButton.spec.js
+│               │   │   │   │   ├── editableForm.spec.js
+│               │   │   │   │   ├── flow.spec.js
+│               │   │   │   │   ├── form.spec.js
+│               │   │   │   │   ├── label.spec.js
+│               │   │   │   │   ├── overview.spec.js
+│               │   │   │   │   ├── paymentsForm.spec.js
+│               │   │   │   │   ├── section.spec.js
+│               │   │   │   │   └── shippingform.spec.js
+│               │   │   │   ├── addressForm.js
+│               │   │   │   ├── addressForm.module.css
+│               │   │   │   ├── braintreeDropin.js
+│               │   │   │   ├── braintreeDropin.module.css
+│               │   │   │   ├── checkoutButton.js
+│               │   │   │   ├── checkoutButton.module.css
+│               │   │   │   ├── editableForm.js
+│               │   │   │   ├── flow.js
+│               │   │   │   ├── flow.module.css
+│               │   │   │   ├── form.js
+│               │   │   │   ├── form.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── label.js
+│               │   │   │   ├── label.module.css
+│               │   │   │   ├── overview.js
+│               │   │   │   ├── paymentMethodSummary.js
+│               │   │   │   ├── paymentsForm.js
+│               │   │   │   ├── paymentsForm.module.css
+│               │   │   │   ├── paymentsFormItems.js
+│               │   │   │   ├── Receipt/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── receipt.spec.js.snap
+│               │   │   │   │   │   └── receipt.spec.js
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── receipt.js
+│               │   │   │   │   └── receipt.module.css
+│               │   │   │   ├── section.js
+│               │   │   │   ├── section.module.css
+│               │   │   │   ├── shippingAddressSummary.js
+│               │   │   │   ├── shippingForm.js
+│               │   │   │   ├── shippingForm.module.css
+│               │   │   │   └── shippingMethodSummary.js
+│               │   │   ├── CheckoutPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── checkoutPage.spec.js.snap
+│               │   │   │   │   └── checkoutPage.spec.js
+│               │   │   │   ├── AddressBook/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── addressBook.spec.js.snap
+│               │   │   │   │   │   │   └── addressCard.spec.js.snap
+│               │   │   │   │   │   ├── addressBook.spec.js
+│               │   │   │   │   │   └── addressCard.spec.js
+│               │   │   │   │   ├── addressBook.js
+│               │   │   │   │   ├── addressBook.module.css
+│               │   │   │   │   ├── addressCard.js
+│               │   │   │   │   ├── addressCard.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── BillingAddress/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── billingAddress.spec.js.snap
+│               │   │   │   │   │   └── billingAddress.spec.js
+│               │   │   │   │   ├── billingAddress.js
+│               │   │   │   │   ├── billingAddress.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── checkoutPage.js
+│               │   │   │   ├── checkoutPage.module.css
+│               │   │   │   ├── GuestSignIn/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── guestSignIn.spec.js.snap
+│               │   │   │   │   │   └── guestSignIn.spec.js
+│               │   │   │   │   ├── guestSignIn.js
+│               │   │   │   │   ├── guestSignIn.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── ItemsReview/
+│               │   │   │   │   ├── __fixtures__/
+│               │   │   │   │   │   └── cartItems.js
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── item.spec.js.snap
+│               │   │   │   │   │   │   ├── itemsReview.spec.js.snap
+│               │   │   │   │   │   │   └── showAllButton.spec.js.snap
+│               │   │   │   │   │   ├── item.spec.js
+│               │   │   │   │   │   ├── itemsReview.spec.js
+│               │   │   │   │   │   └── showAllButton.spec.js
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── item.js
+│               │   │   │   │   ├── item.module.css
+│               │   │   │   │   ├── itemsReview.js
+│               │   │   │   │   ├── itemsReview.module.css
+│               │   │   │   │   ├── showAllButton.js
+│               │   │   │   │   └── showAllButton.module.css
+│               │   │   │   ├── OrderConfirmationPage/
+│               │   │   │   │   ├── __fixtures__/
+│               │   │   │   │   │   └── cartItems.js
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── createAccount.spec.js.snap
+│               │   │   │   │   │   │   └── orderConfirmationPage.spec.js.snap
+│               │   │   │   │   │   ├── createAccount.spec.js
+│               │   │   │   │   │   └── orderConfirmationPage.spec.js
+│               │   │   │   │   ├── createAccount.js
+│               │   │   │   │   ├── createAccount.module.css
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── orderConfirmationPage.js
+│               │   │   │   │   └── orderConfirmationPage.module.css
+│               │   │   │   ├── OrderSummary/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── orderSummary.spec.js.snap
+│               │   │   │   │   │   └── orderSummary.spec.js
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── orderSummary.js
+│               │   │   │   │   └── orderSummary.module.css
+│               │   │   │   ├── PaymentInformation/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── braintreeSummary.spec.js.snap
+│               │   │   │   │   │   │   ├── creditCard.spec.js.snap
+│               │   │   │   │   │   │   ├── editCard.spec.js.snap
+│               │   │   │   │   │   │   ├── editModal.spec.js.snap
+│               │   │   │   │   │   │   ├── paymentInformation.spec.js.snap
+│               │   │   │   │   │   │   ├── paymentMethods.spec.js.snap
+│               │   │   │   │   │   │   └── summary.spec.js.snap
+│               │   │   │   │   │   ├── braintreeSummary.spec.js
+│               │   │   │   │   │   ├── creditCard.spec.js
+│               │   │   │   │   │   ├── editCard.spec.js
+│               │   │   │   │   │   ├── editModal.spec.js
+│               │   │   │   │   │   ├── paymentInformation.spec.js
+│               │   │   │   │   │   ├── paymentMethods.spec.js
+│               │   │   │   │   │   └── summary.spec.js
+│               │   │   │   │   ├── brainTreeDropIn.js
+│               │   │   │   │   ├── braintreeDropin.module.css
+│               │   │   │   │   ├── braintreeSummary.js
+│               │   │   │   │   ├── braintreeSummary.module.css
+│               │   │   │   │   ├── creditCard.js
+│               │   │   │   │   ├── creditCard.module.css
+│               │   │   │   │   ├── editablePaymentCollection.js
+│               │   │   │   │   ├── editCard.js
+│               │   │   │   │   ├── editCard.module.css
+│               │   │   │   │   ├── editModal.js
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── paymentInformation.js
+│               │   │   │   │   ├── paymentInformation.module.css
+│               │   │   │   │   ├── paymentMethodCollection.js
+│               │   │   │   │   ├── paymentMethods.js
+│               │   │   │   │   ├── paymentMethods.module.css
+│               │   │   │   │   ├── summary.js
+│               │   │   │   │   ├── summary.module.css
+│               │   │   │   │   └── summaryPaymentCollection.js
+│               │   │   │   ├── PriceAdjustments/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── priceAdjustments.spec.js.snap
+│               │   │   │   │   │   └── priceAdjustments.spec.js
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── priceAdjustments.js
+│               │   │   │   │   └── priceAdjustments.module.css
+│               │   │   │   ├── ShippingInformation/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── card.spec.js.snap
+│               │   │   │   │   │   │   ├── editModal.spec.js.snap
+│               │   │   │   │   │   │   └── shippingInformation.spec.js.snap
+│               │   │   │   │   │   ├── card.spec.js
+│               │   │   │   │   │   ├── editModal.spec.js
+│               │   │   │   │   │   └── shippingInformation.spec.js
+│               │   │   │   │   ├── AddressForm/
+│               │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   ├── addressForm.spec.js.snap
+│               │   │   │   │   │   │   │   ├── customerForm.spec.js.snap
+│               │   │   │   │   │   │   │   └── guestForm.spec.js.snap
+│               │   │   │   │   │   │   ├── addressForm.spec.js
+│               │   │   │   │   │   │   ├── customerForm.spec.js
+│               │   │   │   │   │   │   └── guestForm.spec.js
+│               │   │   │   │   │   ├── addressForm.js
+│               │   │   │   │   │   ├── customerForm.js
+│               │   │   │   │   │   ├── customerForm.module.css
+│               │   │   │   │   │   ├── guestForm.js
+│               │   │   │   │   │   ├── guestForm.module.css
+│               │   │   │   │   │   └── index.js
+│               │   │   │   │   ├── card.js
+│               │   │   │   │   ├── card.module.css
+│               │   │   │   │   ├── editModal.js
+│               │   │   │   │   ├── editModal.module.css
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── shippingInformation.js
+│               │   │   │   │   └── shippingInformation.module.css
+│               │   │   │   └── ShippingMethod/
+│               │   │   │       ├── __tests__/
+│               │   │   │       │   ├── __snapshots__/
+│               │   │   │       │   │   ├── completedView.spec.js.snap
+│               │   │   │       │   │   ├── shippingMethod.spec.js.snap
+│               │   │   │       │   │   ├── shippingRadios.spec.js.snap
+│               │   │   │       │   │   └── updateModal.spec.js.snap
+│               │   │   │       │   ├── completedView.spec.js
+│               │   │   │       │   ├── shippingMethod.spec.js
+│               │   │   │       │   ├── shippingRadios.spec.js
+│               │   │   │       │   └── updateModal.spec.js
+│               │   │   │       ├── completedView.js
+│               │   │   │       ├── completedView.module.css
+│               │   │   │       ├── index.js
+│               │   │   │       ├── shippingMethod.js
+│               │   │   │       ├── shippingMethod.module.css
+│               │   │   │       ├── shippingRadios.js
+│               │   │   │       ├── shippingRadios.module.css
+│               │   │   │       ├── updateModal.js
+│               │   │   │       └── updateModal.module.css
+│               │   │   ├── clickable.module.css
+│               │   │   ├── CmsBlock/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── block.spec.js.snap
+│               │   │   │   │   └── block.spec.js
+│               │   │   │   ├── block.js
+│               │   │   │   ├── cmsBlock.js
+│               │   │   │   ├── cmsBlock.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── CmsDynamicBlock/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── cmsDynamicBlock.ce.spec.js.snap
+│               │   │   │   │   │   ├── cmsDynamicBlock.ee.spec.js.snap
+│               │   │   │   │   │   └── dynamicBlock.spec.js.snap
+│               │   │   │   │   ├── cmsDynamicBlock.ce.spec.js
+│               │   │   │   │   ├── cmsDynamicBlock.ee.spec.js
+│               │   │   │   │   ├── constants.spec.js
+│               │   │   │   │   └── dynamicBlock.spec.js
+│               │   │   │   ├── cmsDynamicBlock.ce.js
+│               │   │   │   ├── cmsDynamicBlock.ee.js
+│               │   │   │   ├── constants.js
+│               │   │   │   ├── dynamicBlock.js
+│               │   │   │   └── index.js
+│               │   │   ├── CommunicationsPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── communicationsPage.spec.js.snap
+│               │   │   │   │   └── communicationsPage.spec.js
+│               │   │   │   ├── communicationsPage.js
+│               │   │   │   ├── communicationsPage.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── ContactPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── contactLink.spec.js.snap
+│               │   │   │   │   │   ├── contactPage.shimmer.spec.js.snap
+│               │   │   │   │   │   └── contactPage.spec.js.snap
+│               │   │   │   │   ├── contactLink.spec.js
+│               │   │   │   │   ├── contactPage.shimmer.spec.js
+│               │   │   │   │   └── contactPage.spec.js
+│               │   │   │   ├── contactLink.js
+│               │   │   │   ├── contactPage.js
+│               │   │   │   ├── contactPage.module.css
+│               │   │   │   ├── contactPage.shimmer.js
+│               │   │   │   ├── contactPage.shimmer.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Country/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── country.spec.js.snap
+│               │   │   │   │   └── country.spec.js
+│               │   │   │   ├── country.gql.js
+│               │   │   │   ├── country.js
+│               │   │   │   ├── country.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── CreateAccount/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── createAccount.spec.js.snap
+│               │   │   │   │   └── createAccount.spec.js
+│               │   │   │   ├── createAccount.js
+│               │   │   │   ├── createAccount.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── CreateAccountPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── createAccountPage.spec.js.snap
+│               │   │   │   │   └── createAccountPage.spec.js
+│               │   │   │   ├── createAccountPage.js
+│               │   │   │   ├── createAccountPage.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── CurrencySymbol/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── currencySymbol.spec.js.snap
+│               │   │   │   │   └── currencySymbol.spec.js
+│               │   │   │   ├── currencySymbol.js
+│               │   │   │   └── index.js
+│               │   │   ├── Dialog/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   ├── dialog.js
+│               │   │   │   │   └── dialog.module.css
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── dialog.spec.js.snap
+│               │   │   │   │   └── dialog.spec.js
+│               │   │   │   ├── dialog.js
+│               │   │   │   ├── dialog.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── ErrorMessage/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── errorMessage.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── errorMessage.spec.js.snap
+│               │   │   │   │   └── errorMessage.spec.js
+│               │   │   │   ├── errorMessage.js
+│               │   │   │   ├── errorMessage.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── ErrorView/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── errorView.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── errorView.spec.js.snap
+│               │   │   │   │   └── errorView.spec.js
+│               │   │   │   ├── errorView.js
+│               │   │   │   ├── errorView.module.css
+│               │   │   │   ├── errorViewBackground-1400x600.png
+│               │   │   │   ├── errorViewBackground-380x600.png
+│               │   │   │   └── index.js
+│               │   │   ├── Field/
+│               │   │   │   ├── field.js
+│               │   │   │   ├── field.module.css
+│               │   │   │   ├── fieldIcons.js
+│               │   │   │   ├── fieldIcons.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── message.js
+│               │   │   │   └── message.module.css
+│               │   │   ├── FilterModal/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── filterBlock.spec.js
+│               │   │   │   │   ├── filterFooter.spec.js
+│               │   │   │   │   └── filterModal.spec.js
+│               │   │   │   ├── CurrentFilters/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── currentFilter.spec.js
+│               │   │   │   │   │   └── currentFilters.spec.js
+│               │   │   │   │   ├── currentFilter.js
+│               │   │   │   │   ├── currentFilter.module.css
+│               │   │   │   │   ├── currentFilters.js
+│               │   │   │   │   ├── currentFilters.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── filterBlock.js
+│               │   │   │   ├── filterBlock.module.css
+│               │   │   │   ├── filterFooter.js
+│               │   │   │   ├── filterFooter.module.css
+│               │   │   │   ├── FilterList/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── filterDefault.spec.js
+│               │   │   │   │   │   ├── filterItem.spec.js
+│               │   │   │   │   │   ├── filterItemRadio.spec.js
+│               │   │   │   │   │   └── filterList.spec.js
+│               │   │   │   │   ├── filterDefault.js
+│               │   │   │   │   ├── filterDefault.module.css
+│               │   │   │   │   ├── filterItem.js
+│               │   │   │   │   ├── filterItemRadio.js
+│               │   │   │   │   ├── filterItemRadio.module.css
+│               │   │   │   │   ├── filterItemRadioGroup.js
+│               │   │   │   │   ├── filterList.js
+│               │   │   │   │   ├── filterList.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── filterModal.js
+│               │   │   │   ├── filterModal.module.css
+│               │   │   │   ├── filterSearch.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── FilterModalOpenButton/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── filterModalOpenButton.shimmer.spec.js
+│               │   │   │   │   └── filterModalOpenButton.spec.js
+│               │   │   │   ├── filterModalOpenButton.js
+│               │   │   │   ├── filterModalOpenButton.module.css
+│               │   │   │   ├── filterModalOpenButton.shimmer.js
+│               │   │   │   ├── filterModalOpenButton.shimmer.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── FilterSidebar/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── filterSidebar.spec.js
+│               │   │   │   ├── filterSidebar.js
+│               │   │   │   ├── filterSidebar.module.css
+│               │   │   │   ├── filterSidebar.shimmer.js
+│               │   │   │   └── index.js
+│               │   │   ├── Footer/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── footer.spec.js.snap
+│               │   │   │   │   └── footer.spec.js
+│               │   │   │   ├── footer.js
+│               │   │   │   ├── footer.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   └── sampleData.js
+│               │   │   ├── ForgotPassword/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── forgotPassword.spec.js.snap
+│               │   │   │   │   └── forgotPassword.spec.js
+│               │   │   │   ├── forgotPassword.gql.js
+│               │   │   │   ├── forgotPassword.js
+│               │   │   │   ├── forgotPassword.module.css
+│               │   │   │   ├── ForgotPasswordForm/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── forgotPasswordForm.spec.js.snap
+│               │   │   │   │   │   └── forgotPasswordForm.spec.js
+│               │   │   │   │   ├── forgotPasswordForm.js
+│               │   │   │   │   ├── forgotPasswordForm.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── FormSubmissionSuccessful/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── formSubmissionSuccessful.spec.js.snap
+│               │   │   │   │   │   └── formSubmissionSuccessful.spec.js
+│               │   │   │   │   ├── formSubmissionSuccessful.js
+│               │   │   │   │   ├── formSubmissionSuccessful.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   └── index.js
+│               │   │   ├── ForgotPasswordPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── forgotPasswordPage.spec.js.snap
+│               │   │   │   │   └── forgotPasswordPage.spec.js
+│               │   │   │   ├── forgotPasswordPage.js
+│               │   │   │   ├── forgotPasswordPage.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── FormError/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── formError.spec.js.snap
+│               │   │   │   │   └── formError.spec.js
+│               │   │   │   ├── formError.js
+│               │   │   │   ├── formError.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Gallery/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── addToCartButton.spec.js.snap
+│               │   │   │   │   │   ├── gallery.spec.js.snap
+│               │   │   │   │   │   └── item.spec.js.snap
+│               │   │   │   │   ├── addToCartButton.spec.js
+│               │   │   │   │   ├── gallery.shimmer.spec.js
+│               │   │   │   │   ├── gallery.spec.js
+│               │   │   │   │   └── item.spec.js
+│               │   │   │   ├── addToCartButton.js
+│               │   │   │   ├── addToCartButton.module.css
+│               │   │   │   ├── gallery.js
+│               │   │   │   ├── gallery.module.css
+│               │   │   │   ├── gallery.shimmer.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── item.js
+│               │   │   │   ├── item.module.css
+│               │   │   │   └── item.shimmer.js
+│               │   │   ├── GoogleReCaptcha/
+│               │   │   │   ├── googleReCaptcha.js
+│               │   │   │   ├── googleReCaptcha.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Head/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── headProvider.spec.js
+│               │   │   │   ├── headProvider.js
+│               │   │   │   └── index.js
+│               │   │   ├── Header/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── header.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── accountTrigger.spec.js.snap
+│               │   │   │   │   │   ├── cartTrigger.spec.js.snap
+│               │   │   │   │   │   ├── currencySwitcher.spec.js.snap
+│               │   │   │   │   │   ├── header.spec.js.snap
+│               │   │   │   │   │   └── storeSwitcher.spec.js.snap
+│               │   │   │   │   ├── accountTrigger.spec.js
+│               │   │   │   │   ├── cartTrigger.spec.js
+│               │   │   │   │   ├── currencySwitcher.spec.js
+│               │   │   │   │   ├── header.spec.js
+│               │   │   │   │   └── storeSwitcher.spec.js
+│               │   │   │   ├── accountTrigger.js
+│               │   │   │   ├── accountTrigger.module.css
+│               │   │   │   ├── cartTrigger.gql.js
+│               │   │   │   ├── cartTrigger.js
+│               │   │   │   ├── cartTrigger.module.css
+│               │   │   │   ├── cartTriggerFragments.gql.js
+│               │   │   │   ├── currencySwitcher.gql.js
+│               │   │   │   ├── currencySwitcher.js
+│               │   │   │   ├── currencySwitcher.module.css
+│               │   │   │   ├── currencySwitcher.shimmer.js
+│               │   │   │   ├── header.js
+│               │   │   │   ├── header.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── navTrigger.js
+│               │   │   │   ├── navTrigger.module.css
+│               │   │   │   ├── onlineIndicator.js
+│               │   │   │   ├── onlineIndicator.module.css
+│               │   │   │   ├── searchTrigger.js
+│               │   │   │   ├── searchTrigger.module.css
+│               │   │   │   ├── storeSwitcher.js
+│               │   │   │   ├── storeSwitcher.module.css
+│               │   │   │   ├── storeSwitcher.shimmer.js
+│               │   │   │   ├── switcherItem.js
+│               │   │   │   └── switcherItem.module.css
+│               │   │   ├── HomePage/
+│               │   │   │   ├── homePage.ce.js
+│               │   │   │   ├── homePage.ee.js
+│               │   │   │   ├── homePage.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Icon/
+│               │   │   │   ├── icon.js
+│               │   │   │   ├── icon.module.css
+│               │   │   │   └── index.js
+│               │   │   ├── Image/
+│               │   │   │   ├── ___tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── image.spec.js.snap
+│               │   │   │   │   │   ├── placeholderImage.spec.js.snap
+│               │   │   │   │   │   ├── resourceImage.spec.js.snap
+│               │   │   │   │   │   └── simpleImage.spec.js.snap
+│               │   │   │   │   ├── image.spec.js
+│               │   │   │   │   ├── placeholderImage.spec.js
+│               │   │   │   │   ├── resourceImage.spec.js
+│               │   │   │   │   └── simpleImage.spec.js
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   ├── image.js
+│               │   │   │   │   └── image.module.css
+│               │   │   │   ├── image.js
+│               │   │   │   ├── image.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── placeholderImage.js
+│               │   │   │   ├── resourceImage.js
+│               │   │   │   └── simpleImage.js
+│               │   │   ├── LegacyMiniCart/
+│               │   │   │   ├── __mocks__/
+│               │   │   │   │   └── miniCart.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── body.spec.js.snap
+│               │   │   │   │   │   ├── cartOptions.spec.js.snap
+│               │   │   │   │   │   ├── editItem.spec.js.snap
+│               │   │   │   │   │   ├── emptyMiniCartBody.spec.js.snap
+│               │   │   │   │   │   ├── footer.spec.js.snap
+│               │   │   │   │   │   ├── header.spec.js.snap
+│               │   │   │   │   │   ├── kebab.spec.js.snap
+│               │   │   │   │   │   ├── mask.spec.js.snap
+│               │   │   │   │   │   ├── miniCart.spec.js.snap
+│               │   │   │   │   │   ├── product.spec.js.snap
+│               │   │   │   │   │   ├── productList.spec.js.snap
+│               │   │   │   │   │   ├── productOptions.spec.js.snap
+│               │   │   │   │   │   ├── section.spec.js.snap
+│               │   │   │   │   │   └── totalsSummary.spec.js.snap
+│               │   │   │   │   ├── body.spec.js
+│               │   │   │   │   ├── cartOptions.spec.js
+│               │   │   │   │   ├── editItem.spec.js
+│               │   │   │   │   ├── emptyMiniCartBody.spec.js
+│               │   │   │   │   ├── footer.spec.js
+│               │   │   │   │   ├── header.spec.js
+│               │   │   │   │   ├── kebab.spec.js
+│               │   │   │   │   ├── mask.spec.js
+│               │   │   │   │   ├── miniCart.spec.js
+│               │   │   │   │   ├── product.spec.js
+│               │   │   │   │   ├── productList.spec.js
+│               │   │   │   │   ├── productOptions.spec.js
+│               │   │   │   │   ├── section.spec.js
+│               │   │   │   │   └── totalsSummary.spec.js
+│               │   │   │   ├── body.js
+│               │   │   │   ├── body.module.css
+│               │   │   │   ├── cartOptions.gql.js
+│               │   │   │   ├── cartOptions.js
+│               │   │   │   ├── cartOptions.module.css
+│               │   │   │   ├── editFormFragment.gql.js
+│               │   │   │   ├── editItem.js
+│               │   │   │   ├── emptyMiniCartBody.js
+│               │   │   │   ├── emptyMiniCartBody.module.css
+│               │   │   │   ├── footer.js
+│               │   │   │   ├── footer.module.css
+│               │   │   │   ├── header.js
+│               │   │   │   ├── header.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── kebab.js
+│               │   │   │   ├── kebab.module.css
+│               │   │   │   ├── mask.js
+│               │   │   │   ├── mask.module.css
+│               │   │   │   ├── miniCart.js
+│               │   │   │   ├── miniCart.module.css
+│               │   │   │   ├── product.js
+│               │   │   │   ├── product.module.css
+│               │   │   │   ├── productList.js
+│               │   │   │   ├── productList.module.css
+│               │   │   │   ├── productOptions.js
+│               │   │   │   ├── productOptions.module.css
+│               │   │   │   ├── section.js
+│               │   │   │   ├── section.module.css
+│               │   │   │   ├── totalsSummary.js
+│               │   │   │   └── totalsSummary.module.css
+│               │   │   ├── Link/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── link.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   └── link.js
+│               │   │   ├── LinkButton/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── linkButton.js
+│               │   │   │   └── linkButton.module.css
+│               │   │   ├── LoadingIndicator/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── indicator.js
+│               │   │   │   ├── indicator.module.css
+│               │   │   │   ├── spinner.js
+│               │   │   │   ├── spinner.module.css
+│               │   │   │   └── static.js
+│               │   │   ├── Logo/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── logo.js
+│               │   │   │   ├── logo.svg
+│               │   │   │   └── VeniaLogo.svg
+│               │   │   ├── MagentoRoute/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── magentoRoute.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   └── magentoRoute.js
+│               │   │   ├── Main/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── main.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── main.js
+│               │   │   │   └── main.module.css
+│               │   │   ├── Mask/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── mask.js
+│               │   │   │   └── mask.module.css
+│               │   │   ├── MegaMenu/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── MegaMenu.spec.js.snap
+│               │   │   │   │   │   ├── MegaMenuItem.spec.js.snap
+│               │   │   │   │   │   ├── Submenu.spec.js.snap
+│               │   │   │   │   │   └── SubmenuColumn.spec.js.snap
+│               │   │   │   │   ├── MegaMenu.spec.js
+│               │   │   │   │   ├── MegaMenuItem.spec.js
+│               │   │   │   │   ├── Submenu.spec.js
+│               │   │   │   │   └── SubmenuColumn.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── megaMenu.js
+│               │   │   │   ├── megaMenu.module.css
+│               │   │   │   ├── megaMenuItem.js
+│               │   │   │   ├── megaMenuItem.module.css
+│               │   │   │   ├── submenu.js
+│               │   │   │   ├── submenu.module.css
+│               │   │   │   ├── submenuColumn.js
+│               │   │   │   └── submenuColumn.module.css
+│               │   │   ├── MiniCart/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── miniCart.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── miniCart.spec.js.snap
+│               │   │   │   │   └── miniCart.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── miniCart.gql.js
+│               │   │   │   ├── miniCart.js
+│               │   │   │   ├── miniCart.module.css
+│               │   │   │   └── ProductList/
+│               │   │   │       ├── __tests__/
+│               │   │   │       │   ├── __snapshots__/
+│               │   │   │       │   │   ├── item.spec.js.snap
+│               │   │   │       │   │   └── productList.spec.js.snap
+│               │   │   │       │   ├── item.spec.js
+│               │   │   │       │   └── productList.spec.js
+│               │   │   │       ├── index.js
+│               │   │   │       ├── item.js
+│               │   │   │       ├── item.module.css
+│               │   │   │       ├── productList.gql.js
+│               │   │   │       ├── productList.js
+│               │   │   │       └── productList.module.css
+│               │   │   ├── Modal/
+│               │   │   │   └── index.js
+│               │   │   ├── MyAccount/
+│               │   │   │   ├── accountLink.js
+│               │   │   │   ├── accountLink.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── myAccount.js
+│               │   │   │   ├── myAccount.module.css
+│               │   │   │   └── ResetPassword/
+│               │   │   │       ├── __tests__/
+│               │   │   │       │   ├── __snapshots__/
+│               │   │   │       │   │   └── resetPassword.spec.js.snap
+│               │   │   │       │   └── resetPassword.spec.js
+│               │   │   │       ├── index.js
+│               │   │   │       ├── resetPassword.gql.js
+│               │   │   │       ├── resetPassword.js
+│               │   │   │       └── resetPassword.module.css
+│               │   │   ├── Navigation/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── navHeader.spec.js.snap
+│               │   │   │   │   │   └── navigation.spec.js.snap
+│               │   │   │   │   ├── navHeader.spec.js
+│               │   │   │   │   └── navigation.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── navHeader.js
+│               │   │   │   ├── navHeader.module.css
+│               │   │   │   ├── navigation.js
+│               │   │   │   └── navigation.module.css
+│               │   │   ├── Newsletter/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── newsletter.shimmer.spec.js.snap
+│               │   │   │   │   │   └── newsletter.spec.js.snap
+│               │   │   │   │   ├── newsletter.shimmer.spec.js
+│               │   │   │   │   └── newsletter.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── newsletter.js
+│               │   │   │   ├── newsletter.module.css
+│               │   │   │   ├── newsletter.shimmer.js
+│               │   │   │   └── newsletter.shimmer.module.css
+│               │   │   ├── OrderHistoryPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── collapsedImageGallery.spec.js.snap
+│               │   │   │   │   │   ├── orderHistoryPage.spec.js.snap
+│               │   │   │   │   │   ├── orderProgressBar.spec.js.snap
+│               │   │   │   │   │   ├── orderRow.spec.js.snap
+│               │   │   │   │   │   └── resetButton.spec.js.snap
+│               │   │   │   │   ├── collapsedImageGallery.spec.js
+│               │   │   │   │   ├── orderHistoryPage.spec.js
+│               │   │   │   │   ├── orderProgressBar.spec.js
+│               │   │   │   │   ├── orderRow.spec.js
+│               │   │   │   │   └── resetButton.spec.js
+│               │   │   │   ├── collapsedImageGallery.js
+│               │   │   │   ├── collapsedImageGallery.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── OrderDetails/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── billingInformation.spec.js.snap
+│               │   │   │   │   │   │   ├── item.spec.js.snap
+│               │   │   │   │   │   │   ├── items.spec.js.snap
+│               │   │   │   │   │   │   ├── orderDetails.spec.js.snap
+│               │   │   │   │   │   │   ├── orderTotal.spec.js.snap
+│               │   │   │   │   │   │   ├── paymentMethod.spec.js.snap
+│               │   │   │   │   │   │   ├── shippingInformation.spec.js.snap
+│               │   │   │   │   │   │   └── shippingMethod.spec.js.snap
+│               │   │   │   │   │   ├── billingInformation.spec.js
+│               │   │   │   │   │   ├── item.spec.js
+│               │   │   │   │   │   ├── items.spec.js
+│               │   │   │   │   │   ├── orderDetails.spec.js
+│               │   │   │   │   │   ├── orderTotal.spec.js
+│               │   │   │   │   │   ├── paymentMethod.spec.js
+│               │   │   │   │   │   ├── shippingInformation.spec.js
+│               │   │   │   │   │   └── shippingMethod.spec.js
+│               │   │   │   │   ├── billingInformation.js
+│               │   │   │   │   ├── billingInformation.module.css
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   ├── item.js
+│               │   │   │   │   ├── item.module.css
+│               │   │   │   │   ├── items.js
+│               │   │   │   │   ├── items.module.css
+│               │   │   │   │   ├── orderDetails.js
+│               │   │   │   │   ├── orderDetails.module.css
+│               │   │   │   │   ├── orderTotal.js
+│               │   │   │   │   ├── orderTotal.module.css
+│               │   │   │   │   ├── paymentMethod.js
+│               │   │   │   │   ├── paymentMethod.module.css
+│               │   │   │   │   ├── shippingInformation.js
+│               │   │   │   │   ├── shippingInformation.module.css
+│               │   │   │   │   ├── shippingMethod.js
+│               │   │   │   │   └── shippingMethod.module.css
+│               │   │   │   ├── orderHistoryPage.js
+│               │   │   │   ├── orderHistoryPage.module.css
+│               │   │   │   ├── orderProgressBar.js
+│               │   │   │   ├── orderProgressBar.module.css
+│               │   │   │   ├── orderRow.js
+│               │   │   │   ├── orderRow.module.css
+│               │   │   │   └── resetButton.js
+│               │   │   ├── PageLoadingIndicator/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── pageLoadingIndicator.spec.js.snap
+│               │   │   │   │   └── pageLoadingIndicator.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── pageLoadingIndicator.js
+│               │   │   │   └── pageLoadingIndicator.module.css
+│               │   │   ├── Pagination/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── pagination.spec.js.snap
+│               │   │   │   │   └── pagination.spec.js
+│               │   │   │   ├── constants.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── navButton.js
+│               │   │   │   ├── navButton.module.css
+│               │   │   │   ├── pagination.js
+│               │   │   │   ├── pagination.module.css
+│               │   │   │   ├── tile.js
+│               │   │   │   └── tile.module.css
+│               │   │   ├── Password/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── password.spec.js.snap
+│               │   │   │   │   └── password.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── password.js
+│               │   │   │   └── password.module.css
+│               │   │   ├── Portal/
+│               │   │   │   ├── index.js
+│               │   │   │   └── portal.js
+│               │   │   ├── Postcode/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── postcode.js
+│               │   │   │   └── postcode.module.css
+│               │   │   ├── Price/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── price.spec.js.snap
+│               │   │   │   │   └── price.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   └── price.js
+│               │   │   ├── ProductFullDetail/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── productFullDetail.spec.js.snap
+│               │   │   │   │   └── productFullDetail.spec.js
+│               │   │   │   ├── CustomAttributes/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   └── customAttributes.spec.js.snap
+│               │   │   │   │   │   └── customAttributes.spec.js
+│               │   │   │   │   ├── AttributeType/
+│               │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   └── attributeType.spec.js.snap
+│               │   │   │   │   │   │   └── attributeType.spec.js
+│               │   │   │   │   │   ├── attributeType.js
+│               │   │   │   │   │   ├── Boolean/
+│               │   │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   │   └── boolean.spec.js.snap
+│               │   │   │   │   │   │   │   └── boolean.spec.js
+│               │   │   │   │   │   │   ├── boolean.js
+│               │   │   │   │   │   │   ├── boolean.module.css
+│               │   │   │   │   │   │   └── index.js
+│               │   │   │   │   │   ├── Date/
+│               │   │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   │   └── date.spec.js.snap
+│               │   │   │   │   │   │   │   └── date.spec.js
+│               │   │   │   │   │   │   ├── date.js
+│               │   │   │   │   │   │   ├── date.module.css
+│               │   │   │   │   │   │   └── index.js
+│               │   │   │   │   │   ├── DateTime/
+│               │   │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   │   └── dateTime.spec.js.snap
+│               │   │   │   │   │   │   │   └── dateTime.spec.js
+│               │   │   │   │   │   │   ├── dateTime.js
+│               │   │   │   │   │   │   ├── dateTime.module.css
+│               │   │   │   │   │   │   └── index.js
+│               │   │   │   │   │   ├── index.js
+│               │   │   │   │   │   ├── Multiselect/
+│               │   │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   │   └── multiSelect.spec.js.snap
+│               │   │   │   │   │   │   │   └── multiSelect.spec.js
+│               │   │   │   │   │   │   ├── index.js
+│               │   │   │   │   │   │   ├── multiselect.js
+│               │   │   │   │   │   │   └── multiselect.module.css
+│               │   │   │   │   │   ├── Price/
+│               │   │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   │   └── price.spec.js.snap
+│               │   │   │   │   │   │   │   └── price.spec.js
+│               │   │   │   │   │   │   ├── index.js
+│               │   │   │   │   │   │   ├── price.js
+│               │   │   │   │   │   │   └── price.module.css
+│               │   │   │   │   │   ├── Select/
+│               │   │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   │   └── select.spec.js.snap
+│               │   │   │   │   │   │   │   └── select.spec.js
+│               │   │   │   │   │   │   ├── index.js
+│               │   │   │   │   │   │   ├── select.js
+│               │   │   │   │   │   │   └── select.module.css
+│               │   │   │   │   │   ├── Text/
+│               │   │   │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   │   │   └── text.spec.js.snap
+│               │   │   │   │   │   │   │   └── text.spec.js
+│               │   │   │   │   │   │   ├── index.js
+│               │   │   │   │   │   │   ├── text.js
+│               │   │   │   │   │   │   └── text.module.css
+│               │   │   │   │   │   └── Textarea/
+│               │   │   │   │   │       ├── __tests__/
+│               │   │   │   │   │       │   ├── __snapshots__/
+│               │   │   │   │   │       │   │   └── textarea.spec.js.snap
+│               │   │   │   │   │       │   └── textarea.spec.js
+│               │   │   │   │   │       ├── index.js
+│               │   │   │   │   │       ├── textarea.js
+│               │   │   │   │   │       └── textarea.module.css
+│               │   │   │   │   ├── customAttributes.js
+│               │   │   │   │   ├── customAttributes.module.css
+│               │   │   │   │   └── index.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── productFullDetail.gql.js
+│               │   │   │   ├── productFullDetail.js
+│               │   │   │   └── productFullDetail.module.css
+│               │   │   ├── ProductImageCarousel/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── carousel.spec.js.snap
+│               │   │   │   │   │   └── thumbnail.spec.js.snap
+│               │   │   │   │   ├── carousel.spec.js
+│               │   │   │   │   └── thumbnail.spec.js
+│               │   │   │   ├── carousel.js
+│               │   │   │   ├── carousel.module.css
+│               │   │   │   ├── carousel.shimmer.js
+│               │   │   │   ├── carousel.shimmer.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── thumbnail.js
+│               │   │   │   └── thumbnail.module.css
+│               │   │   ├── ProductOptions/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── option.spec.js.snap
+│               │   │   │   │   │   ├── options.spec.js.snap
+│               │   │   │   │   │   ├── swatch.spec.js.snap
+│               │   │   │   │   │   ├── swatchList.spec.js.snap
+│               │   │   │   │   │   ├── tile.spec.js.snap
+│               │   │   │   │   │   └── tileList.spec.js.snap
+│               │   │   │   │   ├── getOptionType.spec.js
+│               │   │   │   │   ├── option.spec.js
+│               │   │   │   │   ├── options.spec.js
+│               │   │   │   │   ├── swatch.spec.js
+│               │   │   │   │   ├── swatchList.spec.js
+│               │   │   │   │   ├── tile.spec.js
+│               │   │   │   │   └── tileList.spec.js
+│               │   │   │   ├── getOptionType.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── option.js
+│               │   │   │   ├── option.module.css
+│               │   │   │   ├── option.shimmer.js
+│               │   │   │   ├── options.js
+│               │   │   │   ├── options.shimmer.js
+│               │   │   │   ├── swatch.js
+│               │   │   │   ├── swatch.module.css
+│               │   │   │   ├── swatchList.js
+│               │   │   │   ├── swatchList.module.css
+│               │   │   │   ├── tile.js
+│               │   │   │   ├── tile.module.css
+│               │   │   │   ├── tileList.js
+│               │   │   │   ├── tileList.module.css
+│               │   │   │   └── tileList.shimmer.js
+│               │   │   ├── ProductQuantity/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── mockData.js
+│               │   │   │   ├── quantity.js
+│               │   │   │   └── quantity.module.css
+│               │   │   ├── ProductSort/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── productSort.spec.js.snap
+│               │   │   │   │   │   └── sortItem.spec.js.snap
+│               │   │   │   │   ├── productSort.shimmer.spec.js
+│               │   │   │   │   ├── productSort.spec.js
+│               │   │   │   │   └── sortItem.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── productSort.js
+│               │   │   │   ├── productSort.module.css
+│               │   │   │   ├── productSort.shimmer.js
+│               │   │   │   ├── productSort.shimmer.module.css
+│               │   │   │   ├── sortItem.js
+│               │   │   │   └── sortItem.module.css
+│               │   │   ├── QuantityStepper/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── quantityStepper.js
+│               │   │   │   └── quantityStepper.module.css
+│               │   │   ├── RadioGroup/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── radioGroup.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── radioGroup.spec.js.snap
+│               │   │   │   │   └── radioGroup.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── radio.js
+│               │   │   │   ├── radio.module.css
+│               │   │   │   ├── radioGroup.js
+│               │   │   │   └── radioGroup.module.css
+│               │   │   ├── RangeSlider/
+│               │   │   │   ├── rangeSlider.js
+│               │   │   │   └── rangeSlider.module.css
+│               │   │   ├── Rating/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── rating.spec.js.snap
+│               │   │   │   │   └── rating.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── rating.js
+│               │   │   │   └── rating.module.css
+│               │   │   ├── Region/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── region.spec.js.snap
+│               │   │   │   │   └── region.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── region.gql.js
+│               │   │   │   ├── region.js
+│               │   │   │   └── region.module.css
+│               │   │   ├── RichContent/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── richContent.spec.js.snap
+│               │   │   │   │   └── richContent.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── plainHtmlRenderer.js
+│               │   │   │   ├── richContent.js
+│               │   │   │   ├── richContent.module.css
+│               │   │   │   └── richContentRenderers.js
+│               │   │   ├── RichText/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── richText.js
+│               │   │   │   └── richText.module.css
+│               │   │   ├── Routes/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── authRoute.spec.js
+│               │   │   │   │   └── routes.spec.js
+│               │   │   │   ├── authRoute.js
+│               │   │   │   ├── index.js
+│               │   │   │   └── routes.js
+│               │   │   ├── SavedPaymentsPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── creditCard.spec.js.snap
+│               │   │   │   │   │   ├── paymentCard.spec.js.snap
+│               │   │   │   │   │   └── savedPaymentsPage.spec.js.snap
+│               │   │   │   │   ├── creditCard.spec.js
+│               │   │   │   │   ├── paymentCard.spec.js
+│               │   │   │   │   └── savedPaymentsPage.spec.js
+│               │   │   │   ├── creditCard.js
+│               │   │   │   ├── creditCard.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── paymentCard.js
+│               │   │   │   ├── savedPaymentsPage.js
+│               │   │   │   ├── savedPaymentsPage.module.css
+│               │   │   │   └── savedPaymentTypes.js
+│               │   │   ├── ScrollAnchor/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── scrollAnchor.spec.js.snap
+│               │   │   │   │   └── scrollAnchor.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── scrollAnchor.js
+│               │   │   │   └── scrollAnchor.module.css
+│               │   │   ├── SearchBar/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── searchBar.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   ├── searchField.spec.js.snap
+│               │   │   │   │   │   ├── suggestedCategories.spec.js.snap
+│               │   │   │   │   │   ├── suggestedProduct.spec.js.snap
+│               │   │   │   │   │   ├── suggestedProducts.spec.js.snap
+│               │   │   │   │   │   └── suggestions.spec.js.snap
+│               │   │   │   │   ├── autocomplete.spec.js
+│               │   │   │   │   ├── searchBar.spec.js
+│               │   │   │   │   ├── searchField.spec.js
+│               │   │   │   │   ├── suggestedCategories.spec.js
+│               │   │   │   │   ├── suggestedProduct.spec.js
+│               │   │   │   │   ├── suggestedProducts.spec.js
+│               │   │   │   │   └── suggestions.spec.js
+│               │   │   │   ├── autocomplete.js
+│               │   │   │   ├── autocomplete.module.css
+│               │   │   │   ├── index.js
+│               │   │   │   ├── searchBar.js
+│               │   │   │   ├── searchBar.module.css
+│               │   │   │   ├── searchField.js
+│               │   │   │   ├── suggestedCategories.js
+│               │   │   │   ├── suggestedCategories.module.css
+│               │   │   │   ├── suggestedCategory.js
+│               │   │   │   ├── suggestedCategory.module.css
+│               │   │   │   ├── suggestedProduct.js
+│               │   │   │   ├── suggestedProduct.module.css
+│               │   │   │   ├── suggestedProducts.js
+│               │   │   │   ├── suggestedProducts.module.css
+│               │   │   │   ├── suggestions.js
+│               │   │   │   └── suggestions.module.css
+│               │   │   ├── SearchPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── searchPage.spec.js.snap
+│               │   │   │   │   └── searchPage.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── searchPage.js
+│               │   │   │   └── searchPage.module.css
+│               │   │   ├── Select/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── select.js
+│               │   │   │   └── select.module.css
+│               │   │   ├── Shimmer/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── shimmer.js
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── shimmer.spec.js.snap
+│               │   │   │   │   └── shimmer.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── shimmer.js
+│               │   │   │   └── shimmer.module.css
+│               │   │   ├── SignIn/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── signIn.spec.js.snap
+│               │   │   │   │   └── signIn.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── signIn.gql.js
+│               │   │   │   ├── signIn.js
+│               │   │   │   └── signIn.module.css
+│               │   │   ├── SignInPage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── signInPage.spec.js.snap
+│               │   │   │   │   └── signInPage.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── signInPage.js
+│               │   │   │   └── signInPage.module.css
+│               │   │   ├── SortedByContainer/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── sortedByContainer.shimmer.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── sortedByContainer.js
+│               │   │   │   ├── sortedByContainer.module.css
+│               │   │   │   └── sortedByContainer.shimmer.js
+│               │   │   ├── StockStatusMessage/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── stockStatusMessage.spec.js.snap
+│               │   │   │   │   └── stockStatusMessage.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── stockStatusMessage.js
+│               │   │   │   └── stockStatusMessage.module.css
+│               │   │   ├── StoreCodeRoute/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   └── storeCodeRoute.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   └── storeCodeRoute.js
+│               │   │   ├── TextArea/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── textArea.spec.js.snap
+│               │   │   │   │   └── textArea.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── textArea.js
+│               │   │   │   └── textArea.module.css
+│               │   │   ├── TextInput/
+│               │   │   │   ├── index.js
+│               │   │   │   ├── textInput.js
+│               │   │   │   └── textInput.module.css
+│               │   │   ├── ToastContainer/
+│               │   │   │   ├── __stories__/
+│               │   │   │   │   └── toasts.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── toast.js
+│               │   │   │   ├── toast.module.css
+│               │   │   │   ├── toastContainer.js
+│               │   │   │   └── toastContainer.module.css
+│               │   │   ├── Trigger/
+│               │   │   │   ├── __tests__/
+│               │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   └── trigger.spec.js.snap
+│               │   │   │   │   └── trigger.spec.js
+│               │   │   │   ├── index.js
+│               │   │   │   ├── trigger.js
+│               │   │   │   └── trigger.module.css
+│               │   │   ├── Wishlist/
+│               │   │   │   ├── AddToListButton/
+│               │   │   │   │   ├── __tests__/
+│               │   │   │   │   │   ├── __snapshots__/
+│               │   │   │   │   │   │   ├── addToListButton.ce.spec.js.snap
+│               │   │   │   │   │   │   ├── addToListButton.ee.spec.js.snap
+│               │   │   │   │   │   │   └── useCommonToasts.spec.js.snap
+│               │   │   │   │   │   ├── addToListButton.ce.spec.js
+│               │   │   │   │   │   ├── addToListButton.ee.spec.js
+│               │   │   │   │   │   └── useCommonToasts.spec.js
+│               │   │   │   │   ├── addToListButton.ce.js
+│               │   │   │   │   ├── addToListButton.ee.js
+│               │   │   │   │   ├── addToListButton.module.css
+│               │   │   │   │   ├── index.js
+│               │   │   │   │   └── useCommonToasts.js
+│               │   │   │   └── WishlistDialog/
+│               │   │   │       ├── __tests__/
+│               │   │   │       │   ├── __snapshots__/
+│               │   │   │       │   │   └── wishlistDialog.spec.js.snap
+│               │   │   │       │   └── wishlistDialog.spec.js
+│               │   │   │       ├── CreateWishlistForm/
+│               │   │   │       │   ├── __tests__/
+│               │   │   │       │   │   ├── __snapshots__/
+│               │   │   │       │   │   │   └── createWishlistForm.spec.js.snap
+│               │   │   │       │   │   └── createWishlistForm.spec.js
+│               │   │   │       │   ├── createWishlistForm.js
+│               │   │   │       │   ├── createWishlistForm.module.css
+│               │   │   │       │   └── index.js
+│               │   │   │       ├── index.js
+│               │   │   │       ├── wishlistDialog.js
+│               │   │   │       ├── wishlistDialog.module.css
+│               │   │   │       └── WishlistLineItem/
+│               │   │   │           ├── __tests__/
+│               │   │   │           │   ├── __snapshots__/
+│               │   │   │           │   │   └── wishlistLineItem.spec.js.snap
+│               │   │   │           │   └── wishlistLineItem.spec.js
+│               │   │   │           ├── index.js
+│               │   │   │           ├── wishlistLineItem.js
+│               │   │   │           └── wishlistLineItem.module.css
+│               │   │   └── WishlistPage/
+│               │   │       ├── __tests__/
+│               │   │       │   ├── __snapshots__/
+│               │   │       │   │   ├── actionMenu.ee.spec.js.snap
+│               │   │       │   │   ├── createWishlist.ee.spec.js.snap
+│               │   │       │   │   ├── wishlist.spec.js.snap
+│               │   │       │   │   ├── wishlistConfirmRemoveProductDialog.spec.js.snap
+│               │   │       │   │   ├── wishlistEditFavoritesListDialog.spec.js.snap
+│               │   │       │   │   ├── wishlistItem.spec.js.snap
+│               │   │       │   │   ├── wishlistItems.spec.js.snap
+│               │   │       │   │   ├── wishlistListActionsDialog.spec.js.snap
+│               │   │       │   │   ├── wishlistMoreActionsDialog.spec.js.snap
+│               │   │       │   │   └── wishlistPage.spec.js.snap
+│               │   │       │   ├── actionMenu.ee.spec.js
+│               │   │       │   ├── createWishlist.ee.spec.js
+│               │   │       │   ├── wishlist.spec.js
+│               │   │       │   ├── wishlistConfirmRemoveProductDialog.spec.js
+│               │   │       │   ├── wishlistEditFavoritesListDialog.spec.js
+│               │   │       │   ├── wishlistItem.spec.js
+│               │   │       │   ├── wishlistItems.spec.js
+│               │   │       │   ├── wishlistListActionsDialog.spec.js
+│               │   │       │   ├── wishlistMoreActionsDialog.spec.js
+│               │   │       │   └── wishlistPage.spec.js
+│               │   │       ├── actionMenu.ee.js
+│               │   │       ├── actionMenu.js
+│               │   │       ├── createWishlist.ee.js
+│               │   │       ├── createWishlist.js
+│               │   │       ├── createWishlist.module.css
+│               │   │       ├── index.js
+│               │   │       ├── wishlist.js
+│               │   │       ├── wishlist.module.css
+│               │   │       ├── wishlistConfirmRemoveProductDialog.js
+│               │   │       ├── wishlistConfirmRemoveProductDialog.module.css
+│               │   │       ├── wishlistEditFavoritesListDialog.js
+│               │   │       ├── wishlistEditFavoritesListDialog.module.css
+│               │   │       ├── wishlistItem.js
+│               │   │       ├── wishlistItem.module.css
+│               │   │       ├── wishlistItems.js
+│               │   │       ├── wishlistItems.module.css
+│               │   │       ├── wishlistListActionsDialog.js
+│               │   │       ├── wishlistMoreActionsDialog.js
+│               │   │       ├── wishlistMoreActionsDialog.module.css
+│               │   │       ├── wishlistPage.js
+│               │   │       └── wishlistPage.module.css
+│               │   ├── constants/
+│               │   │   └── swMessageTypes.js
+│               │   ├── defaultRoutes.json
+│               │   ├── drivers/
+│               │   │   ├── adapter.js
+│               │   │   └── index.js
+│               │   ├── index.js
+│               │   ├── index.module.css
+│               │   ├── RootComponents/ex.js
+│               │   ├── targets/
+│               │   │   ├── CategoryListProductAttributes.js
+│               │   │   ├── CheckoutPagePaymentsList.js
+│               │   │   ├── EditablePaymentTypes.js
+│               │   │   ├── makeRoutesTarget.js
+│               │   │   ├── RichContentRendererList.js
+│               │   │   ├── RootShimmerTypes.js
+│               │   │   ├── SavedPaymentTypes.js
+│               │   │   ├── SummaryPaymentTypes.js
+│               │   │   ├── venia-ui-declare.js
+│               │   │   └── venia-ui-intercept.js
+│               │   ├── tokens.module.css
+│               │   └── util/
+│               │       ├── __tests__/
+│               │       ├── apolloCache.js
+│               │       ├── combineValidators.js
+│               │       ├── ensureDirUri.js
+│               │       ├── fixedObserver.js
+│               │       ├── formatLocale.js
+│               │       ├── formValidators.js
+│               │       ├── getDisplayName.js
+│               │       ├── getNamedExport.js
+│               │       ├── images.js
+│               │       ├── initObserver.js
+│               │       ├── isObjectEmpty.js
+│               │       ├── makeUrl.js
+│               │       ├── mapProduct.js
+│               │       ├── shrinkGETQuery.js
+│               │       ├── swUtils.js
+│               │       ├── timeout.js
+│               │       ├── toCamelCase.js
+│               │       └── toMap.js
+│               ├── package.json
+│               ├── upward.yml
+│               └── venia-static/
+│                   ├── favicon.ico
+│                   ├── icons/
+│                   │   ├── apple-touch-icon.png
+│                   │   ├── venia_circle_144.png
+│                   │   ├── venia_circle_192.png
+│                   │   ├── venia_circle_512.png
+│                   │   ├── venia_maskable_512.png
+│                   │   ├── venia_square_144.png
+│                   │   ├── venia_square_192.png
+│                   │   ├── venia_square_512.png
+│                   │   └── venia_square_57.png
+│                   ├── manifest.json
+│                   ├── robots.txt
+│                   └── veniaClosed.png
+├── babel.config.js
+├── lastCachedGraphQLSchema.json
+├── local-intercept.js
+├── package.json
+├── postcss.config.js
+├── prettier.config.js
+├── README.md
+├── src/
+│   ├── .storybook/
+│   │   ├── main.js
+│   │   ├── preview-body.html
+│   │   └── preview.js
+│   ├── drivers.js
+│   ├── index.css
+│   ├── index.js
+│   ├── registerSW.js
+│   ├── ServiceWorker/
+│   │   ├── defaults.js
+│   │   ├── registerMessageHandlers.js
+│   │   ├── registerRoutes.js
+│   │   ├── setupWorkbox.js
+│   │   ├── sw.js
+│   │   └── Utilities/
+│   │       ├── imageCacheHandler.js
+│   │       ├── messageHandler.js
+│   │       └── networkUtils.js
+│   └── store.js
+├── tailwind.config.js
+├── template.html
+├── upward.yml
+├── webpack.config.js
+└── yarn.lock

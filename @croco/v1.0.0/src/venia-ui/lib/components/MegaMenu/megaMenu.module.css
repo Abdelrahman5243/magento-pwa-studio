@@ -1,12 +1,142 @@
 .megaMenu {
-    composes: col-end-10 from global;
-    composes: col-start-3 from global;
-    composes: flex-grow from global;
-    composes: hidden from global;
-    composes: justify-self-center from global;
+    composes: max-w-site from global;
+    column-gap: 1rem;
+    height: 46px;
+}
+.megaMenuItemsWrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 24px;
+    justify-content: space-between;
+    height: 34px;
+    overflow: hidden;
 }
 
+.humburgerMenuButton {
+    height: 31px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    column-gap: 9px;
+    background-color: hsl(var(--cultured));
+    border-radius: 4px;
+    padding-inline: 10px !important;
+}
+:global .no-scroll {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: scroll;
+    width: 100%;
+}
+.humburgerMenuButton > span:first-of-type {
+    width: 21px;
+    height: 18px;
+}
+.humburgerMenuButton > span:first-of-type img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.humburgerMenuButton > span:last-of-type {
+    font-size: 16px;
+    font-family: var(--loew-bold);
+    font-weight: var(--loew-bold-700);
+    color: hsl(var(--dark-liver));
+    white-space: nowrap;
+    text-wrap: nowrap;
+}
+
+.restMegaMenu {
+    composes: w-full from global;
+    display: flex;
+    justify-content: center;
+    z-index: 9;
+    position: absolute;
+    top: 47px;
+    left: 0;
+    width: 100%;
+    height: 524px;
+    background-color: hsl(var(--white));
+}
+.otherItemsWrapper {
+    composes: max-w-site from global;
+    composes: lg_px-8 from global;
+    width: 100%;
+    position: relative;
+}
+.otherItemsWrapper > div {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overflow-y: scroll;
+    max-height: 523px;
+}
+.otherItemsWrapper > div::-webkit-scrollbar {
+    display: none;
+}
 /* Large screen styles */
 .megaMenu {
     composes: lg_flex from global;
+    composes: lg_px-8 from global;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.megaMenu > div:last-of-type > a {
+    justify-content: center;
+    color: hsl(var(--international-orange));
+    font-weight: var(--loew-extra-bold-800);
+    font-family: var(--loew-extra-bold);
+    flex-grow: unset;
+}
+
+.overlay {
+    position: fixed;
+    top: 170px;
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 170px);
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 8;
+}
+
+@media (max-width: 992px) {
+    .megaMenu {
+        display: flex;
+        flex-grow: 1;
+        align-items: center;
+        column-gap: 24px;
+        overflow-x: scroll;
+    }
+    .megaMenu::-webkit-scrollbar {
+        display: none;
+    }
+    .megaMenuItemsWrapper {
+        flex-wrap: nowrap;
+        overflow-x: scroll;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        height: 100%;
+        column-gap: 0px;
+    }
+    .megaMenuItemsWrapper::-webkit-scrollbar {
+        display: none;
+    }
+    .megaMenu {
+        background-color: hsl(var(--lotion));
+        scrollbar-width: none;
+    }
+    .megaMenu > div > div {
+        padding-inline-end: 5px;
+        border-inline-end: 1px solid hsl(var(--anti-flash-white));
+        background-color: hsl(var(--lotion));
+    }
+    .megaMenu > div > div:last-of-type {
+        border-inline-end: none;
+    }
 }

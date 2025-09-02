@@ -1,6 +1,5 @@
 .submenuColumn {
-    composes: max-w-[235px] from global;
-    composes: p-5 from global;
+    display: flex;
 }
 
 .heading {
@@ -24,5 +23,30 @@
 }
 
 .submenuChildItem {
-    composes: mb-3 from global;
+    border: 1px solid hsl(var(--bright-gray));
+    border-radius: 8px;
+}
+
+.submenuChildItem a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 24px;
+    padding: 12px 22px;
+}
+
+.submenuChildItem a > img {
+    width: 100px;
+    height: 100px;
+}
+
+.submenuChildItem a > span {
+    display: inline-block;
+    max-width: 170px;
+    white-space: wrap;
+    font-size: 14px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    color: hsl(var(--black));
+    text-align: center;
 }

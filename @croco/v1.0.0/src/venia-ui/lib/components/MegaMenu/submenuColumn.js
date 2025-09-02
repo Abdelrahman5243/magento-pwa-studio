@@ -6,6 +6,7 @@ import resourceUrl from '@magento/peregrine/lib/util/makeUrl';
 import { useStyle } from '../../classify';
 import defaultClasses from './submenuColumn.module.css';
 import PropTypes from 'prop-types';
+import noProductImage from './noProductImage.jpg';
 
 /**
  * The SubmenuColumn component displays columns with categories in submenu
@@ -18,7 +19,8 @@ const SubmenuColumn = props => {
         category,
         categoryUrlSuffix,
         onNavigate,
-        handleCloseSubMenu
+        handleCloseSubMenu,
+        handleCloseMenu
     } = props;
     const classes = useStyle(defaultClasses, props.classes);
 
@@ -27,39 +29,21 @@ const SubmenuColumn = props => {
     );
     let children = null;
 
-    if (category.children.length) {
-        const childrenItems = category.children.map((subCategory, index) => {
-            const { url_path, isActive, name } = subCategory;
-            const categoryUrl = resourceUrl(
-                `/${url_path}${categoryUrlSuffix || ''}`
-            );
-
-            // setting keyboardProps if it is last child of that category
-            const keyboardProps =
-                index === category.children.length - 1
-                    ? props.keyboardProps
-                    : {};
-
-            return (
-                <li key={index} className={classes.submenuChildItem}>
-                    <Link
-                        {...keyboardProps}
-                        className={isActive ? classes.linkActive : classes.link}
-                        data-cy="MegaMenu-SubmenuColumn-link"
-                        to={categoryUrl}
-                        onClick={onNavigate}
-                    >
-                        {name}
-                    </Link>
-                </li>
-            );
-        });
-
-        children = <ul className={classes.submenuChild}>{childrenItems}</ul>;
+    if (category) {
+        const { isActive, name, image, index } = category;
+        return (
+            <li key={index} className={classes.submenuChildItem}>
+                <Link
+                    className={isActive ? classes.linkActive : classes.link}
+                    to={categoryUrl}
+                    onClick={handleCloseMenu}
+                >
+                    <img src={image ? image : noProductImage} alt={name} />
+                    <span>{name}</span>
+                </Link>
+            </li>
+        );
     }
-
-    // setting keyboardProps if category does not have any sub-category
-    const keyboardProps = category.children.length ? {} : props.keyboardProps;
 
     return (
         <div className={classes.submenuColumn}>
@@ -71,6 +55,7 @@ const SubmenuColumn = props => {
                 onClick={() => {
                     handleCloseSubMenu();
                     onNavigate();
+                    handleCloseMenu();
                 }}
             >
                 <span className={classes.heading}>{category.name}</span>
@@ -87,9 +72,9 @@ SubmenuColumn.propTypes = {
         children: PropTypes.array,
         uid: PropTypes.string.isRequired,
         include_in_menu: PropTypes.number,
-        isActive: PropTypes.bool.isRequired,
+        isActive: PropTypes.bool,
         name: PropTypes.string.isRequired,
-        path: PropTypes.array.isRequired,
+        path: PropTypes.array,
         position: PropTypes.number.isRequired,
         url_path: PropTypes.string.isRequired
     }).isRequired,

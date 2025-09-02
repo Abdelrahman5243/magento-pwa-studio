@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Children } from 'react';
 import PropTypes from 'prop-types';
 
 import { useSubMenu } from '@magento/peregrine/lib/talons/MegaMenu/useSubMenu';
@@ -17,14 +17,17 @@ import SubmenuColumn from './submenuColumn';
 const Submenu = props => {
     const {
         items,
-        mainNavWidth,
         isFocused,
         subMenuState,
         handleCloseSubMenu,
         categoryUrlSuffix,
-        onNavigate
+        onNavigate,
+        isOtherItems,
+        index,
+        hoveredLinkIndex,
+        handleCloseMenu
     } = props;
-    const PADDING_OFFSET = 20;
+
     const classes = useStyle(defaultClasses, props.classes);
 
     const talonProps = useSubMenu({
@@ -35,34 +38,46 @@ const Submenu = props => {
 
     const { isSubMenuActive } = talonProps;
 
-    const subMenuClassname = isSubMenuActive
-        ? classes.submenu_active
-        : classes.submenu_inactive;
+    const subMenuClassname =
+        isSubMenuActive || hoveredLinkIndex === index
+            ? classes.submenu_active
+            : classes.submenu_inactive;
 
-    const subMenus = items.map((category, index) => {
-        const keyboardProps =
-            index === items.length - 1 ? talonProps.keyboardProps : {};
-        return (
-            <SubmenuColumn
-                index={index}
-                keyboardProps={keyboardProps}
-                key={category.uid}
-                category={category}
-                categoryUrlSuffix={categoryUrlSuffix}
-                onNavigate={onNavigate}
-                handleCloseSubMenu={handleCloseSubMenu}
-            />
-        );
-    });
+    const subMenus = Children.toArray(
+        items.map((category, index) => {
+            const keyboardProps =
+                index === items.length - 1 ? talonProps.keyboardProps : {};
+            return (
+                <SubmenuColumn
+                    index={index}
+                    keyboardProps={keyboardProps}
+                    key={category.uid}
+                    category={category}
+                    categoryUrlSuffix={categoryUrlSuffix}
+                    onNavigate={onNavigate}
+                    handleCloseMenu={handleCloseMenu}
+                    handleCloseSubMenu={handleCloseSubMenu}
+                />
+            );
+        })
+    );
+
+    const getColumnCount = () => {
+        if (items.length <= 4) return items.length;
+        if (items.length <= 6) return 3;
+        return 4;
+    };
 
     return (
-        <div className={subMenuClassname}>
-            <div
+        <div className={subMenuClassname} data-isotheritems={isOtherItems}>
+            <ul
                 className={classes.submenuItems}
-                style={{ minWidth: mainNavWidth + PADDING_OFFSET }}
+                style={{
+                    '--columns': `${getColumnCount()}`
+                }}
             >
                 {subMenus}
-            </div>
+            </ul>
         </div>
     );
 };
@@ -75,9 +90,9 @@ Submenu.propTypes = {
             children: PropTypes.array.isRequired,
             uid: PropTypes.string.isRequired,
             include_in_menu: PropTypes.number.isRequired,
-            isActive: PropTypes.bool.isRequired,
+            isActive: PropTypes.bool,
             name: PropTypes.string.isRequired,
-            path: PropTypes.array.isRequired,
+            path: PropTypes.array,
             position: PropTypes.number.isRequired,
             url_path: PropTypes.string.isRequired
         })
