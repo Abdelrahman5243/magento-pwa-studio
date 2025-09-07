@@ -6,8 +6,9 @@ import { availableRoutes } from '@magento/venia-ui/lib/components/Routes/routes'
 
 import { useStyle } from '../../classify';
 import defaultClasses from './storeSwitcher.module.css';
-import SwitcherItem from './switcherItem';
 import Shimmer from './storeSwitcher.shimmer';
+import arLangIcon from './ar-lang.svg';
+import enLangIcon from './en-lang.svg';
 
 const StoreSwitcher = props => {
     const {
@@ -16,60 +17,22 @@ const StoreSwitcher = props => {
         currentStoreName,
         handleSwitchStore,
         storeGroups,
-        storeMenuRef,
         storeMenuTriggerRef,
-        storeMenuIsOpen,
-        handleTriggerClick
+        storeMenuIsOpen
     } = useStoreSwitcher({ availableRoutes });
-
+    
     const classes = useStyle(defaultClasses, props.classes);
-    const menuClassName = storeMenuIsOpen ? classes.menu_open : classes.menu;
 
     if (!availableStores) return <Shimmer />;
 
     if (availableStores.size <= 1) return null;
 
-    const groups = [];
     const hasOnlyOneGroup = storeGroups.size === 1;
-
-    storeGroups.forEach((group, key) => {
-        const stores = [];
-        group.forEach(({ storeGroupName, storeName, isCurrent, storeCode }) => {
-            let label;
-            if (hasOnlyOneGroup) {
-                label = `${storeName}`;
-            } else {
-                label = `${storeGroupName} - ${storeName}`;
-            }
-            stores.push(
-                <li
-                    aria-selected={currentStoreName}
-                    role="option"
-                    key={storeCode}
-                    className={classes.menuItem}
-                    data-cy="StoreSwitcher-view"
-                >
-                    <SwitcherItem
-                        active={isCurrent}
-                        onClick={handleSwitchStore}
-                        option={storeCode}
-                    >
-                        {label}
-                    </SwitcherItem>
-                </li>
-            );
+    const storeNames = [];
+    storeGroups.forEach(group => {
+        group.forEach(({ storeName }) => {
+            storeNames.push(storeName);
         });
-
-        groups.push(
-            <ul
-                role="listbox"
-                className={classes.groupList}
-                key={key}
-                data-cy="StoreSwitcher-group"
-            >
-                {stores}
-            </ul>
-        );
     });
 
     let triggerLabel;
@@ -85,20 +48,22 @@ const StoreSwitcher = props => {
                 data-cy="StoreSwitcher-triggerButton"
                 className={classes.trigger}
                 aria-label={currentStoreName}
-                onClick={handleTriggerClick}
+                onClick={() =>
+                    handleSwitchStore(triggerLabel === 'arabic' ? 'default' : 'arabic')
+                }
                 ref={storeMenuTriggerRef}
-                data-cy="StoreSwitcher-trigger"
                 aria-expanded={storeMenuIsOpen}
             >
-                {triggerLabel}
+                <span>{triggerLabel === 'arabic' ? 'EN' : 'AR'}</span>
+                <span>
+                    <img
+                        src={
+                            triggerLabel === 'arabic' ? enLangIcon : arLangIcon
+                        }
+                        alt="lang-icon"
+                    />
+                </span>
             </button>
-            <div
-                ref={storeMenuRef}
-                className={menuClassName}
-                data-cy="StoreSwitcher-menu"
-            >
-                <div className={classes.groups}>{groups}</div>
-            </div>
         </div>
     );
 };

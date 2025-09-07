@@ -13,12 +13,22 @@
 }
 
 .trigger {
-    composes: max-w-[15rem] from global;
     composes: text-ellipsis from global;
     composes: overflow-hidden from global;
     composes: whitespace-nowrap from global;
-
-    composes: sm_max-w-full from global;
+    display: flex;
+    align-items: center;
+    column-gap: 5px;
+}
+.trigger > span:first-child {
+    font-size: 1.6em;
+    font-weight: var(--loew-bold-700);
+    color: hsl(var(--white));
+}
+.trigger > span > img {
+    width: 3.3em;
+    height: 2.3em;
+    object-fit: cover;
 }
 
 .menu {

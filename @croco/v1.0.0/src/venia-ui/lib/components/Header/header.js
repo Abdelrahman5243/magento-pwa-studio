@@ -12,6 +12,7 @@ import CartTrigger from './cartTrigger';
 import OnlineIndicator from './onlineIndicator';
 import { useHeader } from '@magento/peregrine/lib/talons/Header/useHeader';
 import resourceUrl from '@magento/peregrine/lib/util/makeUrl';
+import TopMenu from "./topMenu"
 
 import { useStyle } from '../../classify';
 import defaultClasses from './header.module.css';
@@ -67,6 +68,7 @@ const Header = props => {
         <Fragment>
             <div className={classes.switchersContainer}>
                 <div className={classes.switchers} data-cy="Header-switchers">
+                    <TopMenu />
                 </div>
             </div>
             <div className={headerClass}>
