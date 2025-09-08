@@ -31,12 +31,37 @@
     composes: h-lg from global;
 
     composes: lg_grid from global;
+    font-size: 12px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+}
+.triggerContainer > button.trigger {
+    display: flex;
+    flex-direction: column;
+    row-gap: 5px;
+    position: relative;
+}
+.triggerContainer > button.trigger > span.cartProductsNumbers {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: hsl(var(--international-orange));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--loew-bold);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px;
+    color: hsl(var(--white));
 }
 
 .triggerContainer_open {
     composes: triggerContainer;
-
-    composes: shadow-headerTrigger from global;
 }
 
 .link {

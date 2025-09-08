@@ -1,6 +1,7 @@
 import React, { Fragment, Suspense } from 'react';
 import { shape, string } from 'prop-types';
 import { ShoppingBag as ShoppingCartIcon } from 'react-feather';
+import cartIcon from './cart.svg';
 import { useIntl } from 'react-intl';
 
 import { useCartTrigger } from '@magento/peregrine/lib/talons/Header/useCartTrigger';
@@ -38,6 +39,10 @@ const CartTrigger = props => {
         },
         { count: itemCount }
     );
+    const cartText = formatMessage({
+        id: 'header.cart',
+        defaultMessage: 'Cart'
+    });    
     const itemCountDisplay = itemCount > 99 ? '99+' : itemCount;
     const triggerClassName = miniCartIsOpen
         ? classes.triggerContainer_open
@@ -50,9 +55,6 @@ const CartTrigger = props => {
     ) : null;
 
     const cartTrigger = hideCartTrigger ? null : (
-        // Because this button behaves differently on desktop and mobile
-        // we render two buttons that differ only in their click handler
-        // and control which one displays via CSS.
         <Fragment>
             <div className={triggerClassName} ref={miniCartTriggerRef}>
                 <button
@@ -62,7 +64,8 @@ const CartTrigger = props => {
                     onClick={handleTriggerClick}
                     data-cy="CartTrigger-trigger"
                 >
-                    <Icon src={ShoppingCartIcon} />
+                    <img src={cartIcon} alt="cart-icon" />
+                    <span>{cartText}</span>
                     {maybeItemCounter}
                 </button>
             </div>
@@ -72,7 +75,7 @@ const CartTrigger = props => {
                 className={classes.link}
                 onClick={handleLinkClick}
             >
-                <Icon src={ShoppingCartIcon} />
+                <img src={cartIcon} alt="cart-icon" />
                 {maybeItemCounter}
             </button>
             <Suspense fallback={null}>

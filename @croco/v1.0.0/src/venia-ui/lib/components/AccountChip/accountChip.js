@@ -5,6 +5,8 @@ import { Loader, User as AccountIcon } from 'react-feather';
 
 import { useAccountChip } from '@magento/peregrine/lib/talons/AccountChip/useAccountChip';
 import { useStyle } from '@magento/venia-ui/lib/classify';
+import accountIcon from './accountIcon.svg';
+import { Link } from 'react-router-dom';
 
 import Icon from '../Icon';
 import defaultClasses from './accountChip.module.css';
@@ -38,9 +40,9 @@ const AccountChip = props => {
     const ariaLabelMyMenu =
         currentUser != null
             ? formatMessage({
-                  id: 'Hi' + currentUser.firstname,
-                  defaultMessage: 'Hi' + currentUser.firstname
-              })
+                id: 'Hi' + currentUser.firstname,
+                defaultMessage: 'Hi' + currentUser.firstname
+            })
             : '';
 
     const ariaLabel = isUserSignedIn ? ariaLabelMyMenu : '';
@@ -61,19 +63,33 @@ const AccountChip = props => {
         }
     }
 
+    if (chipText === 'Sign In') {
+        chipText = formatMessage({
+            id: 'accountTrigger.signIn',
+            defaultMessage: 'Sign In'
+        });
+    } else if (chipText === 'Account') {
+        chipText = formatMessage({
+            id: 'Account',
+            defaultMessage: 'Account'
+        });
+    }
+
     return (
-        <span className={classes.root}>
-            <Icon src={AccountIcon} />
-            <span
-                aria-label={ariaLabel}
-                aria-atomic="true"
-                aria-live="polite"
-                data-cy="AccountChip-text"
-                className={classes.text}
-            >
-                {chipText}
+        <Link to="/customer/account/login/">
+            <span className={classes.root}>
+                <img src={accountIcon} alt="Signin" />
+                <span
+                    aria-label={ariaLabel}
+                    aria-atomic="true"
+                    aria-live="polite"
+                    data-cy="AccountChip-text"
+                    className={classes.text}
+                >
+                    {chipText}
+                </span>
             </span>
-        </span>
+        </Link >
     );
 };
 
