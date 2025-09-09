@@ -167,6 +167,8 @@
 }
 
 .root :global .slick-dots {
+    position: absolute;
+    bottom: 5px;
     display: block;
     list-style: none;
     margin: 0;
@@ -197,6 +199,7 @@
     text-indent: -99999px;
     transition: 0.5s;
     width: 15px;
+    height: 8px;
 }
 .root :global .slick-dots li button:hover {
     filter: brightness(80%);

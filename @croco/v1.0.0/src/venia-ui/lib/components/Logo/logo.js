@@ -3,7 +3,8 @@ import { useIntl } from 'react-intl';
 import PropTypes from 'prop-types';
 import { useStyle } from '../../classify';
 import Image from '../Image';
-import logo from './VeniaLogo.svg';
+import logo from './logo.png';
+import mobileLogo from './mobile-logo.svg';
 
 /**
  * A component that renders a logo in the header.
@@ -15,7 +16,7 @@ import logo from './VeniaLogo.svg';
  * @returns {React.Element} A React component that displays a logo.
  */
 const Logo = props => {
-    const { height, width } = props;
+    const { height, width, isDesktop = true } = props;
     const classes = useStyle({}, props.classes);
     const { formatMessage } = useIntl();
 
@@ -24,11 +25,11 @@ const Logo = props => {
     return (
         <Image
             classes={{ image: classes.logo }}
-            height={height}
-            src={logo}
+            height={isDesktop ? height : 43}
+            src={isDesktop ? logo : mobileLogo}
             alt={title}
             title={title}
-            width={width}
+            width={isDesktop ? width : 32}
         />
     );
 };
@@ -48,12 +49,13 @@ Logo.propTypes = {
         logo: PropTypes.string
     }),
     height: PropTypes.number,
-    width: PropTypes.number
+    width: PropTypes.number,
+    isDesktop: PropTypes.bool
 };
 
 Logo.defaultProps = {
-    height: 18,
-    width: 102
+    height: 53,
+    width: 187
 };
 
 export default Logo;

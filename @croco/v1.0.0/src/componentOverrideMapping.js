@@ -1,6 +1,8 @@
 module.exports = componentOverride = {
     /* --------------------------------- Global --------------------------------- */
     [`@magento/peregrine/lib/util/getOutOfStockVariants.js`]: '@croco/v1.0.0/src/peregrine/lib/util/getOutOfStockVariants.js',
+    [`@magento/pagebuilder/lib/pagebuilder.js`]: `@croco/v1.0.0/src/pagebuilder/lib/pagebuilder.js`,
+
 
     /* --------------------------------- Talons --------------------------------- */
     [`@magento/peregrine/lib/talons/SearchPage/useSearchPage.js`]:'@croco/v1.0.0/src/peregrine/lib/talons/SearchPage/useSearchPage.js',

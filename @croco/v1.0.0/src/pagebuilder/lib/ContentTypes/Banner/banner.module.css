@@ -9,6 +9,7 @@ a.link {
     overflow-wrap: break-word;
     word-wrap: break-word;
     overflow: hidden;
+    border-radius: 45px;
 }
 .overlay {
     padding: 30px;

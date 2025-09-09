@@ -508,5 +508,8 @@
     "Form.postalCode":"ZIP / Postal Code Required",
     "Form.phonenumber":"Phone Number Required",
     "ProductOptions.productSize":"Fashion size {label}",
-    "productOptions.selectedSize":"Fashion size {label} button selected"
+    "productOptions.selectedSize":"Fashion size {label} button selected",
+    "topMenuText": "Shipping within: 48 hours | Warranty up to 10 years | Installment of your purchases",
+    "header.searchPlaceHolder": "What's on your mind?",
+    "ourBranchesAddresses": "Branches"
 }
