@@ -61,6 +61,11 @@ export const StoreTitle = props => {
             : STORE_NAME;
     }, [storeNameData]);
 
+    // lang & dir logic
+    const isArabicStore = storeNameData?.storeConfig?.store_code === 'arabic';
+    const lang = isArabicStore ? 'ar-EG' : 'en-US';
+    const dir = isArabicStore ? 'rtl' : 'ltr';
+
     let titleText;
     if (children) {
         titleText = `${children} - ${storeName}`;
@@ -70,6 +75,7 @@ export const StoreTitle = props => {
 
     return (
         <Helmet>
+            <html lang={lang} dir={dir} />
             <title {...tagProps}>{titleText}</title>
         </Helmet>
     );

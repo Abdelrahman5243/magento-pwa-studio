@@ -9,6 +9,8 @@
     @apply font-normal;
     @apply leading-none;
     @apply antialiased;
+    max-width: 100vw;
+    overflow-x: hidden;
 }
 
 :global(html[data-scroll-lock='true']),

@@ -16,6 +16,8 @@ import TextInput from '../TextInput';
 import LinkButton from '../LinkButton';
 import Shimmer from './newsletter.shimmer';
 import defaultClasses from './newsletter.module.css';
+// import { Swiper, SwiperSlide } from 'swiper/react';
+// import 'swiper/css';
 
 const Newsletter = props => {
     const { formatMessage } = useIntl();
@@ -45,6 +47,10 @@ const Newsletter = props => {
             });
         }
     }, [addToast, formatMessage, newsLetterResponse]);
+    const EmailPlaceholder = formatMessage({
+        id: 'footer.EmailPlaceholder',
+        defaultMessage: 'Email'
+    });
 
     if (isLoading) {
         return <Shimmer />;
@@ -67,51 +73,27 @@ const Newsletter = props => {
 
     return (
         <div className={classes.root} data-cy={'Newsletter-root'}>
-            {maybeLoadingIndicator}
-            <span data-cy="Newsletter-title" className={classes.title}>
-                <FormattedMessage
-                    id={'newsletter.titleText'}
-                    defaultMessage={'Subscribe to Venia'}
-                />
-            </span>
+            {/* {maybeLoadingIndicator} */}
 
-            <p
-                data-cy="Newsletter-infoText"
-                className={classes.newsletter_text}
-            >
-                <FormattedMessage
-                    id={'newsletter.infoText'}
-                    defaultMessage={
-                        'Recieve the latest news, update and special offers right to your inbox.'
-                    }
-                />
-            </p>
-            <FormError
-                allowErrorMessages
-                errors={Array.from(errors.values())}
-            />
             <Form
                 getApi={setFormApi}
                 className={classes.form}
                 onSubmit={handleSubmit}
             >
-                <Field
-                    id="emailNews"
-                    label={formatMessage({
-                        id: 'global.email',
-                        defaultMessage: 'Email'
-                    })}
-                >
+                <Field id="email">
                     <TextInput
+                        placeholder={EmailPlaceholder}
+                        className={classes.emailInput}
                         autoComplete="email"
                         field="email"
-                        id="emailNews"
+                        id="email"
                         validate={isRequired}
                     />
                 </Field>
-                <LinkButton
-                    data-cy="Newsletter-submitButton"
-                    className={classes.subscribe_link}
+
+                <Button
+                    className={classes.subscribeButton}
+                    priority="normal"
                     type="submit"
                     disabled={isBusy}
                     onClick={clearErrors}
@@ -120,21 +102,24 @@ const Newsletter = props => {
                         id={'newsletter.subscribeText'}
                         defaultMessage={'Subscribe'}
                     />
-                </LinkButton>
-                <div className={classes.buttonsContainer}>
-                    <Button
-                        priority="normal"
-                        type="submit"
-                        disabled={isBusy}
-                        onClick={clearErrors}
-                    >
-                        <FormattedMessage
-                            id={'newsletter.subscribeText'}
-                            defaultMessage={'Subscribe'}
-                        />
-                    </Button>
-                </div>
+                </Button>
             </Form>
+            <FormError
+                allowErrorMessages
+                errors={Array.from(errors.values())}
+            />
+
+            {/* <Swiper
+                spaceBetween={50}
+                slidesPerView={3}
+                onSlideChange={() => console.log('slide change')}
+                onSwiper={(swiper) => console.log(swiper)}
+            >
+                <SwiperSlide>Slide 1</SwiperSlide>
+                <SwiperSlide>Slide 2</SwiperSlide>
+                <SwiperSlide>Slide 3</SwiperSlide>
+                <SwiperSlide>Slide 4</SwiperSlide>
+            </Swiper> */}
         </div>
     );
 };

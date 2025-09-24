@@ -1,79 +1,14 @@
 .root {
-    composes: col-span-6 from global;
-    composes: gap-none from global;
-    composes: grid from global;
-    composes: items-start from global;
-    composes: max-w-[20rem] from global;
-    composes: mx-auto from global;
-    composes: relative from global;
-
-    composes: sm_col-span-3 from global;
+    width: 100%;
 }
 
 .form {
-    composes: gap-y-xs from global;
-    composes: grid from global;
-    composes: relative from global;
-}
-
-.form input {
-    padding-right: calc(
-        theme(spacing[7.5]) * var(--iconsAfter) + theme(spacing[2.5]) +
-            theme(spacing[20])
-    );
-}
-
-@media screen(-md) {
-    .form input {
-        padding-right: calc(
-            theme(spacing[7.5]) * var(--iconsAfter) + theme(spacing[2.5])
-        );
-    }
+    display: flex;
+    align-items: center;
 }
 
 .form label {
-    @apply absolute;
-    @apply z-behind;
-}
-
-.buttonsContainer {
-    composes: gap-sm from global;
-    composes: grid from global;
-    composes: grid-flow-row from global;
-    composes: justify-center from global;
-    composes: mt-xs from global;
-    composes: w-full from global;
-
-    composes: md_hidden from global;
-}
-
-.title {
-    composes: block from global;
-    composes: font-semibold from global;
-    composes: mb-xs from global;
-    composes: text-colorDefault from global;
-    composes: text-sm from global;
-}
-
-.subscribe_link {
-    composes: absolute from global;
-    composes: bg-white from global;
-    composes: hidden from global;
-    composes: max-h-[35px] from global;
-    composes: px-3 from global;
-    composes: py-0 from global;
-    composes: right-1 from global;
-    composes: text-colorDefault from global;
-    composes: top-0 from global;
-    composes: underline from global;
-    min-height: 35px;
-    transform: translateY(7%);
-
-    composes: md_inline-block from global;
-}
-
-.newsletter_text {
-    composes: mb-sm from global;
+    display: none;
 }
 
 .loadingContainer {
@@ -85,4 +20,65 @@
     composes: top-0 from global;
     composes: w-full from global;
     composes: z-mask from global;
+}
+
+.form > div > span > span:nth-child(1) > input {
+    border: 1px solid hsl(var(--cultured));
+    border-radius: 8px 0 0 8px;
+    background-color: hsl(var(--cultured));
+    outline: none;
+    padding-block: 24px;
+}
+.form > div:nth-child(1) {
+    flex-grow: 1 !important;
+    position: relative;
+}
+
+.form > div:nth-child(1) > p {
+    position: absolute;
+    bottom: -24px;
+}
+
+.form > div > span > span:nth-child(1) > input:focus {
+    border-color: hsl(var(--Chinese-Silver));
+    color: hsl(var(--onyx));
+}
+
+.form > div > span > span:nth-child(1) > input::placeholder {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.subscribeButton {
+    font-family: var(--loew-medium);
+    background-color: hsl(var(--international-orange));
+    color: hsl(var(--white));
+    border: none;
+    padding: 10px 25px;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: var(--loew-medium-500);
+    transition: all 0.3s ease;
+}
+.subscribeButton:hover {
+    background-color: hsl(var(--blood));
+}
+
+@media (max-width: 992px) {
+    .subscribeButton {
+        font-size: 14px;
+        padding: 10px 10px;
+    }
+    .form > div > span > span:nth-child(1) > input {
+        padding-block: 20px;
+    }
+}
+
+:global([dir="rtl"]) .form > div > span > span:nth-child(1) > input {
+    border-radius: 0 8px 8px 0; 
+}
+
+:global([dir="rtl"]) .subscribeButton {
+    border-radius: 8px 0 0 8px; 
 }

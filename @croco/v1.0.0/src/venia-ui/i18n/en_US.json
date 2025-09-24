@@ -280,7 +280,6 @@
     "navHeader.myAccountText": "My Account",
     "navHeader.signInText": "Sign In",
     "navigationTrigger.ariaLabel": "Toggle navigation panel",
-    "newsletter.subscribeMessage": "The email address is subscribed.",
     "newsletter.loadingText": "Subscribing",
     "newsletter.titleText": "Subscribe to Venia",
     "newsletter.subscribeText": "Subscribe",
@@ -511,5 +510,8 @@
     "productOptions.selectedSize":"Fashion size {label} button selected",
     "topMenuText": "Shipping within: 48 hours | Warranty up to 10 years | Installment of your purchases",
     "header.searchPlaceHolder": "What's on your mind?",
-    "ourBranchesAddresses": "Branches"
+    "ourBranchesAddresses": "Branches",
+    "newsletter.subscribeMessage":"The email address is subscribed.",
+    "footer.EmailPlaceholder":"Email",
+    "footer.newsletterLabel":"Subscribe to our newsletter to get all the offers"
 }

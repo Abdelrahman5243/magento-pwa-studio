@@ -11,4 +11,5 @@ module.exports = componentOverride = {
     [`@magento/venia-ui/lib/components/App/app.js`]: `@croco/v1.0.0/src/venia-ui/lib/components/App/app.js`,
     [`@magento/venia-ui/lib/components/Main/main.js`]: `@croco/v1.0.0/src/venia-ui/lib/components/Main/main.js`,
     [`@magento/venia-ui/lib/components/Header/header.js`]: `@croco/v1.0.0/src/venia-ui/lib/components/Header/header.js`,
+    [`@magento/venia-ui/lib/components/Gallery/item.js`]:`@croco/v1.0.0/src/venia-ui/lib/components/Gallery/item.js`
 };

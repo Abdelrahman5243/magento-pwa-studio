@@ -8,35 +8,29 @@ import {
     string,
     object
 } from 'prop-types';
-import SlickSlider from 'react-slick';
 import defaultClasses from './slider.module.css';
+import shallowMerge from '@croco/v1.0.0/src/peregrine/lib/util/shallowMerge.js';
 import { useStyle } from '@magento/venia-ui/lib/classify';
 import { useMediaQuery } from '@magento/peregrine/lib/hooks/useMediaQuery';
 import { jarallax } from 'jarallax';
 
-/**
- * Page Builder Slider component.
- *
- * This component is part of the Page Builder / PWA integration. It can be consumed without Page Builder.
- *
- * @typedef Slider
- * @kind functional component
- *
- * @param {props} props React component props
- *
- * @returns {React.Element} A React component that displays a Slider which contains slides.
- */
+import { Swiper, SwiperSlide } from 'swiper/react/swiper-react.js';
+import SwiperCore, { Navigation, Autoplay, Pagination } from 'swiper';
+import 'swiper/swiper-bundle.css';
+
+SwiperCore.use([Navigation, Autoplay, Pagination]);
+
 const Slider = props => {
-    const classes = useStyle(defaultClasses, props.classes);
+    const mergedClasses = shallowMerge(defaultClasses, props.classes || {});
+    const classes = useStyle(mergedClasses, props.classes);
 
     const {
         minHeight,
         autoplay,
         autoplaySpeed,
-        fade,
-        infinite,
-        showArrows,
-        showDots,
+        infinite = true,
+        showArrows = false,
+        showDots = false,
         textAlign,
         border,
         borderColor,
@@ -73,40 +67,6 @@ const Slider = props => {
         paddingBottom,
         paddingLeft
     };
-    const jarallaxInstances = {};
-
-    const sliderSettings = {
-        dots: showDots,
-        arrows: showArrows,
-        lazyLoad: 'ondemand',
-        afterChange: () => {
-            Object.keys(jarallaxInstances).map(key => {
-                jarallax(jarallaxInstances[key].element, 'onScroll');
-            });
-        },
-        infinite,
-        autoplay,
-        autoplaySpeed,
-        fade
-    };
-    // Override classes on banner to ensure min height is respected
-    Children.map(children, (child, index) => {
-        if (child.props && child.props.data) {
-            child.props.data.classes = {
-                root: classes.bannerRoot,
-                link: classes.bannerLink,
-                wrapper: classes.bannerWrapper,
-                posterOverlay: classes.bannerPosterOverlay
-            };
-            child.props.data.getParallax = (element, options) => {
-                jarallaxInstances[index] = {
-                    element,
-                    options
-                };
-            };
-        }
-        return child;
-    });
 
     return (
         <div
@@ -115,45 +75,25 @@ const Slider = props => {
             className={[classes.root, ...cssClasses].join(' ')}
             style={{ ...dynamicStyles, ...mediaQueryStyles }}
         >
-            <SlickSlider {...sliderSettings}>{children}</SlickSlider>
+            <Swiper
+                slidesPerView={1}
+                spaceBetween={0}
+                navigation={showArrows}
+                loop={infinite}
+                autoplay={{
+                    delay: autoplaySpeed || 3000,
+                    disableOnInteraction: false
+                }}
+                pagination={showDots ? { clickable: true } : false}
+            >
+                {Children.map(children, (child, index) => (
+                    <SwiperSlide key={index}>{child}</SwiperSlide>
+                ))}
+            </Swiper>
         </div>
     );
 };
 
-/**
- * Props for {@link Slider}
- *
- * @typedef props
- *
- * @property {Object} classes An object containing the class names for the Slider
- * @property {String} classes.root CSS class for the slider root element
- * @property {String} classes.bannerRoot CSS class for the child banner item
- * @property {String} classes.bannerLink CSS class for the child banner item
- * @property {String} classes.bannerWrapper CSS class for the child banner item
- * @property {String} classes.bannerPosterOverlay CSS class for the child banner item
- * @property {String} minHeight CSS minimum height property
- * @property {String} autoplay Whether the slider should autoplay
- * @property {String} autoplaySpeed The speed at which the autoplay should move the slide on
- * @property {String} fade Fade between slides
- * @property {String} infinite Whether to infinitely scroll the slider
- * @property {String} showArrows Whether to show arrows on the slide for navigation
- * @property {String} showDots Whether to show navigation dots at the bottom of the slider
- * @property {String} textAlign Alignment of content within the slider
- * @property {String} border CSS border property
- * @property {String} borderColor CSS border color property
- * @property {String} borderWidth CSS border width property
- * @property {String} borderRadius CSS border radius property
- * @property {String} marginTop CSS margin top property
- * @property {String} marginRight CSS margin right property
- * @property {String} marginBottom CSS margin bottom property
- * @property {String} marginLeft CSS margin left property
- * @property {Array} mediaQueries List of media query rules to be applied to the component
- * @property {String} paddingTop CSS padding top property
- * @property {String} paddingRight CSS padding right property
- * @property {String} paddingBottom CSS padding bottom property
- * @property {String} paddingLeft CSS padding left property
- * @property {Array} cssClasses List of CSS classes to be applied to the component
- */
 Slider.propTypes = {
     classes: shape({
         root: string,
@@ -166,7 +106,6 @@ Slider.propTypes = {
     minHeight: string,
     autoplay: bool,
     autoplaySpeed: number,
-    fade: bool,
     infinite: bool,
     showArrows: bool,
     showDots: bool,

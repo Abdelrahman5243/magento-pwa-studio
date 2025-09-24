@@ -9,7 +9,7 @@
     flex-wrap: wrap;
     align-items: center;
     column-gap: 24px;
-    justify-content: space-between;
+    justify-content: center;
     height: 34px;
     overflow: hidden;
 }
@@ -128,13 +128,11 @@
         display: none;
     }
     .megaMenu {
-        background-color: hsl(var(--lotion));
         scrollbar-width: none;
     }
     .megaMenu > div > div {
         padding-inline-end: 5px;
         border-inline-end: 1px solid hsl(var(--anti-flash-white));
-        background-color: hsl(var(--lotion));
     }
     .megaMenu > div > div:last-of-type {
         border-inline-end: none;

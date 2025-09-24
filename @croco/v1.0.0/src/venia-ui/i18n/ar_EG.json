@@ -4,5 +4,12 @@
     "topMenuText": "الشحن خلال : 48 ساعة | ضمان حتي 10 سنوات | قسَط مشترياتك",
     "header.cart": "عربة التسوق",
     "header.searchPlaceHolder": "وش اللي بخاطرك ؟",
-    "ourBranchesAddresses": "فروعنا"
+    "ourBranchesAddresses": "فروعنا",
+    "newsletter.subscribeMessage": "تم اشتراك البريد الإلكتروني.",
+    "footer.EmailPlaceholder": "البريد الإلكتروني",
+    "footer.newsletterLabel": "اشترك في نشرتنا الإخبارية للحصول على جميع العروض",
+    "newsletter.loadingText": "جاري الاشتراك",
+    "newsletter.titleText": "الاشتراك في Venia",
+    "newsletter.subscribeText": "اشتراك",
+    "newsletter.infoText": "تلقي آخر الأخبار والتحديثات والعروض الخاصة مباشرةً إلى بريدك الإلكتروني."
 }

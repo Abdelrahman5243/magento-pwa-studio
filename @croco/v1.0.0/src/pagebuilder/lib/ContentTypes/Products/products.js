@@ -65,7 +65,7 @@ const Products = props => {
         slidesToShow = 5,
         slidesToShowMedium = 4,
         slidesToShowSmall = 2,
-        slidesToShowSmallCenterMode = 1
+        slidesToShowSmallCenterMode = 4
     } = props;
 
     const dynamicStyles = {
@@ -310,15 +310,6 @@ export const GET_PRODUCTS_BY_URL_KEY = gql`
                 url_key
             }
             total_count
-            filters {
-                name
-                filter_items_count
-                request_var
-                filter_items {
-                    label
-                    value_string
-                }
-            }
         }
     }
 `;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useEffect} from 'react';
 import { shape, string } from 'prop-types';
 
 import { useStoreSwitcher } from '@magento/peregrine/lib/talons/Header/useStoreSwitcher';
@@ -41,6 +41,14 @@ const StoreSwitcher = props => {
     } else {
         triggerLabel = `${currentGroupName} - ${currentStoreName}`;
     }
+
+    // useEffect(() => {
+    //     if (currentStoreName?.toLowerCase().includes('arabic')) {
+    //         document.documentElement.setAttribute('dir', 'rtl');
+    //     } else {
+    //         document.documentElement.setAttribute('dir', 'ltr');
+    //     }
+    // }, [currentStoreName]);
 
     return (
         <div className={classes.root} data-cy="StoreSwitcher-root">

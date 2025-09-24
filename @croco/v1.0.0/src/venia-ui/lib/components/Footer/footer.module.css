@@ -1,11 +1,8 @@
 .root {
-    composes: border-t-2 from global;
-    composes: border-solid from global;
-    composes: border-light from global;
     composes: gap-y-16 from global;
-    composes: grid from global;
+    /* composes: grid from global; */
+
     composes: leading-normal from global;
-    composes: max-w-site from global;
     composes: min-h-[15rem] from global;
     composes: mx-auto from global;
     composes: my-0 from global;
@@ -13,6 +10,13 @@
     composes: text-sm from global;
     composes: text-subtle from global;
     composes: w-full from global;
+}
+.root.categoriesPage{
+    display: none;
+}
+
+.emailFooter form {
+    align-items: unset !important;
 }
 
 .links {
@@ -137,4 +141,41 @@
 .logo {
     height: var(--height);
     width: var(--width);
+}
+.emailFooter {
+    border-top: 1px solid hsl(var(--gainsboro));
+    border-bottom: 1px solid hsl(var(--gainsboro));
+    padding-block: 32px;
+}
+
+.newsletterContent {
+    composes: lg_px-8 from global !important;
+    composes: max-w-site from global;
+    display: grid;
+    align-items: center !important;
+    grid-template-columns: repeat(2, 1fr);
+    margin-inline: auto;
+}
+
+.newsletterLabel {
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    font-size: 20px;
+    color: hsl(var(--black));
+}
+
+@media (max-width: 992px) {
+    .newsletterContent {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+        gap: 16px;
+        padding-inline: 32px;
+    }
+    .subscribeButton {
+        font-size: 14px;
+    }
+    .newsletterLabel {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
 }

@@ -1,4 +1,5 @@
 .root {
+    margin-top: 1rem;
 }
 a.link {
     text-decoration: none;
@@ -62,6 +63,7 @@ a.link {
     composes: overlay;
     align-content: center;
     justify-content: center;
+    height: 500px;
 }
 .posterOverlayHover {
     composes: posterOverlay;
@@ -101,4 +103,19 @@ a.link {
 .root :global [id*='jarallax-container'] img {
     margin: auto !important;
     transform: none !important;
+}
+
+/* Use :global to target Swiper pagination bullets */
+:global(.swiper .swiper-pagination-bullet) {
+    width: 25px;
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 1;
+    margin: 0 6px;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+:global(.swiper .swiper-pagination-bullet-active) {
+    background-color: #000000; 
 }

@@ -3,7 +3,6 @@ const HTMLWebpackPlugin = require('html-webpack-plugin');
 const webpack = require('webpack');
 const fs = require('fs');
 const { promisify } = require('util');
-const path = require('path');
 
 const {
     getMediaURL,
@@ -73,20 +72,6 @@ module.exports = async env => {
         ({ store_code }) => store_code === process.env.STORE_VIEW_CODE
     );
 
-    /**
-     * Here we check the STORE_VIEW_CODE for multistore setup and generate
-     * the index.html content to have the store code in script url
-     * and placed the assets in storeview specific folder inside dist
-     */
-    if (process.env.USE_STORE_CODE_IN_URL && process.env.STORE_VIEW_CODE) {
-        const storeViewCode = process.env.STORE_VIEW_CODE;
-        config.output = {
-            ...config.output,
-            publicPath: `/${storeViewCode}/`,
-            path: path.resolve(__dirname, 'dist', storeViewCode)
-        };
-    }
-
     global.MAGENTO_MEDIA_BACKEND_URL = mediaUrl;
     global.LOCALE = storeConfigData.locale.replace('_', '-');
     global.AVAILABLE_STORE_VIEWS = availableStores;
@@ -136,7 +121,7 @@ module.exports = async env => {
             AVAILABLE_STORE_VIEWS: JSON.stringify(availableStores),
             DEFAULT_LOCALE: JSON.stringify(global.LOCALE),
             DEFAULT_COUNTRY_CODE: JSON.stringify(
-                process.env.DEFAULT_COUNTRY_CODE || 'US'
+                process.env.DEFAULT_COUNTRY_CODE || 'SA'
             ),
             __DEV__: process.env.NODE_ENV !== 'production'
         }),
@@ -198,6 +183,16 @@ module.exports = async env => {
     //         maxChunks: 1
     //     })
     // );
+
+    config.module.rules.push({
+        test: /\.(otf)$/,
+        use: {
+            loader: 'file-loader',
+            options: {
+                name: '[name].[ext]'
+            }
+        }
+    });
 
     return [config];
 };
