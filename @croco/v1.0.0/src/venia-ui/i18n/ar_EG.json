@@ -11,5 +11,6 @@
     "newsletter.loadingText": "جاري الاشتراك",
     "newsletter.titleText": "الاشتراك في Venia",
     "newsletter.subscribeText": "اشتراك",
-    "newsletter.infoText": "تلقي آخر الأخبار والتحديثات والعروض الخاصة مباشرةً إلى بريدك الإلكتروني."
+    "newsletter.infoText": "تلقي آخر الأخبار والتحديثات والعروض الخاصة مباشرةً إلى بريدك الإلكتروني.",
+    "addToCartButton.addItemToCart":"أضف إلى عربة التسوق"
 }

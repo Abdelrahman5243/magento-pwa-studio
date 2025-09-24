@@ -32,6 +32,7 @@
     "@magento/experience-platform-connector": "~1.0.10",
     "@magento/pwa-buildpack": "~11.5.3",
     "dompurify": "~3.2.4",
+    "jwt-decode": "^4.0.0",
     "swiper": "7"
   },
   "devDependencies": {

@@ -12,6 +12,7 @@
 .pagination {
     composes: relative from global;
     composes: bottom-0 from global;
+    composes: py-xs from global;
 }
 
 .placeholder {
@@ -58,25 +59,49 @@
 
 .headerButtons {
     composes: flex from global;
-    composes: justify-center from global;
-    composes: pb-sm from global;
+    composes: p-sm from global;
     composes: basis-full from global;
 
-    composes: lg_justify-end from global;
     composes: lg_pb-0 from global;
+
 }
 
 .contentWrapper {
     composes: w-full from global;
-
+    composes: gap-4 from global;
     composes: lg_flex from global;
 }
 
 .sidebar {
     composes: hidden from global;
-
     composes: lg_flex from global;
     composes: lg_self-start from global;
-    composes: lg_pt-16 from global;
     composes: lg_w-filterSidebarWidth from global;
+}
+
+@media (min-width : 768px) {
+
+    .sidebar,
+    .categoryContent {
+        border: solid 1px #e4e4e4;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+}
+
+@media (max-width:768px) {
+    .headerButtons {
+        position: fixed;
+        bottom: 20px;
+        z-index: 1000;
+    }
+
+}
+
+.headerButtons>button:first-child {
+
+    background-color: hsl(var(--black));
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #e4e4e4;
 }

@@ -11,7 +11,7 @@ import { navButtons } from './constants';
 
 const Pagination = props => {
     const { currentPage, setPage, totalPages } = props.pageControl;
-    const { formatMessage } = useIntl();
+    const { formatMessage, locale } = useIntl();
     const classes = useStyle(defaultClasses, props.classes);
 
     const talonProps = usePagination({
@@ -50,16 +50,11 @@ const Pagination = props => {
     }
 
     return (
-        <div className={classes.root} data-cy="Pagination-root">
-            <NavButton
-                name={navButtons.firstPage.name}
-                active={isActiveLeft}
-                onClick={handleLeftSkip}
-                buttonLabel={formatMessage({
-                    id: 'pagination.firstPage',
-                    defaultMessage: navButtons.firstPage.buttonLabel
-                })}
-            />
+        <div
+            className={classes.root}
+            data-cy="Pagination-root"
+            style={{ direction: locale === 'ar' ? 'rtl' : 'ltr' }}
+        >
             <NavButton
                 name={navButtons.prevPage.name}
                 active={isActiveLeft}
@@ -71,21 +66,13 @@ const Pagination = props => {
             />
             {navigationTiles}
             <NavButton
+                classes={classes.nextPage}
                 name={navButtons.nextPage.name}
                 active={isActiveRight}
                 onClick={handleNavForward}
                 buttonLabel={formatMessage({
                     id: 'pagination.nextPage',
                     defaultMessage: navButtons.nextPage.buttonLabel
-                })}
-            />
-            <NavButton
-                name={navButtons.lastPage.name}
-                active={isActiveRight}
-                onClick={handleRightSkip}
-                buttonLabel={formatMessage({
-                    id: 'pagination.lastPage',
-                    defaultMessage: navButtons.lastPage.buttonLabel
                 })}
             />
         </div>

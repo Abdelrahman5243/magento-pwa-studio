@@ -1,5 +1,5 @@
 .root {
-    --stroke: var(--venia-global-color-gray-600);
+    /* --stroke: var(--venia-global-color-gray-600); */
 
     composes: gap-3 from global;
     composes: grid from global;
@@ -12,8 +12,29 @@
     grid-template-columns: min-content 1fr;
 }
 
+.root.labelWithColorOption>span:last-child {
+    display: none;
+}
+
+.root.labelWithColorOption>input:checked+span {
+    outline: 2px solid var(--color-option);
+    border-radius: 50%;
+    position: relative;
+}
+
+.root.labelWithColorOption>input:checked+span svg:nth-of-type(2) {
+    display: inline;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+}
+
 .input {
     composes: appearance-none from global;
+    box-shadow: none !important;
     composes: bg-transparent from global;
     composes: border-2 from global;
     composes: border-solid from global;
@@ -39,30 +60,51 @@
     composes: pointer-events-none from global;
     composes: w-[1.5rem] from global;
     grid-area: input;
+    color: hsl(var(--spanish-gray));
 }
 
-.icon svg {
-    stroke: rgb(var(--stroke));
+.icon.isColorOption {
+    color: transparent;
+}
+
+.icon.isColorOption svg {
+    fill: var(--color-option);
 }
 
 .label {
     composes: cursor-pointer from global;
     composes: justify-self-start from global;
-    composes: text-colorDefault from global;
+    /* composes: text-colorDefault from global; */
     grid-area: label;
+    color: hsla(0, 0%, 32%, 1);
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    font-size: 14px;
 }
 
 /* When the input is disabled, update the cursor on the sibling label element. */
-.input:disabled ~ .label {
+.input:disabled~.label {
     @apply cursor-default;
 }
 
-.input:checked:enabled + .icon {
-    --stroke: var(--venia-brand-color-1-700);
+.input:checked:enabled+.icon {
+    /* --stroke: var(--venia-brand-color-1-700); */
 }
 
 .input_shimmer {
     composes: h-[1.5rem] from global;
     composes: rounded from global;
     composes: w-[1.5rem] from global;
+}
+
+@media (max-width: 992px) {
+    .label {
+        font-size: 12px;
+    }
+
+    .root.labelWithColorOption>span:last-child {
+        display: block;
+        position: absolute;
+        left: 58px;
+    }
 }

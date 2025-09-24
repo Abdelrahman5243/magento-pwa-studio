@@ -31,6 +31,8 @@ import DEFAULT_OPERATIONS from './category.gql';
  * @returns {object}    result.categoryData - Category data.
  * @returns {bool}      result.isLoading - Category data loading.
  * @returns {string}    result.metaDescription - Category meta description.
+ * @returns {string}    result.display_mode - Category dispaly mode.
+ * @returns {string}    result.cmsBlock - Category Cms Block.
  * @returns {object}    result.pageControl - Category pagination state.
  * @returns {array}     result.sortProps - Category sorting parameters.
  * @returns {number}    result.pageSize - Category total pages.
@@ -66,13 +68,12 @@ export const useCategory = props => {
         totalPages
     };
 
-    const [
-        ,
-        {
-            actions: { setPageLoading }
-        }
-    ] = useAppContext();
-
+    // const [
+    //     ,
+    //     {
+    //         actions: { setPageLoading }
+    //     }
+    // ] = useAppContext();
     const [runQuery, queryResponse] = useLazyQuery(getCategoryQuery, {
         fetchPolicy: 'cache-and-network',
         nextFetchPolicy: 'cache-first'
@@ -88,9 +89,9 @@ export const useCategory = props => {
     const isBackgroundLoading = !!data && categoryLoading;
 
     // Update the page indicator if the GraphQL query is in flight.
-    useEffect(() => {
-        setPageLoading(isBackgroundLoading);
-    }, [isBackgroundLoading, setPageLoading]);
+    // useEffect(() => {
+    //     setPageLoading(isBackgroundLoading);
+    // }, [isBackgroundLoading, setPageLoading]);
 
     // Keep track of the search terms so we can tell when they change.
     const previousSearch = useRef(search);
@@ -199,11 +200,28 @@ export const useCategory = props => {
     const categoryData = categoryLoading && !data ? null : data;
     const categoryNotFound =
         !categoryLoading && data && data.categories.items.length === 0;
+    
+    const displayMode = 
+        data &&
+        data.categories.items[0] &&
+        data.categories.items[0].display_mode
+            ? data.categories.items[0].display_mode
+            : '';
+    
+    console.log("DispalyMode", displayMode);
+
     const metaDescription =
         data &&
         data.categories.items[0] &&
         data.categories.items[0].meta_description
             ? data.categories.items[0].meta_description
+            : '';
+
+    const cmsBlock =
+        data &&
+        data.categories.items[0] &&
+        data.categories.items[0].cms_block?.content
+            ? data.categories.items[0].cms_block?.content
             : '';
 
     // When only categoryLoading is involved, noProductsFound component flashes for a moment
@@ -219,9 +237,11 @@ export const useCategory = props => {
         categoryData,
         loading,
         metaDescription,
+        cmsBlock,
         pageControl,
         sortProps,
         pageSize,
-        categoryNotFound
+        categoryNotFound,
+        displayMode
     };
 };

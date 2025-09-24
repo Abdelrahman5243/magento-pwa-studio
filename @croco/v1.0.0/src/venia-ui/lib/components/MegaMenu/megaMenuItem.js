@@ -1,22 +1,23 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import PropTypes from 'prop-types';
+
 import resourceUrl from '@magento/peregrine/lib/util/makeUrl';
 import { useMegaMenuItem } from '@magento/peregrine/lib/talons/MegaMenu/useMegaMenuItem';
+
 import { useStyle } from '../../classify';
 import defaultClasses from './megaMenuItem.module.css';
 import Submenu from './submenu';
 
 /**
- * MegaMenuItem component displays a single item in the mega menu.
+ * The MegaMenuItem component displays mega menu item
  *
- * @param {Object} props - The properties passed to this component.
- * @param {Object} props.category - The category data for this menu item.
- * @param {String} props.activeCategoryId - The uid of the active category.
- * @param {Number} props.mainNavWidth - The width of the main navigation, used for setting the min-width of the submenu.
- * @param {Function} props.onNavigate - Function to handle navigation when the link is clicked.
+ * @param {MegaMenuCategory} props.category
+ * @param {String} props.activeCategoryId - uid of active category
+ * @param {int} props.mainNavWidth - width of the main nav. It's used for setting min-width of the submenu
+ * @param {function} props.onNavigate - function called when clicking on Link
  */
-const MegaMenuItem = (props) => {
-    // Destructure props
+const MegaMenuItem = props => {
     const {
         activeCategoryId,
         category,
@@ -34,13 +35,10 @@ const MegaMenuItem = (props) => {
         hoveredLinkIndex
     } = props;
 
-    // Apply CSS styles using useStyle hook
     const classes = useStyle(defaultClasses, props.classes);
-
-    // Generate the URL for this category
-    const categoryUrl = resourceUrl(`/${category.url_path}${categoryUrlSuffix || ''}`);
-
-    // Use the MegaMenuItem talon hook to handle item-specific logic
+    const categoryUrl = resourceUrl(
+        `/${category.url_path}${categoryUrlSuffix || ''}`
+    );
     const talonProps = useMegaMenuItem({
         category,
         activeCategoryId,
@@ -57,16 +55,13 @@ const MegaMenuItem = (props) => {
         handleKeyDown
     } = talonProps;
 
-    // Determine the correct class to apply based on whether the menu item is active or hovered
     const megaMenuItemClassname =
         isMenuActive || hoveredLinkIndex === index
             ? classes.megaMenuItem_active
             : classes.megaMenuItem;
 
-    // Check if the category has child items (sub-menu)
     const hasChildren = !!category.children.length;
 
-    // Memoize the rendering of children to avoid unnecessary re-renders
     const children = useMemo(() => {
         return category.children.length ? (
             <Submenu
@@ -95,29 +90,29 @@ const MegaMenuItem = (props) => {
         hoveredLinkIndex
     ]);
 
-    // If the category has children, add 'aria-label' for accessibility
     const linkAttributes = category.children.length
         ? {
-              'aria-label': `Category: ${category.name}. ${category.children.length} sub-categories`
+              'aria-label': `Category: ${category.name}. ${
+                  category.children.length
+              } sub-categories`
           }
         : {};
 
-    // Handle adding the hovered index when the menu item is focused or hovered
-    const handleAddFocusedIndexes = (index) => {
+    const handleAddFocusedIndexes = index => {
         if (hoveredLinkIndex === index || !isOtherItems) return;
         setHoveredLinkIndex(index);
     };
 
-    // Handle removing the hovered index when the menu item is no longer focused or hovered
-    const handleRemoveFocusedIndexes = (index) => {
+    const handleRemoveFocusedIndexes = index => {
         if (!isOtherItems) return;
         setHoveredLinkIndex(index);
     };
 
     return (
         <div
-            // Apply styles and handle hover/focus events
-            className={`${megaMenuItemClassname} ${classes.menuLink} ${hasChildren ? classes.hasChildren : ''}`}
+            className={`${megaMenuItemClassname} ${classes.menuLink} ${
+                hasChildren ? classes.hasChildren : ''
+            }`}
             data-cy="MegaMenu-MegaMenuItem-megaMenuItem"
             onMouseEnter={() => {
                 handleSubMenuFocus();
@@ -134,12 +129,12 @@ const MegaMenuItem = (props) => {
                 handleMenuItemFocus();
                 handleAddFocusedIndexes(index);
             }}
-            onMouseLeave={(e) => {
+            onMouseLeave={e => {
                 handleClickOutside(e);
                 handleCloseSubMenu();
                 handleRemoveFocusedIndexes(index);
             }}
-            onTouchEnd={(e) => {
+            onTouchEnd={e => {
                 handleClickOutside(e);
                 handleCloseSubMenu();
                 handleRemoveFocusedIndexes(index);
@@ -148,7 +143,9 @@ const MegaMenuItem = (props) => {
             <Link
                 {...linkAttributes}
                 onKeyDown={handleKeyDown}
-                className={`${isActive ? classes.megaMenuLinkActive : classes.megaMenuLink}`}
+                className={`${
+                    isActive ? classes.megaMenuLinkActive : classes.megaMenuLink
+                }`}
                 data-cy="MegaMenu-MegaMenuItem-link"
                 to={categoryUrl}
                 onClick={() => {
@@ -164,3 +161,23 @@ const MegaMenuItem = (props) => {
 };
 
 export default MegaMenuItem;
+
+MegaMenuItem.propTypes = {
+    category: PropTypes.shape({
+        children: PropTypes.array,
+        uid: PropTypes.string.isRequired,
+        include_in_menu: PropTypes.number,
+        isActive: PropTypes.bool,
+        name: PropTypes.string.isRequired,
+        path: PropTypes.array,
+        position: PropTypes.number.isRequired,
+        url_path: PropTypes.string.isRequired
+    }).isRequired,
+    activeCategoryId: PropTypes.string,
+    mainNavWidth: PropTypes.number.isRequired,
+    categoryUrlSuffix: PropTypes.string,
+    onNavigate: PropTypes.func.isRequired,
+    handleSubMenuFocus: PropTypes.func.isRequired,
+    handleClickOutside: PropTypes.func.isRequired,
+    isOtherItems: PropTypes.bool.isRequired
+};

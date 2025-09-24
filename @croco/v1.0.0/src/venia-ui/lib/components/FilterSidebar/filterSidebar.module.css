@@ -46,8 +46,6 @@
     composes: px-xs from global;
 }
 
-.blocks > li:last-child {
-    @apply border-b-2;
-    @apply border-solid;
-    @apply border-subtle;
+.blocks > li:first-child {
+    @apply border-none;
 }

@@ -7,7 +7,7 @@
     overflow: hidden;
     padding: 12px;
     border-radius: 12px;
-    max-height: 618px;
+    min-height: 600px;
 }
 
 .images {
@@ -79,6 +79,7 @@
     composes: text-sm from global;
     composes: text-subtle from global;
     composes: w-full from global;
+    display: none;
 }
 
 .viewAndComparisonContainer {
@@ -107,26 +108,30 @@
 .viewAndComparisonContainer svg {
     stroke-width: 1px;
 }
+
 .options {
     margin-block: 26px 16px;
 }
-.options > div:first-of-type {
+
+.options>div:first-of-type {
     margin-top: 0;
     display: grid;
     place-content: center;
 }
-.options > div:first-of-type div button {
+
+.options>div:first-of-type div button {
     width: 20px !important;
     height: 20px !important;
     border: none;
     border-radius: 50%;
     border-color: hsl(var(--black), 0.25);
 }
-.options > div:first-of-type > span {
+
+.options>div:first-of-type>span {
     display: none;
 }
 
-.options > div:nth-of-type(2) {
+.options>div:nth-of-type(2) {
     display: none;
 }
 
@@ -138,42 +143,50 @@
     text-align: left;
     padding-block: 1.5rem;
 }
+
 .actionsContainer button {
     font-size: 16px;
     line-height: 1.5;
 }
 
-:global(.swiper-button-prev), 
-:global(.swiper-button-next) {
-    padding: 12px 18px;
-    background-color: #ffffff;
-    border-radius: 6px;
+
+:global([dir] .swiper-button-prev),
+:global([dir] .swiper-button-next) {
+    width: 35px;
+    height: 35px;
+    background-color: #fff;
+    border: 1px solid #DDD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
 }
 
-:global(.swiper-button-prev){
-    margin-inline-start: 8px;
+:global([dir] .swiper-button-prev) {
+    left: 20px;
 }
 
-:global(.swiper-button-next){
-    margin-inline-end: 8px;
+:global([dir] .swiper-button-next) {
+    right: 20px;
 }
 
-:global(.swiper-button-prev:after) {
+:global(.swiper-button-prev::after),
+:global(.swiper-button-next::after) {
     color: gray;
-    font-size: 18px;
+    font-size: 20px;
+    font-weight: bold;
 }
 
-:global(.swiper-button-next:after) {
-    color: gray;
-    font-size: 18px;
-}
-
-:global([dir=rtl] .swiper-button-prev) {
-    right: 25px !important;
-    left: auto !important;
-}
-
-:global([dir=rtl] .swiper-rtl .swiper-button-next) {
-    left: 25px !important;
-    right: auto !important;
+@media (max-width: 768px) {
+    .root {
+        composes: content-start from global;
+        composes: grid from global;
+        composes: gap-y-2xs from global;
+        border: solid 1px #dfdfdfa1;
+        margin-inline: 0;
+        overflow: hidden;
+        padding: 12px;
+        border-radius: 12px;
+        min-height: 350px;
+    }
 }

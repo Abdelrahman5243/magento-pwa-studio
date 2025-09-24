@@ -1,7 +1,10 @@
 import React from 'react';
 import { arrayOf, shape, string, func, bool } from 'prop-types';
 import { useIntl } from 'react-intl';
-import { ChevronDown as ArrowDown, ChevronUp as ArrowUp } from 'react-feather';
+
+import downArrowSvg from './downArrow.svg';
+import upArrowSvg from './upArrow.svg';
+
 import { Form } from 'informed';
 
 import { useFilterBlock } from '@magento/peregrine/lib/talons/FilterModal';
@@ -32,7 +35,7 @@ const FilterBlock = props => {
         group
     });
     const { handleClick, isExpanded } = talonProps;
-    const iconSrc = isExpanded ? ArrowUp : ArrowDown;
+    const iconSrc = isExpanded ? upArrowSvg : downArrowSvg;
     const classes = useStyle(defaultClasses, props.classes);
 
     const itemAriaLabel = formatMessage(
@@ -95,7 +98,7 @@ const FilterBlock = props => {
             >
                 <span className={classes.header}>
                     <span className={classes.name}>{name}</span>
-                    <Icon src={iconSrc} />
+                    <img src={iconSrc} />
                 </span>
             </button>
             {list}

@@ -48,7 +48,7 @@ const AddToCartButton = props => {
             priority="high"
             type="button"
         >
-            {AddToCartIcon}
+            {/* {AddToCartIcon} */}
             <span className={classes.text}>
                 <FormattedMessage
                     id="addToCartButton.addItemToCart"

@@ -85,14 +85,12 @@
     .megaMenuItem {
         height: 100%;
         padding: 0 !important;
-        background-color: transparent;
     }
     .megaMenuLink {
         font-size: 11px;
         line-height: 11px;
         padding-inline: 12px;
         text-wrap: nowrap;
-        background-color: transparent;
         white-space: nowrap;
     }
 }

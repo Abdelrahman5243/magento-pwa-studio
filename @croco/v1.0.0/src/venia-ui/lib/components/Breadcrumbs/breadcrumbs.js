@@ -9,7 +9,7 @@ import { useStyle } from '../../classify';
 import Shimmer from './breadcrumbs.shimmer';
 import defaultClasses from './breadcrumbs.module.css';
 
-const DELIMITER = '/';
+const DELIMITER = '>';
 /**
  * Breadcrumbs! Generates a sorted display of category links.
  *

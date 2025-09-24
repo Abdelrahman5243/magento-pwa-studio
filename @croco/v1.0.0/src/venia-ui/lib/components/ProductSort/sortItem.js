@@ -1,9 +1,7 @@
 import React, { useCallback } from 'react';
-import { Check } from 'react-feather';
 import { bool, func, shape, string } from 'prop-types';
 
 import { useStyle } from '../../classify';
-import Icon from '../Icon/icon';
 import defaultClasses from './sortItem.module.css';
 
 const SortItem = props => {
@@ -12,7 +10,6 @@ const SortItem = props => {
 
     const handleClick = useCallback(
         e => {
-            // use only left click for selection
             if (e.button === 0) {
                 onClick(sortItem);
             }
@@ -30,8 +27,6 @@ const SortItem = props => {
         [onClick, sortItem]
     );
 
-    const activeIcon = active ? <Icon size={20} src={Check} /> : null;
-
     return (
         <button
             className={classes.root}
@@ -41,7 +36,11 @@ const SortItem = props => {
         >
             <span className={classes.content}>
                 <span className={classes.text}>{sortItem.text}</span>
-                {activeIcon}
+                <span
+                    className={`${classes.circleIcon} ${
+                        active ? classes.active : ''
+                    }`}
+                />
             </span>
         </button>
     );
@@ -52,7 +51,9 @@ SortItem.propTypes = {
     classes: shape({
         content: string,
         root: string,
-        text: string
+        text: string,
+        circleIcon: string,
+        active: string
     }),
     onClick: func
 };

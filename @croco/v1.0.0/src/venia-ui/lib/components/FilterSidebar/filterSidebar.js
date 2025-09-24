@@ -137,7 +137,7 @@ const FilterSidebar = props => {
             aria-busy="false"
         >
             <div className={classes.body}>
-                <div className={classes.header}>
+                {/* <div className={classes.header}>
                     <h2
                         data-cy="FilterSidebar-headerTitle"
                         className={classes.headerTitle}
@@ -147,15 +147,15 @@ const FilterSidebar = props => {
                             defaultMessage={'Filters'}
                         />
                     </h2>
-                </div>
+                </div> */}
                 {priceFilters}
-                <CurrentFilters
+                {/* <CurrentFilters
                     filterApi={filterApi}
                     filterNames={filterNames}
                     filterState={filterState}
                     onRemove={handleApplyFilter}
                 />
-                {clearAll}
+                {clearAll} */}
                 <ul className={classes.blocks}>{filtersList}</ul>
             </div>
         </aside>

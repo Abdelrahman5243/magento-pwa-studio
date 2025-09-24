@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from 'react';
+import React, { useMemo, useCallback, useState } from 'react';
 import { ChevronDown as ArrowDown } from 'react-feather';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { array, arrayOf, shape, string } from 'prop-types';
@@ -9,6 +9,7 @@ import SortItem from './sortItem';
 import defaultClasses from './productSort.module.css';
 import Button from '../Button';
 import Icon from '../Icon';
+import sortIcon from './sort.svg';
 
 const ProductSort = props => {
     const classes = useStyle(defaultClasses, props.classes);
@@ -16,6 +17,7 @@ const ProductSort = props => {
     const [currentSort, setSort] = sortProps;
     const { elementRef, expanded, setExpanded } = useDropdown();
     const { formatMessage, locale } = useIntl();
+    const [isLayerVisible, setIsLayerVisible] = useState(false);
 
     const orderSortingList = useCallback(
         list => {
@@ -44,7 +46,6 @@ const ProductSort = props => {
               .filter(method => !!method)
         : null;
 
-    // click event for menu items
     const handleItemClick = useCallback(
         sortAttribute => {
             setSort(prevSort => {
@@ -62,7 +63,6 @@ const ProductSort = props => {
     );
 
     const sortElements = useMemo(() => {
-        // should be not render item in collapsed mode.
         if (!expanded) {
             return null;
         }
@@ -97,7 +97,6 @@ const ProductSort = props => {
             }
         ];
 
-        // Do not display Position in Search
         if (!currentSort.sortFromSearch) {
             defaultSortMethods.push({
                 id: 'sortItem.position',
@@ -136,7 +135,15 @@ const ProductSort = props => {
 
         return (
             <div className={classes.menu}>
-                <ul>{itemElements}</ul>
+                <ul>
+                    <div className={classes.menuTitle}>
+                        <FormattedMessage
+                            id={'productSort.sortButtonMob'}
+                            defaultMessage={'sort by'}
+                        />
+                    </div>
+                    {itemElements}
+                </ul>
             </div>
         );
     }, [
@@ -152,16 +159,16 @@ const ProductSort = props => {
         sortMethodsFromConfig
     ]);
 
-    // expand or collapse on click
     const handleSortClick = () => {
         setExpanded(!expanded);
     };
 
     const handleKeypress = e => {
-        if (e.code == 'Enter') {
-            setExpanded(expanded);
+        if (e.code === 'Enter') {
+            setExpanded(!expanded);
         }
     };
+
     const result = expanded
         ? formatMessage({
               id: 'productSort.sortButtonExpanded',
@@ -179,13 +186,26 @@ const ProductSort = props => {
             data-cy="ProductSort-root"
             aria-busy="false"
         >
+            {expanded && (
+                <div
+                    className={classes.overlay}
+                    onClick={() => setExpanded(false)}
+                />
+            )}
+
+            <span className={classes.sortLabel}>
+                <FormattedMessage
+                    id={'productSort.sortByTitle'}
+                    defaultMessage={'sort by:'}
+                />
+            </span>
+
             <Button
                 priority={'low'}
                 classes={{
                     root_lowPriority: classes.sortButton
                 }}
                 onClick={handleSortClick}
-                onTouchStart={handleSortClick}
                 data-cy="ProductSort-sortButton"
                 onKeyDown={handleKeypress}
                 aria-label={result}
@@ -198,10 +218,6 @@ const ProductSort = props => {
                 </span>
                 <span className={classes.desktopText}>
                     <span className={classes.sortText}>
-                        <FormattedMessage
-                            id={'productSort.sortByButton'}
-                            defaultMessage={'Sort by'}
-                        />
                         &nbsp;{currentSort.sortText}
                     </span>
                     <Icon
@@ -213,6 +229,24 @@ const ProductSort = props => {
                     />
                 </span>
             </Button>
+
+            <Button
+                priority={'low'}
+                classes={{
+                    root_lowPriority: classes.sortButtonMob
+                }}
+                onClick={handleSortClick}
+                data-cy="ProductSort-sortButtonMob"
+                onKeyDown={handleKeypress}
+                aria-label={result}
+            >
+                <img src={sortIcon} alt="" className={classes.sortIcon} />
+                <FormattedMessage
+                    id={'productSort.sortButtonMob'}
+                    defaultMessage={'sort by'}
+                />
+            </Button>
+
             {sortElements}
         </div>
     );

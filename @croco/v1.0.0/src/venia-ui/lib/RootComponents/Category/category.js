@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 import { shape, string } from 'prop-types';
-import { useCategory } from '@magento/peregrine/lib/talons/RootComponents/Category';
+import { useCategory } from '../../../../peregrine/lib/talons/RootComponents/Category';
 import { useStyle } from '../../classify';
 
 import CategoryContent from './categoryContent';
@@ -29,6 +29,7 @@ const Category = props => {
     const {
         error,
         metaDescription,
+        cmsBlock,
         loading,
         categoryData,
         pageControl,
@@ -36,6 +37,9 @@ const Category = props => {
         pageSize,
         categoryNotFound
     } = talonProps;
+
+    console.log(cmsBlock,"cmsBlock");
+    
 
     const classes = useStyle(defaultClasses, props.classes);
 
@@ -68,6 +72,7 @@ const Category = props => {
                 data={categoryData}
                 isLoading={loading}
                 pageControl={pageControl}
+                cmsBlock={cmsBlock}
                 sortProps={sortProps}
                 pageSize={pageSize}
             />

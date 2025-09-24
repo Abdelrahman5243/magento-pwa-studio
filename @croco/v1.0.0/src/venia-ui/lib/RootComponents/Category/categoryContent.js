@@ -41,6 +41,7 @@ const CategoryContent = props => {
         isLoading,
         pageControl,
         sortProps,
+        cmsBlock,
         pageSize
     } = props;
     const [currentSort] = sortProps;
@@ -127,6 +128,11 @@ const CategoryContent = props => {
     const categoryDescriptionElement = categoryDescription ? (
         <RichContent html={categoryDescription} />
     ) : null;
+    const categoryCmsBlock = cmsBlock ? (
+        // <div className={classes.cmsBlock} dangerouslySetInnerHTML={{ __html: cmsBlock }} />
+        <RichContent html={cmsBlock} />
+    ) : null;
+
 
     const shouldRenderCmsOnly = categoryDisplayMode === DISPLAY_MODE.PAGE;
     const shouldRenderProducts =
@@ -172,6 +178,10 @@ const CategoryContent = props => {
     return (
         <Fragment>
             <div>
+                <div className={classes.categoryCmsBlock}>
+                    {categoryCmsBlock}
+                </div>
+
                 <Breadcrumbs categoryId={categoryId} />
                 <StoreTitle>{categoryName}</StoreTitle>
                 <article
@@ -179,14 +189,7 @@ const CategoryContent = props => {
                     data-cy="CategoryContent-root"
                 >
                     <div className={classes.categoryHeader}>
-                        <h1 aria-live="polite" className={classes.title}>
-                            <div
-                                className={classes.categoryTitle}
-                                data-cy="CategoryContent-categoryTitle"
-                            >
-                                <div>{categoryTitle}</div>
-                            </div>
-                        </h1>
+
                         {categoryDescriptionElement}
                         {/* CMS Block always after description if shown */}
                         {(shouldRenderCmsOnly || shouldRenderCmsWithProducts) &&
@@ -205,17 +208,26 @@ const CategoryContent = props => {
                             </div>
                             <div className={classes.categoryContent}>
                                 <div className={classes.heading}>
-                                    <div
+                                    {/* <h1 aria-live="polite" className={classes.title}>
+                                        <div
+                                            className={classes.categoryTitle}
+                                            data-cy="CategoryContent-categoryTitle"
+                                        >
+                                            <div>{categoryTitle}</div>
+                                        </div>
+                                    </h1> */}
+                                    {/* <div
                                         data-cy="CategoryContent-categoryInfo"
                                         className={classes.categoryInfo}
                                     >
                                         {categoryResultsHeading}
-                                    </div>
+                                    </div> */}
                                     <div className={classes.headerButtons}>
                                         {maybeFilterButtons}
+                                        
                                         {maybeSortButton}
                                     </div>
-                                    {maybeSortContainer}
+                                    {/* {maybeSortContainer} */}
                                 </div>
                                 {content}
                                 <Suspense fallback={null}>

@@ -1,15 +1,16 @@
 .root {
-    /* Permanent height to prevent pop-in. */
-    composes: h-[2.5rem] from global;
-    composes: mt-xs from global;
-    composes: ml-xs from global;
+    font-size: 14px;
+    line-height: 20px;
+    font-family: var(--loew-regular);
+    font-weight: var(--loew-regular-400);
+    color: hsl(var(--black));
+
     /* Show ellipses when overflowing. */
     composes: overflow-hidden from global;
     composes: text-ellipsis from global;
-    composes: pt-[0.625rem] from global;
-    composes: pb-[1rem] from global;
-    composes: text-sm from global;
     composes: whitespace-nowrap from global;
+    text-align: start;
+    margin-block: 16px 32px;
 }
 
 .text {
@@ -22,9 +23,17 @@
 
 .link {
     composes: text;
-    composes: underline from global;
 }
 
 .currentCategory {
     composes: text;
+}
+.root > span:last-child {
+    font-family: var(--loew-bold);
+    font-weight: var(--loew-bold-700);
+}
+@media (max-width: 992px) {
+    .root {
+        display: none;
+    }
 }

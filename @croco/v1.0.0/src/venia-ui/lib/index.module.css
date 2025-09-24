@@ -104,3 +104,8 @@
         .braintree-form__descriptor) {
     color: #757575 !important;
 }
+
+:global(.BestSellerTitle){
+    margin-top: 1rem;
+    padding-inline: 12px;
+}

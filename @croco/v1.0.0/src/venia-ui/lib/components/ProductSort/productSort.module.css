@@ -22,6 +22,8 @@
     composes: text-left from global;
     composes: top-[110%] from global;
     composes: z-menu from global;
+    left: 0;
+    width: 301px;
 }
 
 .menuItem {
@@ -33,18 +35,26 @@
 
     composes: last_border-b-0 from global;
 }
+.sortLabel {
+    font-size: 14px;
+    font-weight: var(--loew-medium-500);
+    font-family: var(--loew-medium);
+    color: hsl(var(--dark-liver));
+    padding-inline-end: 8px;
+}
 
 .sortButton {
-    /* TODO @TW: review (C2). This is fragile to extend. */
-    composes: root_lowPriority from '../../components/Button/button.module.css';
-
     @apply min-w-[6.26rem];
-
-    composes: lg_border-2 from global;
-    composes: lg_border-gray-500 from global;
-    composes: lg_font-normal from global;
-    composes: lg_normal-case from global;
-    composes: lg_rounded-input from global;
+    background-color: hsl(var(--cultured));
+    padding: 10px 12px;
+    border-radius: 4px;
+    line-height: 14px;
+}
+.sortButton > span > span:nth-child(2) > span:nth-child(1) {
+    color: hsl(var(--dark-liver));
+    font-size: 14px;
+    font-weight: var(--loew-medium-500);
+    font-family: var(--loew-medium);
 }
 
 .desktopText {
@@ -72,4 +82,82 @@
 
 .mobileText {
     composes: lg_hidden from global;
+}
+.desktopIconWrapper {
+    padding-inline-end: 12px;
+}
+.sortButtonMob {
+    display: none;
+    background-color: hsl(var(--black));
+    color: hsl(var(--cultured));
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 12px;
+    font-weight: var(--loew-medium-500);
+    font-family: var(--loew-medium);
+}
+.menuTitle {
+    color: hsl(var(--onyx));
+    font-weight: var(--loew-extra-bold-800);
+    font-size: var(--loew-extra-bold);
+    font-size: 16px;
+    padding-bottom: 16px !important ;
+}
+
+.menu > ul > li > button > span {
+    height: unset !important;
+}
+.menu > ul > li > button > span > span:nth-child(1) {
+    font-size: 14px;
+}
+.menu > ul > li > button {
+    padding-block: 16px;
+    font-weight: var(--loew-medium-500);
+    font-family: var(--loew-medium);
+    color: hsl(var(--dark-liver));
+    line-height: 24px;
+}
+.menuItem {
+    border-bottom: none !important;
+    border-top: 1px solid hsl(var(--cultured));
+}
+.menu > ul {
+    background-color: hsl(var(--white));
+    padding: 16px;
+}
+
+@media (max-width: 992px) {
+    .root {
+        padding-block-end: 0;
+    }
+    .sortButton,
+    .sortLabel {
+        display: none;
+    }
+    .sortButtonMob {
+        display: block;
+        background-color: hsl(var(--black));
+        padding: 4px 20px;
+        border-radius: 5px;
+        color: #e4e4e4;
+        height: 100%;
+    }
+
+    .sortButtonMob > span{
+        @apply text-sm font-bold;
+    }
+    
+    .menu > ul {
+        position: fixed;
+        inset: 45% 0 0 0;
+        background-color: hsl(var(--white));
+        border-radius: 8px 8px 0 0;
+    }
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: 50;
+    }
 }
