@@ -5,20 +5,18 @@
     composes: border from global;
     composes: border-solid from global;
     composes: border-strong from global;
-    composes: h-[0.875rem] from global;
     composes: rounded-full from global;
-    composes: w-[0.875rem] from global;
     box-shadow: 0 0 0 1px #ffffff;
-
     composes: lg_border-0 from global;
     composes: lg_h-auto from global;
     composes: lg_rounded-none from global;
     composes: lg_w-auto from global;
+    width: 120px;
 }
 
 .rootSelected {
     composes: root;
-
+    border: solid 1px rgb(var(--venia-global-color-teal));
     composes: bg-gray-900 from global;
 }
 
@@ -38,11 +36,12 @@
 @media screen(lg) {
     .rootSelected {
         composes: root;
-
-        box-shadow: 0 0 10px 0 rgb(var(--venia-global-color-teal));
+        border: solid 1px #f2f2f2e8;
+        border-radius: 0.25rem;
+        overflow: hidden;
     }
 
     .image {
-        box-shadow: 0 0 0 1px white;
+        border: solid 1px white;
     }
 }
