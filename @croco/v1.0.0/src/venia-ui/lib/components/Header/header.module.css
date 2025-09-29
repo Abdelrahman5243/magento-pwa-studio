@@ -14,7 +14,8 @@
 .switchersContainer {
     composes: hidden from global;
     composes: w-full from global;
-    background-color: hsl(var(--onyx));
+    background-color: #35333d;
+    color: #ffffff;
 }
 .switchers {
     composes: grid from global;

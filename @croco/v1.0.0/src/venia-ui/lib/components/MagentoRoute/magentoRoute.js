@@ -7,7 +7,7 @@ import RootShimmerComponent from '../../RootComponents/Shimmer';
 const MESSAGES = new Map()
     .set(
         'NOT_FOUND',
-        "Looks like the page you were hoping to find doesn't exist. Sorry about that."
+        "You lost your way !"
     )
     .set('INTERNAL_ERROR', 'Something went wrong. Sorry about that.');
 

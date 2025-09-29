@@ -267,7 +267,7 @@
     "loadingIndicator.message": "Fetching Data...",
     "logo.title": "Venia",
     "magentoRoute.internalError": "Something went wrong. Sorry about that.",
-    "magentoRoute.routeError": "Looks like the page you were hoping to find doesn't exist. Sorry about that.",
+    "magentoRoute.routeError": "You lost your way !",
     "miniCart.checkout": "CHECKOUT",
     "miniCart.editCartButton": "Edit Shopping Bag",
     "miniCart.emptyMessage": "There are no items in your cart.",

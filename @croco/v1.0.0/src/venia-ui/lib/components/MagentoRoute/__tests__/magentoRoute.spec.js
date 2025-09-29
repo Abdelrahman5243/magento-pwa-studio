@@ -55,7 +55,7 @@ test('renders not found', () => {
 
     expect(tree.toJSON()).toMatchInlineSnapshot(`
         <ErrorView
-          message="Looks like the page you were hoping to find doesn't exist. Sorry about that."
+          message="You lost your way !"
         />
     `);
 });

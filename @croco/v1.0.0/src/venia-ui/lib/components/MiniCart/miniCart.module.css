@@ -12,20 +12,25 @@
         /* Adding delay to move container off the screen after previous transitions happened */
             left 0s 192ms;
     width: calc(100vw - 2rem); /* TODO @TW: review */
+    font-family: var(--loew-regular);
 }
 
 .root_closed {
     composes: root;
 
-    composes: left-[-100vw] from global;
-
+    right: calc(var(--dir-value) * 100%);
     @apply invisible;
+    display: none;
+}
+
+html[dir='rtl'] .root_closed {
+    right: 100% !important;
 }
 
 .root_open {
     composes: root;
 
-    composes: left-1/2 from global;
+    left: calc(var(--dir-value) * 50%);
     composes: opacity-100 from global;
     transition: opacity 224ms var(--venia-global-anim-in),
         visibility 224ms var(--venia-global-anim-in), left 0s;

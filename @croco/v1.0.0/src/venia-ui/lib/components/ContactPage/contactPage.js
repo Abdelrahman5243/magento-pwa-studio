@@ -24,7 +24,7 @@ import defaultClasses from './contactPage.module.css';
 const BANNER_IDENTIFIER = 'contact-us-banner';
 const SIDEBAR_IDENTIFIER = 'contact-us-sidebar';
 const NOT_FOUND_MESSAGE =
-    "Looks like the page you were hoping to find doesn't exist. Sorry about that.";
+    "You lost your way !";
 
 const ContactPage = props => {
     const { classes: propClasses } = props;

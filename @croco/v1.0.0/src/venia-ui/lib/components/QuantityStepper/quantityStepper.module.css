@@ -1,12 +1,12 @@
 .root {
     --stroke: var(--venia-global-color-gray-600);
 
-    composes: gap-x-2xs from global;
-    composes: grid from global;
+    composes: flex from global;
     composes: items-center from global;
     composes: justify-items-center from global;
     composes: text-center from global;
-    grid-template-columns: 1fr 4rem 1fr;
+    background-color: gainsboro;
+
 }
 
 .wrap {
@@ -20,15 +20,9 @@
 }
 
 .button {
-    composes: bg-white from global;
-    composes: border-2 from global;
-    composes: border-solid from global;
-    composes: border-button from global;
-    composes: h-[2rem] from global;
     composes: inline-flex from global;
     composes: items-center from global;
     composes: justify-center from global;
-    composes: rounded-button from global;
     composes: w-[2rem] from global;
     stroke: rgb(var(--stroke));
 
@@ -65,4 +59,6 @@
     composes: input from '../TextInput/textInput.module.css';
 
     composes: text-center from global;
+    background-color: transparent !important;
+    width: 50px;
 }

@@ -83,6 +83,7 @@ const MiniCart = React.forwardRef((props, ref) => {
             <div className={classes.stockStatusMessageContainer}>
                 <StockStatusMessage cartItems={productList} />
             </div>
+            {console.log('totalQuantity', totalQuantity)}
             <span
                 data-cy="MiniCart-totalQuantity"
                 className={quantityClassName}
@@ -92,6 +93,7 @@ const MiniCart = React.forwardRef((props, ref) => {
                     defaultMessage={'{totalQuantity} Items'}
                     values={{ totalQuantity }}
                 />
+                asljkkl
             </span>
             <span data-cy="MiniCart-subtotalPrice" className={priceClassName}>
                 <span data-cy="MiniCart-subtotalPriceLabel">
@@ -114,22 +116,18 @@ const MiniCart = React.forwardRef((props, ref) => {
                 className={classes.emptyMessage}
                 data-cy="MiniCart-emptyMessage"
             >
-                <div>
-                    <FormattedMessage
-                        id={'miniCart.emptyMessage'}
-                        defaultMessage={'There are no items in your cart.'}
-                    />
-                </div>
-                <div>
-                    <span
-                        hidden
-                        role="status"
-                        aria-hidden="false"
-                        aria-live="polite"
-                    >
-                        {announceMiniCartCount}
-                    </span>
-                </div>
+                <FormattedMessage
+                    id={'miniCart.emptyMessage'}
+                    defaultMessage={'There are no items in your cart.'}
+                />
+                <span
+                    hidden
+                    role="status"
+                    aria-hidden="false"
+                    aria-live="polite"
+                >
+                    {announceMiniCartCount}
+                </span>
             </div>
         </div>
     ) : (

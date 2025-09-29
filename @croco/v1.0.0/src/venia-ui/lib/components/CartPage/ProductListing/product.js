@@ -10,7 +10,6 @@ import Price from '@magento/venia-ui/lib/components/Price';
 import { useStyle } from '../../../classify';
 import Icon from '../../Icon';
 import Image from '../../Image';
-import Kebab from '../../LegacyMiniCart/kebab';
 import ProductOptions from '../../LegacyMiniCart/productOptions';
 import Section from '../../LegacyMiniCart/section';
 import AddToListButton from '../../Wishlist/AddToListButton';
@@ -60,6 +59,7 @@ const Product = props => {
         urlSuffix
     } = product;
 
+
     const classes = useStyle(defaultClasses, props.classes);
 
     const itemClassName = isProductUpdating
@@ -89,9 +89,9 @@ const Product = props => {
     const stockStatusMessage =
         stockStatus === 'OUT_OF_STOCK'
             ? formatMessage({
-                  id: 'product.outOfStock',
-                  defaultMessage: 'Out-of-stock'
-              })
+                id: 'product.outOfStock',
+                defaultMessage: 'Out-of-stock'
+            })
             : '';
 
     return (
@@ -143,7 +143,7 @@ const Product = props => {
                         />
                     </div>
                 </div>
-                <Kebab
+                {/* <Kebab
                     classes={{
                         root: classes.kebab
                     }}
@@ -172,7 +172,20 @@ const Product = props => {
                             icon={HeartIcon}
                         />
                     </li>
-                </Kebab>
+                </Kebab> */}
+
+                <Section
+                    text={formatMessage({
+                        id: 'product.removeFromCart',
+                        defaultMessage: 'Remove from cart'
+                    })}
+                    data-cy="Product-Section-removeFromCart"
+                    onClick={handleRemoveFromCart}
+                    icon="Trash"
+                    classes={{
+                        text: classes.sectionText
+                    }}
+                />
             </div>
         </li>
     );
@@ -187,13 +200,9 @@ export const REMOVE_ITEM_MUTATION = gql`
         ) {
             cart {
                 id
-                ...CartPageFragment
-                ...AvailableShippingMethodsCartFragment
             }
         }
     }
-    ${CartPageFragment}
-    ${AvailableShippingMethodsCartFragment}
 `;
 
 export const UPDATE_QUANTITY_MUTATION = gql`
@@ -210,11 +219,7 @@ export const UPDATE_QUANTITY_MUTATION = gql`
         ) {
             cart {
                 id
-                ...CartPageFragment
-                ...AvailableShippingMethodsCartFragment
             }
         }
     }
-    ${CartPageFragment}
-    ${AvailableShippingMethodsCartFragment}
 `;

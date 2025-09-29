@@ -92,10 +92,33 @@ export const ADD_SIMPLE_MUTATION = gql`
     ${CartTriggerFragment}
     ${MiniCartFragment}
 `;
-
+export const GET_CUSTOMER_QUERY = gql`
+    query GetCustomer {
+        # eslint-disable-next-line @graphql-eslint/require-id-when-available
+        customer {
+            default_shipping
+            email
+            firstname
+            lastname
+            custom_attributes {
+                code
+                ... on AttributeValue {
+                    value
+                }
+                ... on AttributeSelectedOptions {
+                    selected_options {
+                        label
+                        value
+                    }
+                }
+            }
+        }
+    }
+`;
 export default {
     addConfigurableProductToCartMutation: ADD_CONFIGURABLE_MUTATION,
     addProductToCartMutation: ADD_PRODUCT_TO_CART,
     addSimpleProductToCartMutation: ADD_SIMPLE_MUTATION,
-    getWishlistConfigQuery: GET_WISHLIST_CONFIG
+    getWishlistConfigQuery: GET_WISHLIST_CONFIG,
+    getCustomerQuery: GET_CUSTOMER_QUERY
 };

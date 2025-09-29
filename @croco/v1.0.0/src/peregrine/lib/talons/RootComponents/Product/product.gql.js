@@ -18,8 +18,13 @@ export const GET_PRODUCT_DETAIL_QUERY = gql`
             items {
                 id
                 uid
+                sku
+                review_count
+                rating_summary
                 ...ProductDetailsFragment
+                __typename
             }
+            __typename
         }
     }
     ${ProductDetailsFragment}

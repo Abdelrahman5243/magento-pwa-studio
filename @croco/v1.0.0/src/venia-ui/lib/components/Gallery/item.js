@@ -51,7 +51,7 @@ const GalleryItem = props => {
     const { name, price_range, small_image, url_key, rating_summary } = item;
 
     const { url: smallImageURL } = small_image;
-    const productLink = resourceUrl(`/${url_key}${productUrlSuffix || ''}`);
+    const productLink = resourceUrl(`/${url_key}${productUrlSuffix || ''}.html`);
 
     const wishlistButton = wishlistButtonProps ? (
         <WishlistGalleryButton {...wishlistButtonProps} />

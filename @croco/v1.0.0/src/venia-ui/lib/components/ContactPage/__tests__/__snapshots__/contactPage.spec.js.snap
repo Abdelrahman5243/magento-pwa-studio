@@ -304,7 +304,7 @@ exports[`it shows 404 if disabled 1`] = `
 Array [
   "Setting Store Title",
   <ErrorView
-    message="Looks like the page you were hoping to find doesn't exist. Sorry about that."
+    message="You lost your way !"
   />,
 ]
 `;

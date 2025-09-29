@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { arrayOf, bool, number, shape, string } from 'prop-types';
 import { useIntl } from 'react-intl';
 import {
     ChevronLeft as ChevronLeftIcon,
@@ -18,19 +17,6 @@ import Thumbnail from './thumbnail';
 
 const IMAGE_WIDTH = 640;
 
-/**
- * Carousel component for product images
- * Carousel - Component that holds number of images
- * where typically one image visible, and other
- * images can be navigated through previous and next buttons
- *
- * @typedef ProductImageCarousel
- * @kind functional component
- *
- * @param {props} props
- *
- * @returns {React.Element} React carousel component that displays a product image
- */
 const ProductImageCarousel = props => {
     const { images } = props;
     const { formatMessage } = useIntl();
@@ -135,46 +121,6 @@ const ProductImageCarousel = props => {
             <div className={classes.thumbnailList}>{thumbnails}</div>
         </div>
     );
-};
-
-/**
- * Props for {@link ProductImageCarousel}
- *
- * @typedef props
- *
- * @property {Object} classes An object containing the class names for the
- * ProductImageCarousel component
- * @property {string} classes.currentImage classes for visible image
- * @property {string} classes.imageContainer classes for image container
- * @property {string} classes.nextButton classes for next button
- * @property {string} classes.previousButton classes for previous button
- * @property {string} classes.root classes for root container
- * @property {Object[]} images Product images input for Carousel
- * @property {bool} images[].disabled Is image disabled
- * @property {string} images[].file filePath of image
- * @property {string} images[].uid the id of the image
- * @property {string} images[].label label for image
- * @property {string} images[].position Position of image in Carousel
- */
-ProductImageCarousel.propTypes = {
-    classes: shape({
-        carouselContainer: string,
-        currentImage: string,
-        currentImage_placeholder: string,
-        imageContainer: string,
-        nextButton: string,
-        previousButton: string,
-        root: string
-    }),
-    images: arrayOf(
-        shape({
-            label: string,
-            position: number,
-            disabled: bool,
-            file: string.isRequired,
-            uid: string.isRequired
-        })
-    ).isRequired
 };
 
 export default ProductImageCarousel;

@@ -1,0 +1,14 @@
+.title {
+    composes: capitalize from global;
+    composes: inline-flex from global;
+    composes: items-center from global;
+    composes: py-0 from global;
+    color: hsl(var(--white));
+    font-size: 16px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+}
+
+.title + button svg {
+    stroke: hsl(var(--white));
+}

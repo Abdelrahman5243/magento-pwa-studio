@@ -10,6 +10,10 @@
     composes: items-start from global;
     grid-template-areas: 'image details kebab';
     grid-template-columns: 100px 1fr min-content;
+    margin-inline: 1rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 14px;
 }
 
 .item_disabled {
@@ -32,10 +36,8 @@
 }
 
 .image {
+    background-color: antiquewhite;
     composes: bg-subtle from global;
-    composes: border from global;
-    composes: border-solid from global;
-    composes: border-subtle from global;
     composes: h-full from global;
     composes: object-contain from global;
     composes: object-center from global;
@@ -63,7 +65,9 @@
 
 .name {
     composes: font-semibold from global;
+    composes: truncate from global;
     grid-area: name;
+    font-size: 0.8rem;
 }
 
 .price {

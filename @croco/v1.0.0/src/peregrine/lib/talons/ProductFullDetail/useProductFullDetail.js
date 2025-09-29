@@ -1,6 +1,6 @@
-import { useCallback, useState, useMemo } from 'react';
-import { useIntl } from 'react-intl';
-import { useMutation, useQuery } from '@apollo/client';
+import React, { useCallback, useState, useMemo } from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
+import { useMutation, useQuery, gql } from '@apollo/client';
 import { useCartContext } from '@magento/peregrine/lib/context/cart';
 import { useUserContext } from '@magento/peregrine/lib/context/user';
 
@@ -8,17 +8,34 @@ import { appendOptionsToPayload } from '@magento/peregrine/lib/util/appendOption
 import { findMatchingVariant } from '@magento/peregrine/lib/util/findMatchingProductVariant';
 import { isProductConfigurable } from '@magento/peregrine/lib/util/isProductConfigurable';
 import { isSupportedProductType as isSupported } from '@magento/peregrine/lib/util/isSupportedProductType';
-import { deriveErrorMessage } from '../../util/deriveErrorMessage';
-import mergeOperations from '../../util/shallowMerge';
+import { deriveErrorMessage } from '@magento/peregrine/lib/util/deriveErrorMessage';
+import mergeOperations from '@magento/peregrine/lib/util/shallowMerge';
 import defaultOperations from './productFullDetail.gql';
-import { useEventingContext } from '../../context/eventing';
+import { useEventingContext } from '@magento/peregrine/lib/context/eventing';
 import { getOutOfStockVariants } from '@magento/peregrine/lib/util/getOutOfStockVariants';
-
+import { useToasts } from '@magento/peregrine';
+import { BrowserPersistence } from '@magento/peregrine/lib/util';
+import { jwtDecode } from 'jwt-decode';
 const INITIAL_OPTION_CODES = new Map();
 const INITIAL_OPTION_SELECTIONS = new Map();
 const OUT_OF_STOCK_CODE = 'OUT_OF_STOCK';
 const IN_STOCK_CODE = 'IN_STOCK';
-
+export const GET_CART_DETAILS_QUERY = gql`
+    query getCartDetails($cartId: String!) {
+        cart(cart_id: $cartId) {
+            id
+            prices {
+                grand_total {
+                    value
+                    currency
+                }
+                subtotal_excluding_tax {
+                    value
+                }
+            }
+        }
+    }
+`;
 const deriveOptionCodesFromProduct = product => {
     // If this is a simple product it has no option codes.
     if (!isProductConfigurable(product)) {
@@ -144,8 +161,8 @@ const getBreadcrumbCategoryId = categories => {
     const breadcrumbSet = new Set();
     categories.forEach(({ breadcrumbs }) => {
         // breadcrumbs can be `null`...
-        (breadcrumbs || []).forEach(({ category_uid }) =>
-            breadcrumbSet.add(category_uid)
+        (breadcrumbs || []).forEach(({ category_id }) =>
+            breadcrumbSet.add(category_id)
         );
     });
 
@@ -209,7 +226,7 @@ const getCustomAttributes = (product, optionCodes, optionSelections) => {
             variants
         });
 
-        return item && item.product
+        return item && item.product && item.product.custom_attributes
             ? [...item.product.custom_attributes].sort(attributeLabelCompare)
             : [];
     }
@@ -259,7 +276,24 @@ export const useProductFullDetail = props => {
 
     const [{ cartId }] = useCartContext();
     const [{ isSignedIn }] = useUserContext();
+    const { data: refreshedData, loading, error, refetch } = useQuery(
+        GET_CART_DETAILS_QUERY,
+        {
+            variables: { cartId },
+            skip: !cartId
+        }
+    );
+    const categoryFields = (product?.categories || []).reduce(
+        (acc, cat, index) => {
+            const key =
+                index === 0 ? 'item_category' : `item_category${index + 1}`;
+            acc[key] = cat.name;
+            return acc;
+        },
+        {}
+    );
     const { formatMessage } = useIntl();
+    const [, { addToast }] = useToasts();
 
     const { data: storeConfigData } = useQuery(
         operations.getWishlistConfigQuery,
@@ -267,7 +301,6 @@ export const useProductFullDetail = props => {
             fetchPolicy: 'cache-and-network'
         }
     );
-
     const [
         addConfigurableProductToCart,
         {
@@ -295,7 +328,18 @@ export const useProductFullDetail = props => {
             loading: isAddProductLoading
         }
     ] = useMutation(operations.addProductToCartMutation);
-
+    const storage = new BrowserPersistence();
+    const token = storage.getItem('signin_token');
+    const { data: customerData = {}, loading: customerLoading } = useQuery(
+        operations.getCustomerQuery
+    );
+    const customerEmail = customerData?.customer?.email || '';
+    const mobileAttribute = customerData?.customer?.custom_attributes?.find(
+        attr => attr.code === 'mobilenumber'
+    );
+    const mobileNumber = mobileAttribute?.value || '';
+    const first_name = customerData?.customer?.firstname || '';
+    const last_name= customerData?.customer?.lastname || '';
     const breadcrumbCategoryId = useMemo(
         () => getBreadcrumbCategoryId(product.categories),
         [product.categories]
@@ -367,6 +411,19 @@ export const useProductFullDetail = props => {
         () => getMediaGalleryEntries(product, optionCodes, optionSelections),
         [product, optionCodes, optionSelections]
     );
+
+    const imagesToDisplay =
+        mediaGalleryEntries.length > 0
+            ? mediaGalleryEntries
+            : [
+                  {
+                      file: product.small_image.url,
+                      uid: 'small_image',
+                      label: product.name,
+                      position: 0,
+                      disabled: false
+                  }
+              ];
 
     const customAttributes = useMemo(
         () => getCustomAttributes(product, optionCodes, optionSelections),
@@ -484,7 +541,23 @@ export const useProductFullDetail = props => {
                 }
 
                 try {
-                    await addProductToCart({ variables });
+                    await addProductToCart({
+                        variables,
+                        onCompleted: data => {
+                            if (!data.addProductsToCart?.user_errors?.length) {
+                                addToast({
+                                    type: 'success',
+                                    message: (
+                                        <FormattedMessage
+                                            id="addToCartButton.addedToCart"
+                                            defaultMessage="Successfully added to cart"
+                                        />
+                                    ),
+                                    timeout: 3000
+                                });
+                            }
+                        }
+                    });
 
                     const selectedOptionsLabels =
                         selectedOptionsArray?.map((uid, i) => ({
@@ -494,6 +567,90 @@ export const useProductFullDetail = props => {
                                     x => x.uid === uid
                                 )?.label || null
                         })) || null;
+                    let customerId = null;
+                    if (token) {
+                        try {
+                            const decoded = jwtDecode(token);
+                            customerId = decoded?.uid || decoded?.id || null;
+                        } catch (err) {
+                            console.warn('❌ Error decoding token:', err);
+                        }
+                    }
+                    let updatedCartData = null;
+                    try {
+                        const { data: refreshedData } = await refetch();
+                        updatedCartData = refreshedData?.cart;
+                    } catch (e) {
+                        console.warn('Failed to refetch cart data:', e);
+                    }
+                    const cart_value =
+                        updatedCartData?.prices?.subtotal_excluding_tax
+                            ?.value || 0;
+                    const currency =
+                        updatedCartData?.prices?.grand_total?.currency || 'SAR';
+                    let item_size = '';
+                    let item_color = '';
+
+                    if (Array.isArray(product?.configurable_options)) {
+                        product?.configurable_options.forEach(option => {
+                            const code = option?.attribute_code?.toLowerCase();
+                            if (
+                                code === 'color' &&
+                                Array.isArray(option.values)
+                            ) {
+                                const labels = option.values
+                                    .map(v => v.label)
+                                    .filter(Boolean);
+                                if (labels.length)
+                                    item_color = labels.join(', ');
+                            }
+                            if (
+                                code === 'size' &&
+                                Array.isArray(option.values)
+                            ) {
+                                const labels = option.values
+                                    .map(v => v.label)
+                                    .filter(Boolean);
+                                if (labels.length)
+                                    item_size = labels.join(', ');
+                            }
+                        });
+                    }
+                    if (
+                        (!item_size || !item_color) &&
+                        Array.isArray(product?.custom_attributes)
+                    ) {
+                        product?.custom_attributes.forEach(attr => {
+                            const code = attr.attribute_metadata?.code?.toLowerCase();
+
+                            if (!item_size && code === 'size') {
+                                item_size =
+                                    attr.entered_attribute_value?.value ||
+                                    attr.selected_attribute_options
+                                        ?.attribute_option?.[0]?.label ||
+                                    '';
+                            }
+                            if (!item_color && code === 'color') {
+                                item_color =
+                                    attr.entered_attribute_value?.value ||
+                                    attr.selected_attribute_options
+                                        ?.attribute_option?.[0]?.label ||
+                                    '';
+                            }
+                        });
+                    }
+                    const dataLayerItem = {
+                        item_id: product?.sku,
+                        item_name: product?.name,
+                        item_brand: product?.brand_detail?.name,
+                        item_color,
+                        item_size,
+                        ...categoryFields,
+                        price:
+                            product?.price_range?.maximum_price?.final_price
+                                ?.value || 0,
+                        quantity
+                    };
 
                     dispatch({
                         type: 'CART_ADD_ITEM',
@@ -530,7 +687,6 @@ export const useProductFullDetail = props => {
             selectedOptionsArray
         ]
     );
-
     const handleSelectionChange = useCallback(
         (optionId, selection) => {
             // We must create a new Map here so that React knows that the value
@@ -552,7 +708,8 @@ export const useProductFullDetail = props => {
         shortDescription: product.short_description,
         name: product.name,
         price: productPrice?.final_price,
-        sku: product.sku
+        sku: product.sku,
+        priceregular: product.price.regularPrice.amount
     };
 
     const derivedErrorMessage = useMemo(
@@ -573,8 +730,9 @@ export const useProductFullDetail = props => {
 
     const wishlistItemOptions = useMemo(() => {
         const options = {
-            quantity: 1,
-            sku: product.sku
+            ...product,
+            quantity: 1
+            // sku: product.sku
         };
 
         if (productType === 'ConfigurableProduct') {
@@ -598,7 +756,14 @@ export const useProductFullDetail = props => {
         item: wishlistItemOptions,
         storeConfig: storeConfigData ? storeConfigData.storeConfig : {}
     };
-
+    const getVariantsWithProducts = product => {
+        // Check if the product is configurable and has variants
+        if (isProductConfigurable(product) && product.variants) {
+            return product.variants.map(variant => variant);
+        }
+        return [];
+    };
+    const variantsWithProducts = getVariantsWithProducts(product);
     return {
         breadcrumbCategoryId,
         errorMessage: derivedErrorMessage,
@@ -616,6 +781,7 @@ export const useProductFullDetail = props => {
             isAddProductLoading,
         isSupportedProductType,
         mediaGalleryEntries,
+        imagesToDisplay,
         shouldShowWishlistButton:
             isSignedIn &&
             storeConfigData &&
@@ -623,6 +789,9 @@ export const useProductFullDetail = props => {
         productDetails,
         customAttributes,
         wishlistButtonProps,
-        wishlistItemOptions
+        wishlistItemOptions,
+        variantsWithProducts,
+        isMissingOptions,
+        refreshedData
     };
 };

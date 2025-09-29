@@ -3,9 +3,9 @@ import { useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAppContext } from '@magento/peregrine/lib/context/app';
 
-import mergeOperations from '../../../util/shallowMerge';
+import mergeOperations from '@magento/peregrine/lib/util/shallowMerge';
 import DEFAULT_OPERATIONS from './product.gql';
-import { useEventingContext } from '../../../context/eventing';
+import { useEventingContext } from '@magento/peregrine/lib/context/eventing';
 
 /**
  * A [React Hook]{@link https://reactjs.org/docs/hooks-intro.html} that

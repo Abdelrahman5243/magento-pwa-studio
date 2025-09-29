@@ -43,11 +43,11 @@
 }
 .triggerContainer > button.trigger > span.cartProductsNumbers {
     position: absolute;
-    top: -10px;
+    top: -14px;
     left: 50%;
     transform: translateX(-50%);
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background-color: hsl(var(--international-orange));
     display: flex;

@@ -1,0 +1,207 @@
+.root {
+    composes: bg-white from global;
+    composes: bottom-0 from global;
+    composes: grid from global;
+    composes: right-0 from global;
+    composes: opacity-0 from global;
+    composes: overflow-hidden from global;
+    composes: fixed from global;
+    composes: top-0 from global;
+    composes: w-full from global;
+    composes: z-menu from global;
+    composes: invisible from global;
+    grid-template-rows: auto 1fr auto;
+    transform: translate3d(100%, 0, 0);
+    transition-duration: 192ms;
+    transition-property: opacity, transform, visibility;
+    transition-timing-function: var(--venia-global-anim-out);
+    max-width: 28rem;
+}
+
+.root_open {
+    composes: root;
+
+    @apply opacity-100;
+    composes: shadow-modal from global;
+    @apply visible;
+    transform: translate3d(0, 0, 0);
+    transition-duration: 384ms;
+    transition-timing-function: var(--venia-global-anim-in);
+}
+
+.header {
+    composes: content-center from global;
+    composes: grid from global;
+    composes: grid-flow-col from global;
+    composes: h-[3.5rem] from global;
+    composes: relative from global;
+    composes: shadow-thin from global;
+    composes: z-foreground from global;
+    grid-auto-columns: 3.5rem;
+    grid-auto-rows: 3.5rem;
+    grid-template-columns: 1fr 3.5rem;
+    background-color: hsl(var(--onyx));
+    padding-left: 2rem;
+}
+
+.body {
+    composes: min-h-0 from global;
+    composes: opacity-100 from global;
+    composes: overflow-auto from global;
+    composes: visible from global;
+    transition-duration: 192ms;
+    transition-property: opacity, visibility;
+    transition-timing-function: var(--venia-global-anim-out);
+    background-color: hsl(var(--cultured));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: first baseline;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    scrollbar-width: none;
+
+    padding-block: 2rem;
+}
+
+.body::-webkit-scrollbar {
+    display: none;
+}
+
+.body_masked {
+    composes: body;
+
+    @apply opacity-0;
+    @apply invisible;
+    transition-duration: 384ms;
+    transition-timing-function: var(--venia-global-anim-in);
+}
+.cartTotal {
+    padding: 24px 28px 30px 23px;
+    background-color: hsla(var(--cultured));
+    box-shadow: 0px -3px 25px 0px #b0b0b040;
+}
+.stockStatusMessageContainer > div {
+    background-color: hsl(var(--misty-rose));
+    font-size: 12px !important;
+    line-height: 14.91px !important;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    gap: 8px;
+}
+.stockStatusMessageContainer > div > img {
+    width: 20px;
+    height: 20px;
+}
+.price,
+.price_loading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.price > span:first-of-type {
+    font-size: 16px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    color: hsl(var(--dark-liver));
+}
+.price > span:last-of-type {
+    font-size: 16px;
+    font-family: var(--loew-bold);
+    font-weight: var(--loew-bold-700);
+    color: hsl(var(--onyx));
+}
+
+.footer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 1.5rem 1.5rem 2rem;
+    column-gap: 2rem;
+    border-top: 0.5px solid hsl(var(--spanish-gray));
+    background-color: hsla(var(--cultured));
+}
+.footer > button,
+.footer > a {
+    background-color: hsl(var(--international-orange));
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-block: 10px;
+    transition: all 0.3s ease;
+}
+.footer > button:hover {
+    background-color: hsl(var(--blood));
+}
+.footer > a > span:hover,
+.footer > a:hover {
+    border-color: hsl(var(--blood));
+    color: hsl(var(--blood));
+}
+
+.footer > button > span,
+.footer > a > span {
+    color: hsl(var(--white));
+    font-size: 16px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    transition: all 0.3s ease;
+}
+.footer > button > span > span:first-of-type {
+    display: none;
+}
+.footer > a {
+    border: 1px solid hsl(var(--international-orange));
+    background-color: transparent;
+}
+.footer > a > span {
+    color: hsl(var(--international-orange));
+}
+
+.switchers {
+    composes: bg-gray-100 from global;
+    composes: grid from global;
+    composes: grid-flow-col from global;
+    composes: justify-between from global;
+    composes: w-full from global;
+
+    composes: sm_hidden from global;
+}
+
+.modal {
+    composes: absolute from global;
+    composes: bg-white from global;
+    composes: bottom-0 from global;
+    composes: left-0 from global;
+    composes: opacity-0 from global;
+    composes: overflow-auto from global;
+    composes: right-0 from global;
+    composes: top-lg from global;
+    composes: invisible from global;
+    transform: translate3d(-100%, 0, 0);
+    transition-duration: 192ms;
+    transition-property: opacity, transform, visibility;
+    transition-timing-function: var(--venia-global-anim-out);
+}
+
+.modal_open {
+    composes: modal;
+
+    @apply opacity-100;
+    @apply visible;
+    transform: translate3d(0, 0, 0);
+    transition-duration: 384ms;
+    transition-timing-function: var(--venia-global-anim-in);
+}
+
+.miniCartTotal {
+    display: flex;
+    flex-direction: column;
+}
+.miniCartDescription {
+    font-size: 10px;
+    line-height: 24px;
+    font-family: var(--loew-regular);
+    font-weight: var(--loew-regular-400);
+    color: hsl(var(--dark-liver));
+}
