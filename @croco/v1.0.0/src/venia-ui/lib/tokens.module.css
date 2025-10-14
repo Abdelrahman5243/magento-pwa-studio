@@ -120,6 +120,25 @@
     /* dimensions */
     --venia-global-maxWidth: theme(maxWidth.site);
     --venia-global-header-minHeight: theme(spacing.header);
+
+    /* font family */
+    --loew-thin: 'LoewThin';
+    --loew-light: 'LoewLight';
+    --loew-regular: 'LoewRegular';
+    --loew-medium: 'LoewMedium';
+    --loew-bold: 'LoewBold';
+    --loew-extra-bold: 'LoewExtraBold';
+    --loew-heavy: 'LoewHeavy';
+    --loew-black: 'LoewBlack';
+    /* font weight */
+    --loew-thin-100: 100;
+    --loew-light-300: 300;
+    --loew-regular-400: 400;
+    --loew-medium-500: 500;
+    --loew-bold-700: 700;
+    --loew-extra-bold-800: 800;
+    --loew-heavy-900: 900;
+    --loew-black-900: 900;
 }
 
 @media screen(-lg) {

@@ -220,7 +220,7 @@ export const useProduct = props => {
         buttonText: () =>
             formatMessage({
                 id: 'product.saveForLater',
-                defaultMessage: 'Save for later'
+                defaultMessage: 'Add To Wishlist'
             }),
         item: {
             quantity: item.quantity,

@@ -28,7 +28,7 @@ export const useOption = props => {
     }, [values]);
 
     const selectedValueDescription =
-        selection || initialSelection.default_label || 'None';
+        selection || initialSelection.default_label || null;
 
     const handleSelectionChange = useCallback(
         selection => {

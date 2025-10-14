@@ -10,12 +10,10 @@
 }
 
 .heading {
-    composes: font-bold from global;
-    composes: font-serif from global;
-    composes: justify-self-center from global;
-    composes: pb-xs from global;
-
-    composes: lg_pb-0 from global;
+    font-family: var(--loew-bold);
+    font-weight: var(--loew-bold-700);
+    font-size: 18px;
+    color: hsl(var(--onyx));
 }
 
 .errorContainer {

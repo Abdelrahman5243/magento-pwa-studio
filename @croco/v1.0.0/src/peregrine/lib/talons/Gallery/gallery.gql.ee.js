@@ -7,7 +7,6 @@ export const GET_STORE_CONFIG_DATA = gql`
             store_code
             product_url_suffix
             magento_wishlist_general_is_enabled
-            enable_multiple_wishlists
         }
     }
 `;

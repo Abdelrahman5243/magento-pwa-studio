@@ -1,60 +1,73 @@
 .root {
     composes: absolute from global;
     composes: h-0 from global;
-    composes: max-w-[100vw] from global;
     composes: opacity-0 from global;
     composes: overflow-visible from global;
     composes: top-full from global;
     composes: z-menu from global;
-    composes: -translate-x-1/2 from global;
-    transition: opacity 192ms var(--venia-global-anim-out),
-        visibility 192ms var(--venia-global-anim-out),
-        /* Adding delay to move container off the screen after previous transitions happened */
-            left 0s 192ms;
-    width: calc(100vw - 2rem); /* TODO @TW: review */
-    font-family: var(--loew-regular);
+    /* composes: -translate-x-1/2 from global; */
+    width: 100vw;
+    height: 100vh;
+    /* TODO @TW: review */
+    top: -40px;
+    background-color: #00000096;
+    inset-inline-end: 0 !important;
 }
 
 .root_closed {
     composes: root;
-
-    right: calc(var(--dir-value) * 100%);
+    /* composes: left-[-100vw] from global; */
     @apply invisible;
     display: none;
 }
 
-html[dir='rtl'] .root_closed {
-    right: 100% !important;
-}
-
 .root_open {
     composes: root;
-
-    left: calc(var(--dir-value) * 50%);
+    /* composes: left-1/2 from global; */
     composes: opacity-100 from global;
     transition: opacity 224ms var(--venia-global-anim-in),
         visibility 224ms var(--venia-global-anim-in), left 0s;
-
     @apply visible;
+}
+
+.clothBtn {
+    color: #fff;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: end;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #35333d;
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    padding: 10px 20px;
+}
+
+.clothBtn button {
+    color: #ffffff;
 }
 
 /* These heights may change based on PWA-605 and should be based on 1.5 and 2.5 visible items. */
 .contents {
     composes: absolute from global;
-    composes: bg-white from global;
-    composes: grid from global;
-    composes: max-h-[35rem] from global;
     composes: overflow-hidden from global;
-    composes: right-0 from global;
     composes: rounded-sm from global;
-    composes: top-0 from global;
-    composes: w-[22.5rem] from global;
     box-shadow: 0 1px 6px rgb(var(--venia-global-color-gray-900) / 0.2);
-    min-height: 20rem;
     transform: translate3d(0, -8px, 0);
     transition-duration: 192ms;
     transition-property: transform;
     transition-timing-function: var(--venia-global-anim-out);
+    height: 100vh;
+    width: 30vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    top: -5px;
+    background-color: #f5f5f5;
+    inset-inline-end: 0;
 }
 
 .contents_open {
@@ -66,34 +79,27 @@ html[dir='rtl'] .root_closed {
 }
 
 .header {
-    composes: border-b-2 from global;
-    composes: border-solid from global;
-    composes: border-light from global;
     composes: font-semibold from global;
     composes: gap-y-xs from global;
     composes: grid from global;
     composes: grid-cols-autoLast from global;
     composes: items-center from global;
     composes: leading-tight from global;
-    composes: mx-xs from global;
     composes: my-0 from global;
-    composes: pb-2xs from global;
-    composes: pt-xs from global;
-    composes: px-2xs from global;
+    composes: py-2xs from global;
     composes: text-sm from global;
 }
 
 .stockStatusMessageContainer {
     composes: col-end-span2 from global;
-
     composes: empty_hidden from global;
 }
 
 .body {
-    composes: max-h-[25rem] from global;
-    composes: overflow-y-auto from global;
     composes: p-sm from global;
-    min-height: 10rem;
+    min-height: unset;
+    padding-top: 70px !important;
+    margin-bottom: 0 !important;
 }
 
 .quantity {
@@ -116,6 +122,11 @@ html[dir='rtl'] .root_closed {
     transition-duration: 384ms;
     transition-property: opacity;
     transition-timing-function: var(--venia-global-anim-standard);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 16px;
 }
 
 .price_loading {
@@ -125,45 +136,112 @@ html[dir='rtl'] .root_closed {
 }
 
 .footer {
-    composes: border-t-2 from global;
-    composes: border-solid from global;
-    composes: border-light from global;
-    composes: gap-2xs from global;
-    composes: grid from global;
-    composes: items-center from global;
-    composes: justify-items-center from global;
     composes: leading-normal from global;
-    composes: mx-xs from global;
-    composes: my-0 from global;
     composes: overflow-hidden from global;
-    composes: p-xs from global;
     composes: text-sm from global;
-    min-height: 3rem;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 1px -12px 25px 0px #b0b0b040;
+}
+
+.footerBtns {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 60px 15px;
+    border-top: 1px solid #ddd;
 }
 
 .checkoutButton {
     composes: root_highPriority from '../Button/button.module.css';
-
-    @apply bg-brand-dark;
-    @apply border-0;
     composes: font-bold from global;
-    composes: m-auto from global;
-    composes: w-[10rem] from global;
-    grid-column: 1 / span 1;
+    background-color: hsl(var(--international-orange));
+    border: 2px solid hsl(var(--international-orange));
+    border-radius: 5px;
+    padding: 10px 20px;
+    line-height: 1.5;
+    width: 45%;
+    font-size: 14px;
+}
+
+.checkoutButton:hover {
+    background-color: hsl(var(--international-orange)) !important;
+    border: 2px solid hsl(var(--international-orange)) !important;
 }
 
 .editCartButton {
-    composes: text-sm from global;
-    composes: underline from global;
+    composes: font-bold from global;
+    border-radius: 5px;
+    border: 2px solid hsl(var(--international-orange));
+    padding: 10px 20px;
+    color: hsl(var(--international-orange));
+    width: 45%;
+    font-size: 14px;
+    height: 100%;
 }
 
 .emptyCart {
     composes: gap-md from global;
     composes: grid from global;
-    composes: p-md from global;
+    padding-top: 70px !important;
 }
 
 .emptyMessage {
     composes: font-bold from global;
     composes: m-auto from global;
+}
+
+.triggerContainer {
+    composes: hidden from global;
+    composes: items-center from global;
+    composes: h-lg from global;
+
+    composes: lg_grid from global;
+}
+
+.triggerContainer_open {
+    composes: triggerContainer;
+
+    composes: shadow-headerTrigger from global;
+}
+
+@media (min-width: 992px) and (max-width: 1150px) {
+    .contents {
+        width: 50vw;
+    }
+}
+
+@media (min-width: 1150px) and (max-width: 1540px) {
+    .contents {
+        width: 40vw;
+    }
+}
+
+.trigger {
+    composes: root from '../clickable.module.css';
+
+    composes: content-center from global;
+    composes: flex from global;
+    composes: h-[3rem] from global;
+    composes: justify-center from global;
+    composes: min-w-[3rem] from global;
+    composes: relative from global;
+    composes: z-foreground from global;
+}
+
+.triggerContainer {
+    composes: hidden from global;
+    composes: items-center from global;
+    composes: h-lg from global;
+
+    composes: lg_grid from global;
+}
+
+.triggerContainer_open {
+    composes: triggerContainer;
+
+    composes: shadow-headerTrigger from global;
 }

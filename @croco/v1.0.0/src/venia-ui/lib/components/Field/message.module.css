@@ -14,4 +14,6 @@
 
     @apply font-semibold;
     @apply text-error;
+    text-align: start;
+    font-weight: 400;
 }

@@ -12,6 +12,7 @@ import {
     validatePassword
 } from '../../util/formValidators';
 import Button from '../Button';
+import LinkButton from '../LinkButton';
 import Checkbox from '../Checkbox';
 import Field from '../Field';
 import TextInput from '../TextInput';
@@ -43,20 +44,18 @@ const CreateAccount = props => {
     const classes = useStyle(defaultClasses, props.classes);
 
     const cancelButton = props.isCancelButtonHidden ? null : (
-        <Button
+        <button
             data-cy="CreateAccount-cancelButton"
             className={classes.cancelButton}
-            disabled={Boolean(isDisabled)}
             type="button"
-            priority="low"
             onClick={handleCancel}
             onKeyDown={handleCancelKeyPress}
         >
             <FormattedMessage
-                id={'createAccount.cancelText'}
-                defaultMessage={'Cancel'}
+                id={'createAccount.alreadyHaveAccount'}
+                defaultMessage={'Already have an account? Sign in'}
             />
-        </Button>
+        </button>
     );
 
     const submitButton = (
@@ -82,12 +81,12 @@ const CreateAccount = props => {
             initialValues={initialValues}
             onSubmit={handleSubmit}
         >
-            <h2 data-cy="CreateAccount-title" className={classes.title}>
+            {/* <h2 data-cy="CreateAccount-title" className={classes.title}>
                 <FormattedMessage
                     id={'createAccount.createAccountText'}
                     defaultMessage={'Create an Account'}
                 />
-            </h2>
+            </h2> */}
             <FormError errors={Array.from(errors.values())} />
             <Field
                 id="firstName"

@@ -40,9 +40,9 @@ const AccountChip = props => {
     const ariaLabelMyMenu =
         currentUser != null
             ? formatMessage({
-                id: 'Hi' + currentUser.firstname,
-                defaultMessage: 'Hi' + currentUser.firstname
-            })
+                  id: 'Hi' + currentUser.firstname,
+                  defaultMessage: 'Hi' + currentUser.firstname
+              })
             : '';
 
     const ariaLabel = isUserSignedIn ? ariaLabelMyMenu : '';
@@ -76,7 +76,7 @@ const AccountChip = props => {
     }
 
     return (
-        <Link to="/customer/account/login/">
+        <Link to="sign-in">
             <span className={classes.root}>
                 <img src={accountIcon} alt="Signin" />
                 <span
@@ -89,7 +89,7 @@ const AccountChip = props => {
                     {chipText}
                 </span>
             </span>
-        </Link >
+        </Link>
     );
 };
 

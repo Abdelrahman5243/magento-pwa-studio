@@ -32,7 +32,10 @@ const UNSUPPORTED_PRODUCT_TYPES = [
 export const useAddToCartButton = props => {
     const { item, urlSuffix } = props;
 
-    const [, { dispatch }] = useEventingContext();
+    const eventingContext = useEventingContext();
+    const [, { dispatch } = {}] = Array.isArray(eventingContext)
+        ? eventingContext
+        : [null, {}];
 
     const [isLoading, setIsLoading] = useState(false);
 
@@ -119,16 +122,12 @@ export const useAddToCartButton = props => {
                 productType === 'ConfigurableProduct' ||
                 productType === 'configurable'
             ) {
-                const productLink = resourceUrl(
-                    `/${item.url_key}${urlSuffix || ''}`
-                );
-
-                history.push(productLink);
+                history.push(urlSuffix);
             } else {
                 console.warn('Unsupported product type unable to handle.');
             }
         } catch (error) {
-            console.error(error);
+            // console.error(error);
         }
     }, [productType, addToCart, cartId, item, dispatch, history, urlSuffix]);
 

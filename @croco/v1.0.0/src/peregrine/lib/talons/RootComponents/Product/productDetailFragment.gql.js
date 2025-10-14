@@ -58,6 +58,24 @@ export const ProductDetailsFragment = gql`
             }
             __typename
         }
+        related_products {
+            id
+            uid
+            name
+            sku
+            url_key
+            small_image {
+                url
+            }
+            price_range {
+                maximum_price {
+                    final_price {
+                        value
+                        currency
+                    }
+                }
+            }
+        }
         sku
         small_image {
             url

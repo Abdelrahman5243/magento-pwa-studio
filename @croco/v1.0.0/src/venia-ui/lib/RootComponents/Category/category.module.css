@@ -63,7 +63,6 @@
     composes: basis-full from global;
 
     composes: lg_pb-0 from global;
-
 }
 
 .contentWrapper {
@@ -76,32 +75,45 @@
     composes: hidden from global;
     composes: lg_flex from global;
     composes: lg_self-start from global;
-    composes: lg_w-filterSidebarWidth from global;
 }
 
-@media (min-width : 768px) {
+.headerButtons > button:first-child {
+    background-color: hsl(var(--black));
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #e4e4e4;
+}
 
+.categoryCmsBlock {
+    padding: 32px;
+}
+
+.categoryCmsBlock img {
+    border-radius: 25px;
+    overflow: hidden;
+}
+@media (min-width: 768px) {
     .sidebar,
     .categoryContent {
         border: solid 1px #e4e4e4;
         border-radius: 10px;
         overflow: hidden;
+        min-width: 320px;
+    }
+
+    .categoryCmsBlock :global(.pagebuilder-mobile-only) {
+        display: none;
     }
 }
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
     .headerButtons {
         position: fixed;
         bottom: 20px;
         z-index: 1000;
     }
 
-}
-
-.headerButtons>button:first-child {
-
-    background-color: hsl(var(--black));
-    padding: 4px 8px;
-    border-radius: 5px;
-    color: #e4e4e4;
+    .categoryCmsBlock :global(.pagebuilder-mobile-hidden) {
+        display: none;
+    }
 }

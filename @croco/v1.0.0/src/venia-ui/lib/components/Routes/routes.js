@@ -5,6 +5,14 @@ import { useScrollTopOnChange } from '@magento/peregrine/lib/hooks/useScrollTopO
 import { fullPageLoadingIndicator } from '../LoadingIndicator';
 import HomePage from '../HomePage';
 import MagentoRoute from '../MagentoRoute';
+import CartPage from '../CartPage/cartPage';
+import CreateAccountPage from '../CreateAccountPage/createAccountPage';
+import SignInPage from '../SignInPage/signInPage';
+import WishlistPage from '../WishlistPage/wishlistPage';
+import SearchPage from '../SearchPage/searchPage';
+import CheckoutPage from '../CheckoutPage/checkoutPage';
+import OrderHistoryPage from '../OrderHistoryPage/orderHistoryPage';
+import ForgotPasswordPage from '../ForgotPasswordPage/forgotPasswordPage';
 
 const Routes = () => {
     const { pathname } = useLocation();
@@ -13,6 +21,31 @@ const Routes = () => {
     return (
         <Suspense fallback={fullPageLoadingIndicator}>
             <Switch>
+                {/* <Route exact path="/cart">
+                    <CartPage />
+                </Route>
+                <Route exact path="/create-account">
+                    <CreateAccountPage />
+                </Route>
+                <Route exact path="/sign-in">
+                    <SignInPage />
+                </Route>
+                <Route exact path="/wishlist">
+                    <WishlistPage />
+                </Route>
+                <Route exact path="/search.html">
+                    <SearchPage />
+                </Route>
+                <Route exact path="/checkout">
+                    <CheckoutPage />
+                </Route>
+                <Route exact path="/order-history">
+                    <OrderHistoryPage />
+                </Route>
+                <Route exact path="/forgot-password">
+                    <ForgotPasswordPage />
+                </Route>
+                 */}
                 {/*
                  * Client-side routes are injected by BabelRouteInjectionPlugin here.
                  * Venia's are defined in packages/venia-ui/lib/targets/venia-ui-intercept.js

@@ -2,8 +2,9 @@
     composes: gap-sm from global;
     composes: grid from global;
     composes: justify-items-stretch from global;
-    composes: px-sm from global;
     composes: py-xs from global;
+    overflow: hidden;
+    composes: px-xs from global;
 }
 
 .forgotPassword {
@@ -35,10 +36,9 @@
 }
 
 .buttonsContainer {
-    composes: gap-sm from global;
-    composes: grid from global;
-    composes: grid-flow-row from global;
-    composes: justify-center from global;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     composes: mt-xs from global;
     composes: w-full from global;
 }
@@ -55,10 +55,27 @@
     composes: root from '../LinkButton/linkButton.module.css';
 
     composes: p-0 from global;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    font-size: 16px;
+    color: hsl(var(--international-orange));
 }
 
 .title {
     composes: capitalize from global;
     composes: pt-2xs from global;
     composes: text-lg from global;
+}
+
+.sec {
+    composes: root from '@croco/v1.0.0/src/venia-ui/lib/components/Button/button.module.css';
+    background-color: white;
+    border: 1px solid #be1e2d;
+    border-radius: 5px;
+    color: #be1e2d;
+}
+
+.sec:hover {
+    color: #ffffff;
+    background-color: #be1e2d;
 }

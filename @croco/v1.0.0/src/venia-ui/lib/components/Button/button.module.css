@@ -29,13 +29,34 @@
     composes: disabled_pointer-events-none from global;
     composes: disabled_text-white from global;
 
-    composes: focus_shadow-inputFocus from global;
-
     composes: hover_disabled_pointer-events-none from global;
+    background-color: #be1e2d;
+    border: 1px solid #be1e2d;
+    border-radius: 5px;
+    color: #fff;
 }
 
 .root:active {
     transition-duration: 128ms;
+}
+
+.root:hover {
+    color: #be1e2d;
+    background-color: #fff;
+    border-color: #be1e2d;
+}
+
+.root.sec {
+    background-color: white;
+    border: 1px solid #be1e2d;
+    border-radius: 5px;
+    color: #be1e2d;
+}
+
+
+.root.sec:hover {
+    color: #ffffff;
+    background-color: #be1e2d;
 }
 
 .root_lowPriority {

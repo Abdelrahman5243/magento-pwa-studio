@@ -45,3 +45,21 @@
         border: solid 1px white;
     }
 }
+
+@media (max-width: 768px) {
+    .image {
+        display: none;
+    }
+
+    .root {
+        width: 12px;
+        height: 12px;
+        background-color: #30303049;
+        border: none;
+        box-shadow: none;
+    }
+
+    .rootSelected {
+        background-color: hsl(var(--international-orange));
+    }
+}

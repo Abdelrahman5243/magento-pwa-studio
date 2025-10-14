@@ -92,31 +92,7 @@ const ProductImageCarousel = props => {
     return (
         <div className={classes.root}>
             <div className={classes.carouselContainer}>
-                <AriaButton
-                    className={classes.previousButton}
-                    onPress={handlePrevious}
-                    aria-label={previousButton}
-                    type="button"
-                >
-                    <Icon
-                        classes={chevronClasses}
-                        src={ChevronLeftIcon}
-                        size={40}
-                    />
-                </AriaButton>
                 {image}
-                <AriaButton
-                    className={classes.nextButton}
-                    onPress={handleNext}
-                    aria-label={nextButton}
-                    type="button"
-                >
-                    <Icon
-                        classes={chevronClasses}
-                        src={ChevronRightIcon}
-                        size={40}
-                    />
-                </AriaButton>
             </div>
             <div className={classes.thumbnailList}>{thumbnails}</div>
         </div>

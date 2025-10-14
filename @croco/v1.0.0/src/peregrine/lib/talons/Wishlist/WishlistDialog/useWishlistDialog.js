@@ -48,7 +48,7 @@ export const useWishlistDialog = props => {
 
                 if (onClose) {
                     onClose(true, {
-                        wishlistName: data.addProductsToWishlist.wishlist.name
+                        wishlistName: undefined
                     });
                 }
 

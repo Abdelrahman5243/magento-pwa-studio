@@ -48,16 +48,28 @@ export const useCreateAccount = props => {
     } = operations;
     const apolloClient = useApolloClient();
     const [isSubmitting, setIsSubmitting] = useState(false);
+    // Safely access cart context in case provider is not mounted
+    const cartContextValue = useCartContext();
     const [
-        { cartId },
-        { createCart, removeCart, getCartDetails }
-    ] = useCartContext();
-    const [
-        { isGettingDetails, userOnOrderSuccess },
-        { getUserDetails, setToken }
-    ] = useUserContext();
+        { cartId } = {},
+        { createCart, removeCart, getCartDetails } = {}
+    ] = Array.isArray(cartContextValue) ? cartContextValue : [{}, {}];
 
-    const [, { dispatch }] = useEventingContext();
+    // Safely access user context in case provider is not mounted
+    const userContextValue = useUserContext();
+    const [
+        { isGettingDetails, userOnOrderSuccess } = {},
+        { getUserDetails, setToken } = {}
+    ] = Array.isArray(userContextValue) ? userContextValue : [{}, {}];
+
+    // Safely access eventing context in case provider is not mounted
+    const eventingContext = useEventingContext();
+    const dispatch =
+        (eventingContext &&
+            Array.isArray(eventingContext) &&
+            eventingContext[1] &&
+            eventingContext[1].dispatch) ||
+        (() => {});
 
     const [fetchCartId] = useMutation(createCartMutation);
 
@@ -153,45 +165,10 @@ export const useCreateAccount = props => {
                     }
                 });
 
-                // Get reCaptchaV3 Data for signIn mutation
-                const recaptchaDataForSignIn = await generateReCaptchaData();
-
-                const signInResponse = await signIn({
-                    variables: {
-                        email: formValues.customer.email,
-                        password: formValues.password
-                    },
-                    ...recaptchaDataForSignIn
-                });
-                const token = signInResponse.data.generateCustomerToken.token;
-                await (customerAccessTokenLifetime
-                    ? setToken(token, customerAccessTokenLifetime)
-                    : setToken(token));
-                // Clear all cart/customer data from cache and redux.
-                await apolloClient.clearCacheData(apolloClient, 'cart');
-                await apolloClient.clearCacheData(apolloClient, 'customer');
-                await removeCart();
-
-                // Create and get the customer's cart id.
-                await createCart({
-                    fetchCartId
-                });
-                const destinationCartId = await retrieveCartId();
-
-                // Merge the guest cart into the customer cart.
-                await mergeCarts({
-                    variables: {
-                        destinationCartId,
-                        sourceCartId
-                    }
-                });
-
-                // Ensure old stores are updated with any new data.
-                await getUserDetails({ fetchUserDetails });
-                await getCartDetails({
-                    fetchCartId,
-                    fetchCartDetails
-                });
+                // Redirect to sign-in page after successful account creation
+                setIsSubmitting(false);
+                history.push('/sign-in');
+                return;
 
                 // Finally, invoke the post-submission callback.
                 if (onSubmit) {

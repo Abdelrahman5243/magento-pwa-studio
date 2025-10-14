@@ -1,28 +1,51 @@
 .root {
-    composes: border-b from global;
-    composes: border-solid from global;
-    composes: border-subtle from global;
-    composes: mx-sm from global;
-    composes: my-0 from global;
-    composes: px-0 from global;
-    composes: py-sm from global;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .title {
-    composes: block from global;
-    composes: font-semibold from global;
-    composes: leading-normal from global;
-    composes: mb-sm from global;
-    composes: text-colorDefault from global;
+    display: inline-block;
+    margin-block-end: 20px;
+}
+
+.title > span:first-child {
+    font-size: 18px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    color: hsl(var(--dark-liver));
+}
+.title > span:last-child {
+    font-size: 16px;
+    font-family: var(--loew-bold);
+    font-weight: var(--loew-bold-700);
+    color: hsl(var(--spanish-gray));
+}
+
+.title + div > button {
+    height: 35px;
+    min-width: unset;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    color: hsl(var(--dark-liver));
+    height: 50px !important;
+    padding: 12px;
 }
 
 .selection {
     composes: flex from global;
     composes: leading-normal from global;
-    composes: mt-xs from global;
     composes: text-colorDefault from global;
+    margin-top: 12px;
 }
 
 .selectionLabel {
     composes: mr-xs from global;
+    color: #515151;
+    font-size: 18px;
+}
+.requiredmessage {
+    color: #c03744;
 }

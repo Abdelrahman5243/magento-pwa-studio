@@ -1,21 +1,20 @@
 .root {
-    composes: gap-y-2xs from global;
-    composes: grid from global;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .item {
-    composes: gap-x-2xs from global;
-    composes: gap-y-xs from global;
-    composes: grid from global;
-    composes: items-start from global;
-    grid-template-areas: 'image details kebab';
-    grid-template-columns: 100px 1fr min-content;
-    margin-inline: 1rem;
-    padding: 1rem;
-    background-color: white;
-    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    position: relative;
 }
-
 .item_disabled {
     composes: item;
     composes: opacity-50 from global;
@@ -26,120 +25,136 @@
     composes: text-error from global;
     composes: empty_hidden from global;
 }
-
 .imageContainer {
-    grid-area: image;
-}
-
-.imageRoot {
-    composes: h-full from global;
+    flex: 0 0 90px;
+    margin-right: 20px;
+    background-color: #e3e3e3;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .image {
-    background-color: antiquewhite;
-    composes: bg-subtle from global;
-    composes: h-full from global;
-    composes: object-contain from global;
-    composes: object-center from global;
-    composes: rounded-sm from global;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #f9f9f94e;
 }
 
 .details {
-    composes: gap-2xs from global;
-    composes: leading-normal from global;
-
-    composes: sm_grid from global;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
 }
 
-@media screen(sm) {
-    .details {
-        grid-area: details;
-        grid-template-areas:
-            'name name'
-            'options quantity'
-            'price quantity'
-            'stock quantity';
-        grid-template-columns: 2fr 1fr;
-    }
-}
-
-.name {
-    composes: font-semibold from global;
-    composes: truncate from global;
-    grid-area: name;
-    font-size: 0.8rem;
-}
-
-.price {
-    composes: text-sm from global;
-    grid-area: price;
-}
-
-.quantity {
-    composes: grid from global;
-    composes: items-start from global;
-    composes: justify-items-start from global;
-    grid-area: quantity;
-
-    composes: sm_justify-items-center from global;
-}
-
-.kebab {
-    composes: relative from global;
-    grid-area: kebab;
-}
-
-.sectionText {
-    composes: pointer-events-none from global;
-    composes: px-2xs from global;
-    composes: py-1 from global;
-    composes: text-sm from global;
+.name a {
+    font-size: 14px;
+    line-height: 24px;
+    font-weight: var(--loew-regular-400);
+    font-family: var(--loew-regular);
+    color: hsl(var(--onyx));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
 }
 
 .options {
-    composes: gap-0.5 from global;
-    composes: grid from global;
-    composes: text-sm from global;
-    grid-area: options;
+    font-size: 0.85rem;
+    color: #555;
 }
 
-.optionLabel {
-    composes: auto-cols-max from global;
-    composes: grid from global;
-    composes: grid-flow-col from global;
+.price {
+    font-weight: 600;
+    font-size: 14px;
+    color: #111;
+    margin-top: 6px;
 }
 
-.stockStatusMessage {
-    composes: font-semibold from global;
-    composes: text-error from global;
-    composes: text-sm from global;
-    grid-area: stock;
-
-    composes: empty_hidden from global;
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
 }
 
-.addToListButton {
-    --stroke: rgb(var(--venia-global-color-teal));
-
-    composes: content-center from global;
-    composes: gap-x-xs from global;
-    composes: inline-flex from global;
-    composes: px-2.5 from global;
-    composes: py-3.5 from global;
-    composes: text-sm from global;
-    composes: w-full from global;
+.actionButton {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: #555;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
 }
 
-.addToListButton_selected {
-    composes: hidden from global;
+.actionButton:hover {
+    color: #111;
 }
 
-@media screen(-sm) {
-    .name,
-    .options,
-    .price,
-    .stockStatusMessage,
-    .quantity {
-        grid-area: auto;
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity button {
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.quantity span {
+    font-size: 0.9rem;
+    min-width: 16px;
+    text-align: center;
+}
+
+.item_disabled {
+    pointer-events: none;
+}
+
+.errorText {
+    color: #d32f2f;
+    font-size: 0.8rem;
+}
+
+.sectionText {
+    padding-inline: 6px;
+}
+
+/* Loading overlay to avoid layout shifts while updating */
+.loadingOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    pointer-events: all; /* capture clicks during loading */
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #d33;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
 }

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback } from 'react';
 import { useIntl } from 'react-intl';
 import { array, func, shape, string } from 'prop-types';
 
@@ -10,12 +10,10 @@ import globalCSS from '../../index.module.css';
 import { HeadProvider, StoreTitle } from '../Head';
 import Main from '../Main';
 import Mask from '../Mask';
-import Navigation from '../Navigation';
+// import Navigation from '../Navigation';
 import Routes from '../Routes';
 import ToastContainer from '../ToastContainer';
 import Icon from '../Icon';
-import CartNavigation from '../Navigation/Cart/cartNavigation';
-import { useLocation } from 'react-router-dom';
 
 import {
     AlertCircle as AlertCircleIcon,
@@ -27,43 +25,6 @@ const OnlineIcon = <Icon src={WifiIcon} attrs={{ width: 18 }} />;
 const OfflineIcon = <Icon src={CloudOffIcon} attrs={{ width: 18 }} />;
 const ErrorIcon = <Icon src={AlertCircleIcon} attrs={{ width: 18 }} />;
 
-// const tagManagerArgs = {
-//     gtmId: ''
-// };
-
-// const pixelId = '';
-
-// const options = {
-//     autoConfig: true,
-//     debug: false
-// };
-
-// ReactPixel.init(pixelId, {}, options);
-
-// ReactPixel.pageView();
-// TagManager.initialize(tagManagerArgs);
-
-const clearAllCaches = async () => {
-    const isCleardCaches = localStorage.getItem('isCleardCaches') === 'true';
-    if (isCleardCaches) return;
-    try {
-        const cacheNames = await caches.keys(); // Get all cache names
-        window.console.log(
-            '🚀 ~ $APP$ app.js:55 ~ clearAllCaches ~ cacheNames:',
-            cacheNames
-        );
-        // Delete each cache
-        cacheNames.forEach(async cacheName => {
-            await caches.delete(cacheName);
-            window.console.log(`$APP$ Cache ${cacheName} deleted`);
-        });
-        localStorage.setItem('isCleardCaches', 'true');
-    } catch (error) {
-        window.console.error('$APP$ Failed to clear caches:', error);
-        localStorage.setItem('isCleardCaches', 'false');
-    }
-};
-
 const App = props => {
     const { markErrorHandled, renderError, unhandledErrors } = props;
     const { formatMessage } = useIntl();
@@ -74,45 +35,7 @@ const App = props => {
         id: 'app.errorUnexpected',
         defaultMessage: 'Sorry! An unexpected error occurred.'
     });
-    const location = useLocation();
-    const lastTrackedPath = useRef(null);
 
-    useEffect(() => {
-        const page_url = location.pathname;
-
-        if (lastTrackedPath.current === page_url) {
-            return;
-        }
-
-        lastTrackedPath.current = page_url;
-
-        const getCookie = name => {
-            const match = document.cookie.match(
-                new RegExp('(^| )' + name + '=([^;]+)')
-            );
-            return match ? decodeURIComponent(match[2]) : null;
-        };
-
-        const utmsource = getCookie('utmsource');
-        const utmmedium = getCookie('utmmedium');
-        const utmcampaign = getCookie('utmcampaign');
-
-        const ref = document.referrer;
-        const source = utmsource || (ref ? new URL(ref).hostname : 'Direct');
-        const medium =
-            utmmedium ||
-            (ref
-                ? ref.includes('google.')
-                    ? 'Organic'
-                    : ref.includes('facebook.') ||
-                      ref.includes('instagram.') ||
-                      ref.includes('twitter.')
-                    ? 'Social'
-                    : 'Referral'
-                : 'None');
-
-        
-    }, []);
     const handleIsOffline = useCallback(() => {
         addToast({
             type: 'error',
@@ -178,8 +101,6 @@ const App = props => {
         );
     }
 
-    useEffect(() => clearAllCaches(), []);
-
     return (
         <HeadProvider>
             <StoreTitle />
@@ -191,8 +112,7 @@ const App = props => {
                 dismiss={handleCloseDrawer}
                 data-cy="App-Mask-button"
             />
-            <Navigation />
-            <CartNavigation />
+            {/* <Navigation /> */}
             <ToastContainer />
         </HeadProvider>
     );

@@ -201,19 +201,19 @@ const SearchPage = props => {
             </div>
             <div className={classes.searchContent}>
                 <div className={classes.heading}>
-                    <div
+                    {/* <div
                         aria-live="polite"
                         aria-atomic="true"
                         className={classes.searchInfo}
                     >
                         {searchResultsHeading}
                         {itemCountHeading}
-                    </div>
+                    </div> */}
                     <div className={classes.headerButtons}>
                         {maybeFilterButtons}
                         {maybeSortButton}
                     </div>
-                    {maybeSortContainer}
+                    {/* {maybeSortContainer} */}
                 </div>
                 {content}
                 <Suspense fallback={null}>{maybeFilterModal}</Suspense>

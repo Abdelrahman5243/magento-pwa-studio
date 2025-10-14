@@ -4,7 +4,7 @@ import { Check } from 'react-feather';
 import { useCartPage } from '@magento/peregrine/lib/talons/CartPage/useCartPage';
 import { useStyle } from '@magento/venia-ui/lib/classify';
 import { useToasts } from '@magento/peregrine';
-
+import emptyCartImg from './emptycart.svg';
 import Icon from '../Icon';
 import { StoreTitle } from '../Head';
 import { fullPageLoadingIndicator } from '../LoadingIndicator';
@@ -13,26 +13,10 @@ import PriceAdjustments from './PriceAdjustments';
 import PriceSummary from './PriceSummary';
 import ProductListing from './ProductListing';
 import defaultClasses from './cartPage.module.css';
+import { Link } from 'react-router-dom';
 
 const CheckIcon = <Icon size={20} src={Check} />;
 
-/**
- * Structural page component for the shopping cart.
- * This is the main component used in the `/cart` route in Venia.
- * It uses child components to render the different pieces of the cart page.
- *
- * @see {@link https://venia.magento.com/cart}
- *
- * @param {Object} props
- * @param {Object} props.classes CSS className overrides for the component.
- * See [cartPage.module.css]{@link https://github.com/magento/pwa-studio/blob/develop/packages/venia-ui/lib/components/CartPage/cartPage.module.css}
- * for a list of classes you can override.
- *
- * @returns {React.Element}
- *
- * @example <caption>Importing into your project</caption>
- * import CartPage from "@magento/venia-ui/lib/components/CartPage";
- */
 const CartPage = props => {
     const talonProps = useCartPage();
 
@@ -46,6 +30,8 @@ const CartPage = props => {
         shouldShowLoadingIndicator,
         wishlistSuccessProps
     } = talonProps;
+
+    console.log('hasItems :', hasItems);
 
     const classes = useStyle(defaultClasses, props.classes);
     const { formatMessage } = useIntl();
@@ -61,70 +47,85 @@ const CartPage = props => {
         return fullPageLoadingIndicator;
     }
 
-    const productListing = hasItems ? (
+    const productListing = (
         <ProductListing
             onAddToWishlistSuccess={onAddToWishlistSuccess}
             setIsCartUpdating={setIsCartUpdating}
             fetchCartDetails={fetchCartDetails}
         />
-    ) : (
-        <div>
-            <div>
-                <h3>
-                    <div>
-                        <FormattedMessage
-                            id={'cartPage.emptyCart'}
-                            defaultMessage={'There are no items in your cart.'}
-                        />
-                    </div>
-                </h3>
-            </div>
-        </div>
     );
 
-    const priceAdjustments = hasItems ? (
+    const priceAdjustments = true ? (
         <PriceAdjustments setIsCartUpdating={setIsCartUpdating} />
     ) : null;
 
-    const priceSummary = hasItems ? (
+    const priceSummary = true ? (
         <PriceSummary isUpdating={isCartUpdating} />
     ) : null;
 
     return (
-        <div className={classes.root} data-cy="CartPage-root">
-            <StoreTitle>
-                {formatMessage({
-                    id: 'cartPage.title',
-                    defaultMessage: 'Cart'
-                })}
-            </StoreTitle>
-            <div className={classes.heading_container}>
-                <h1
-                    aria-live="polite"
-                    data-cy="CartPage-heading"
-                    className={classes.heading}
-                >
-                    <FormattedMessage
-                        id={'cartPage.heading'}
-                        defaultMessage={'Cart'}
-                    />
-                </h1>
-                <div className={classes.stockStatusMessageContainer}>
-                    <StockStatusMessage cartItems={cartItems} />
-                </div>
-            </div>
-            <div className={classes.body}>
-                <div className={classes.items_container}>{productListing}</div>
-                <div className={classes.price_adjustments_container}>
-                    {priceAdjustments}
-                </div>
-                <div className={classes.summary_container}>
-                    <div className={classes.summary_contents}>
-                        {priceSummary}
+        <>
+            {hasItems ? (
+                <div className={classes.root} data-cy="CartPage-root">
+                    <StoreTitle>
+                        {formatMessage({
+                            id: 'cartPage.title',
+                            defaultMessage: 'Cart'
+                        })}
+                    </StoreTitle>
+                    <div className={classes.heading_container}>
+                        <h1
+                            aria-live="polite"
+                            data-cy="CartPage-heading"
+                            className={classes.heading}
+                        >
+                            <FormattedMessage
+                                id={'cartPage.heading'}
+                                defaultMessage={'Cart'}
+                            />
+                        </h1>
+                        <div className={classes.stockStatusMessageContainer}>
+                            <StockStatusMessage cartItems={cartItems} />
+                        </div>
+                    </div>
+                    <div className={classes.body}>
+                        <div className={classes.items_container}>
+                            {productListing}
+                        </div>
+                        <div className={classes.price_adjustments_container}>
+                            {priceAdjustments}
+                            {/* <div className={classes.summary_container}> */}
+                            {/* <div className={classes.summary_contents}> */}
+                            {priceSummary}
+                            {/* </div> */}
+                            {/* </div> */}
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            ) : (
+                <div className={classes.emptyCartContainer}>
+                    <div className={classes.emptyCartContent}>
+                        <div className={classes.emptyCartTitle}>
+                            <FormattedMessage
+                                id={'cartPage.emptyShopping'}
+                                defaultMessage={
+                                    'Your cart is empty. Start shopping!'
+                                }
+                            />
+                        </div>
+                        <div>
+                            <img src={emptyCartImg} alt="emptyCartImg" />
+                        </div>
+                        <Link to="/" className={classes.emptyLinkButton}>
+                            <FormattedMessage
+                                id={'cartPage.ContinueShopping'}
+                                defaultMessage={'Continue Shopping'}
+                            />
+                        </Link>
+                    </div>
+                </div>
+            )}
+        </>
     );
 };
 

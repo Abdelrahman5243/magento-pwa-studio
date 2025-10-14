@@ -1,8 +1,8 @@
 import { gql } from '@apollo/client';
 
-import { CartTriggerFragment } from '@magento/peregrine/lib/talons/Header/cartTriggerFragments.gql';
+import { CartTriggerFragment } from '@croco/v1.0.0/src/peregrine/lib/talons/Header/cartTriggerFragments.gql.js';
 import { MiniCartFragment } from '@magento/peregrine/lib/talons/MiniCart/miniCartFragments.gql';
-import { WishlistPageFragment } from './wishlistFragment.gql';
+import { WishlistPageFragment } from '@croco/v1.0.0/src/peregrine/lib/talons/WishlistPage/wishlistFragment.gql.js';
 
 export const ADD_WISHLIST_ITEM_TO_CART = gql`
     mutation AddWishlistItemToCart(

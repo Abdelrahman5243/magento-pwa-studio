@@ -1,7 +1,7 @@
 import React from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import Price from '@magento/venia-ui/lib/components/Price';
-import { usePriceSummary } from '@magento/peregrine/lib/talons/CartPage/PriceSummary/usePriceSummary';
+import { usePriceSummary } from '@croco/v1.0.0/src/peregrine/lib/talons/CartPage/PriceSummary/usePriceSummary';
 import Button from '../../Button';
 import { useStyle } from '../../../classify';
 import defaultClasses from './priceSummary.module.css';
@@ -86,114 +86,115 @@ const PriceSummary = props => {
           });
 
     const proceedToCheckoutButton = !isCheckout ? (
-        <div className={classes.checkoutButton_container}>
-            <Button
-                disabled={isPriceUpdating}
-                priority={'high'}
-                onClick={handleProceedToCheckout}
-                onTouchStart={handleProceedToCheckout}
-                onKeyDown={handleEnterKeyPress}
-                data-cy="PriceSummary-checkoutButton"
-            >
-                <FormattedMessage
-                    id={'priceSummary.checkoutButton'}
-                    defaultMessage={'Proceed to Checkout'}
-                />
-            </Button>
-        </div>
+        <Button
+            disabled={isPriceUpdating}
+            priority={'high'}
+            onClick={handleProceedToCheckout}
+            onTouchStart={handleProceedToCheckout}
+            onKeyDown={handleEnterKeyPress}
+            data-cy="PriceSummary-checkoutButton"
+            className={classes.checkoutButton}
+        >
+            <FormattedMessage
+                id={'priceSummary.checkoutButton'}
+                defaultMessage={'Proceed to Checkout'}
+            />
+        </Button>
     ) : null;
 
     return (
-        <div className={classes.root} data-cy="PriceSummary-root">
-            <div>
-                <ul>
-                    <li className={classes.lineItems}>
-                        <span
-                            data-cy="PriceSummary-lineItemLabel"
-                            className={classes.lineItemLabel}
-                        >
-                            <FormattedMessage
-                                id={'priceSummary.lineItemLabel'}
-                                defaultMessage={'Subtotal'}
+        <>
+            <div className={classes.root} data-cy="PriceSummary-root">
+                <div>
+                    <ul>
+                        <li className={classes.lineItems}>
+                            <span
+                                data-cy="PriceSummary-lineItemLabel"
+                                className={classes.lineItemLabel}
+                            >
+                                <FormattedMessage
+                                    id={'priceSummary.lineItemLabel'}
+                                    defaultMessage={'Subtotal'}
+                                />
+                            </span>
+                            <span
+                                data-cy="PriceSummary-subtotalValue"
+                                className={priceClass}
+                            >
+                                <Price
+                                    value={subtotal.value}
+                                    currencyCode={subtotal.currency}
+                                />
+                            </span>
+                        </li>
+                        <DiscountSummary
+                            classes={{
+                                lineItems: classes.lineItems,
+                                lineItemLabel: classes.lineItemLabel,
+                                price: priceClass
+                            }}
+                            data={discounts}
+                        />
+                        <li className={classes.lineItems}>
+                            <GiftCardSummary
+                                classes={{
+                                    lineItemLabel: classes.lineItemLabel,
+                                    price: priceClass
+                                }}
+                                data={giftCards}
                             />
-                        </span>
-                        <span
-                            data-cy="PriceSummary-subtotalValue"
-                            className={priceClass}
-                        >
-                            <Price
-                                value={subtotal.value}
-                                currencyCode={subtotal.currency}
+                        </li>
+                        <li className={classes.lineItems}>
+                            <GiftOptionsSummary
+                                classes={{
+                                    lineItemLabel: classes.lineItemLabel,
+                                    price: priceClass
+                                }}
+                                data={giftOptions}
                             />
-                        </span>
-                    </li>
-                    <DiscountSummary
-                        classes={{
-                            lineItems: classes.lineItems,
-                            lineItemLabel: classes.lineItemLabel,
-                            price: priceClass
-                        }}
-                        data={discounts}
-                    />
-                    <li className={classes.lineItems}>
-                        <GiftCardSummary
-                            classes={{
-                                lineItemLabel: classes.lineItemLabel,
-                                price: priceClass
-                            }}
-                            data={giftCards}
-                        />
-                    </li>
-                    <li className={classes.lineItems}>
-                        <GiftOptionsSummary
-                            classes={{
-                                lineItemLabel: classes.lineItemLabel,
-                                price: priceClass
-                            }}
-                            data={giftOptions}
-                        />
-                    </li>
-                    <li className={classes.lineItems}>
-                        <TaxSummary
-                            classes={{
-                                lineItemLabel: classes.lineItemLabel,
-                                price: priceClass
-                            }}
-                            data={taxes}
-                            isCheckout={isCheckout}
-                        />
-                    </li>
-                    <li className={classes.lineItems}>
-                        <ShippingSummary
-                            classes={{
-                                lineItemLabel: classes.lineItemLabel,
-                                price: priceClass
-                            }}
-                            data={shipping}
-                            isCheckout={isCheckout}
-                        />
-                    </li>
-                    <li className={classes.lineItems}>
-                        <span
-                            data-cy="PriceSummary-totalLabel"
-                            className={classes.totalLabel}
-                        >
-                            {totalPriceLabel}
-                        </span>
-                        <span
-                            data-cy="PriceSummary-totalValue"
-                            className={totalPriceClass}
-                        >
-                            <Price
-                                value={total.value}
-                                currencyCode={total.currency}
+                        </li>
+                        <li className={classes.lineItems}>
+                            <TaxSummary
+                                classes={{
+                                    lineItemLabel: classes.lineItemLabel,
+                                    price: priceClass
+                                }}
+                                data={taxes}
+                                isCheckout={isCheckout}
                             />
-                        </span>
-                    </li>
-                </ul>
+                        </li>
+                        <li className={classes.lineItems}>
+                            <ShippingSummary
+                                classes={{
+                                    lineItemLabel: classes.lineItemLabel,
+                                    price: priceClass
+                                }}
+                                data={shipping}
+                                isCheckout={isCheckout}
+                            />
+                        </li>
+                        <li className={classes.lineItems}>
+                            <span
+                                data-cy="PriceSummary-totalLabel"
+                                className={classes.totalLabel}
+                            >
+                                {totalPriceLabel}
+                            </span>
+                            <span
+                                data-cy="PriceSummary-totalValue"
+                                className={totalPriceClass}
+                            >
+                                <Price
+                                    value={total.value}
+                                    currencyCode={total.currency}
+                                />
+                            </span>
+                        </li>
+                    </ul>
+                </div>
             </div>
             {proceedToCheckoutButton}
-        </div>
+        </>
     );
 };
 

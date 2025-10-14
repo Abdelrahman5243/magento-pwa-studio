@@ -146,13 +146,13 @@ const Wishlist = props => {
 
     return (
         <div className={classes.root} data-cy="Wishlist-root">
-            <div className={classes.header}>
+            {/* <div className={classes.header}>
                 {wishlistName}
                 <div className={classes.itemsCountContainer}>
                     {itemsCountMessage}
                 </div>
                 {buttonsContainer}
-            </div>
+            </div> */}
             <div className={contentClass}>{contentMessageElement}</div>
         </div>
     );

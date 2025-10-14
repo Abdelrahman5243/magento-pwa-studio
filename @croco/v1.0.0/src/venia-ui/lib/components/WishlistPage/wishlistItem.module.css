@@ -2,6 +2,15 @@
     composes: content-start from global;
     composes: grid from global;
     composes: gap-y-2xs from global;
+    padding: 20px;
+    border: solid 1px #e6e6e6;
+    border-radius: 10px;
+    column-gap: 1rem;
+}
+
+.root > a {
+    margin: -20px;
+    margin-bottom: 12px;
 }
 
 .root_disabled {
@@ -75,4 +84,8 @@
     composes: items-center from global;
     composes: p-0.5 from global;
     composes: rounded-full from global;
+}
+
+.imageContainer {
+    background-color: hsl(var(--anti-flash-white));
 }

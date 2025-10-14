@@ -30,8 +30,15 @@ const mergeSupportedProductTypes = (supportedProductTypes = []) => {
 export const useWishlistItem = props => {
     const { item, onOpenAddToCartDialog, wishlistId } = props;
 
-    const [, { dispatch }] = useEventingContext();
-
+   // Safely access eventing context in case provider is not mounted
+    const eventingContext = useEventingContext();
+    const dispatch =
+        (eventingContext &&
+            Array.isArray(eventingContext) &&
+            eventingContext[1] &&
+            eventingContext[1].dispatch) ||
+        (() => {});
+        
     const {
         configurable_options: selectedConfigurableOptions = [],
         id: itemId,

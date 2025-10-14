@@ -14,11 +14,12 @@ import ProductOptions from '../../LegacyMiniCart/productOptions';
 import Section from '../../LegacyMiniCart/section';
 import AddToListButton from '../../Wishlist/AddToListButton';
 import Quantity from './quantity';
+import { AvailableShippingMethodsCartFragment } from '@magento/peregrine/lib/talons/CartPage/PriceAdjustments/ShippingMethods/shippingMethodsFragments.gql.js';
 
 import defaultClasses from './product.module.css';
 
-import { CartPageFragment } from '@magento/peregrine/lib/talons/CartPage/cartPageFragments.gql.js';
-import { AvailableShippingMethodsCartFragment } from '@magento/peregrine/lib/talons/CartPage/PriceAdjustments/ShippingMethods/shippingMethodsFragments.gql.js';
+// Note: Avoid schema-specific fragments (gift cards/options) to prevent errors on backends
+// that do not support them. Use a minimal cart fragment for cache updates instead.
 
 const IMAGE_SIZE = 100;
 
@@ -59,7 +60,6 @@ const Product = props => {
         urlSuffix
     } = product;
 
-
     const classes = useStyle(defaultClasses, props.classes);
 
     const itemClassName = isProductUpdating
@@ -89,9 +89,9 @@ const Product = props => {
     const stockStatusMessage =
         stockStatus === 'OUT_OF_STOCK'
             ? formatMessage({
-                id: 'product.outOfStock',
-                defaultMessage: 'Out-of-stock'
-            })
+                  id: 'product.outOfStock',
+                  defaultMessage: 'Out-of-stock'
+              })
             : '';
 
     return (
@@ -115,8 +115,17 @@ const Product = props => {
                     />
                 </Link>
                 <div className={classes.details}>
-                    <div className={classes.name} data-cy="Product-name">
-                        <Link to={itemLink}>{name}</Link>
+                    <div className="flex justify-between">
+                        <div className={classes.name} data-cy="Product-name">
+                            <Link to={itemLink}>{name}</Link>
+                        </div>
+                        <span className={classes.price} data-cy="Product-price">
+                            <Price currencyCode={currency} value={unitPrice} />
+                            <FormattedMessage
+                                id={'product.price'}
+                                defaultMessage={' ea.'}
+                            />
+                        </span>
                     </div>
                     <ProductOptions
                         options={options}
@@ -125,22 +134,41 @@ const Product = props => {
                             optionLabel: classes.optionLabel
                         }}
                     />
-                    <span className={classes.price} data-cy="Product-price">
-                        <Price currencyCode={currency} value={unitPrice} />
-                        <FormattedMessage
-                            id={'product.price'}
-                            defaultMessage={' ea.'}
-                        />
-                    </span>
                     <span className={classes.stockStatusMessage}>
                         {stockStatusMessage}
                     </span>
-                    <div className={classes.quantity}>
-                        <Quantity
-                            itemId={item.id}
-                            initialValue={quantity}
-                            onChange={handleUpdateItemQuantity}
-                        />
+                    <div className="flex justify-between">
+                        <div className="flex gap-4 items-center">
+                            <Section
+                                text={formatMessage({
+                                    id: 'product.removeFromCart',
+                                    defaultMessage: 'Remove from cart'
+                                })}
+                                data-cy="Product-Section-removeFromCart"
+                                onClick={handleRemoveFromCart}
+                                icon="Trash"
+                                classes={{
+                                    text: classes.sectionText
+                                }}
+                            />
+                            <AddToListButton
+                                {...addToWishlistProps}
+                                classes={{
+                                    root: classes.addToListButton,
+                                    root_selected:
+                                        classes.addToListButton_selected
+                                }}
+                                icon={HeartIcon}
+                            />
+                        </div>
+
+                        <div className={classes.quantity}>
+                            <Quantity
+                                itemId={item.id}
+                                initialValue={quantity}
+                                onChange={handleUpdateItemQuantity}
+                            />
+                        </div>
                     </div>
                 </div>
                 {/* <Kebab
@@ -173,25 +201,106 @@ const Product = props => {
                         />
                     </li>
                 </Kebab> */}
-
-                <Section
-                    text={formatMessage({
-                        id: 'product.removeFromCart',
-                        defaultMessage: 'Remove from cart'
-                    })}
-                    data-cy="Product-Section-removeFromCart"
-                    onClick={handleRemoveFromCart}
-                    icon="Trash"
-                    classes={{
-                        text: classes.sectionText
-                    }}
-                />
             </div>
         </li>
     );
 };
 
 export default Product;
+
+// Minimal fragment to keep Apollo cache in sync without relying on backend-specific fields
+// export const REMOVE_ITEM_MUTATION = gql`
+//     mutation removeItem($cartId: String!, $itemId: ID!) {
+//         removeItemFromCart(
+//             input: { cart_id: $cartId, cart_item_uid: $itemId }
+//         ) {
+//             cart {
+//                 id
+//                 total_quantity
+//                 items {
+//                     uid
+//                     quantity
+//                     prices {
+//                         price {
+//                             currency
+//                             value
+//                         }
+//                         row_total {
+//                             value
+//                         }
+//                         total_item_discount {
+//                             value
+//                         }
+//                     }
+//                 }
+//                 prices {
+//                     grand_total {
+//                         currency
+//                         value
+//                     }
+//                     subtotal_excluding_tax {
+//                         currency
+//                         value
+//                     }
+//                     subtotal_including_tax {
+//                         currency
+//                         value
+//                     }
+//                 }
+//             }
+//         }
+//     }
+// `;
+
+// export const UPDATE_QUANTITY_MUTATION = gql`
+//     mutation updateItemQuantity(
+//         $cartId: String!
+//         $itemId: ID!
+//         $quantity: Float!
+//     ) {
+//         updateCartItems(
+//             input: {
+//                 cart_id: $cartId
+//                 cart_items: [{ cart_item_uid: $itemId, quantity: $quantity }]
+//             }
+//         ) {
+//             cart {
+//                 id
+//                 total_quantity
+//                 items {
+//                     uid
+//                     quantity
+//                     prices {
+//                         price {
+//                             currency
+//                             value
+//                         }
+//                         row_total {
+//                             value
+//                         }
+//                         total_item_discount {
+//                             value
+//                         }
+//                     }
+//                 }
+//                 prices {
+//                     grand_total {
+//                         currency
+//                         value
+//                     }
+//                     subtotal_excluding_tax {
+//                         currency
+//                         value
+//                     }
+//                     subtotal_including_tax {
+//                         currency
+//                         value
+//                     }
+//                 }
+//             }
+//         }
+//     }
+// `;
 
 export const REMOVE_ITEM_MUTATION = gql`
     mutation removeItem($cartId: String!, $itemId: ID!) {
@@ -200,9 +309,63 @@ export const REMOVE_ITEM_MUTATION = gql`
         ) {
             cart {
                 id
+                total_quantity
+                items {
+                    uid
+                    product {
+                        uid
+                        name
+                        sku
+                        small_image {
+                            url
+                        }
+                        url_key
+                    }
+                    quantity
+                    prices {
+                        price {
+                            value
+                            currency
+                        }
+                        total_item_discount {
+                            value
+                        }
+                    }
+                    ... on ConfigurableCartItem {
+                        configurable_options {
+                            option_label
+                            value_label
+                            configurable_product_option_value_uid
+                        }
+                    }
+                }
+                prices {
+                    grand_total {
+                        value
+                        currency
+                    }
+                    subtotal_excluding_tax {
+                        value
+                        currency
+                    }
+                    discounts {
+                        # أضف هذا لتتبع الخصومات
+                        amount {
+                            value
+                            currency
+                        }
+                        label
+                    }
+                }
+                applied_coupons {
+                    # أضف هذا لتتبع الكوبونات المطبقة
+                    code
+                }
+                ...AvailableShippingMethodsCartFragment
             }
         }
     }
+    ${AvailableShippingMethodsCartFragment}
 `;
 
 export const UPDATE_QUANTITY_MUTATION = gql`
@@ -219,7 +382,61 @@ export const UPDATE_QUANTITY_MUTATION = gql`
         ) {
             cart {
                 id
+                total_quantity
+                items {
+                    uid
+                    product {
+                        uid
+                        name
+                        sku
+                        small_image {
+                            url
+                        }
+                        url_key
+                    }
+                    quantity
+                    prices {
+                        price {
+                            value
+                            currency
+                        }
+                        total_item_discount {
+                            value
+                        }
+                    }
+                    ... on ConfigurableCartItem {
+                        configurable_options {
+                            option_label
+                            value_label
+                            configurable_product_option_value_uid
+                        }
+                    }
+                }
+                prices {
+                    grand_total {
+                        value
+                        currency
+                    }
+                    subtotal_excluding_tax {
+                        value
+                        currency
+                    }
+                    discounts {
+                        # أضف هذا لتتبع الخصومات
+                        amount {
+                            value
+                            currency
+                        }
+                        label
+                    }
+                }
+                applied_coupons {
+                    # أضف هذا لتتبع الكوبونات المطبقة
+                    code
+                }
+                ...AvailableShippingMethodsCartFragment
             }
         }
     }
+    ${AvailableShippingMethodsCartFragment}
 `;

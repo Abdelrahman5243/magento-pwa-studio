@@ -1,6 +1,6 @@
 import React, { Fragment, useMemo } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { useWishlistPage } from '@magento/peregrine/lib/talons/WishlistPage/useWishlistPage';
+import { useWishlistPage } from '@croco/v1.0.0/src/peregrine/lib/talons/WishlistPage/useWishlistPage.js';
 import { deriveErrorMessage } from '@magento/peregrine/lib/util/deriveErrorMessage';
 
 import { useStyle } from '../../classify';
@@ -18,6 +18,7 @@ const WishlistPage = props => {
         shouldRenderVisibilityToggle,
         wishlists
     } = talonProps;
+    console.log("wishlists from wishlistpage",wishlists);
     const { formatMessage } = useIntl();
     const error = errors.get('getCustomerWishlistQuery');
 
@@ -84,7 +85,7 @@ const WishlistPage = props => {
             id: 'wishlist.itemsMessage',
             defaultMessage: 'You have {count} items in your wishlist.'
         },
-        { count: wishlists[0].items_count }
+        { count: wishlists[0]?.items_count }
     );
 
     return (

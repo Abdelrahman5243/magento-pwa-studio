@@ -1,12 +1,12 @@
 .root {
-    composes: bg-white from global;
-    composes: border from global;
-    composes: border-shaded-10 from global;
-    composes: border-solid from global;
+    background-color: #0000009e;
+    color: hsl(var(--cultured));
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    column-gap: 16px;
     composes: font-light from global;
-    composes: gap-x-2 from global;
-    composes: gap-y-3 from global;
-    composes: grid from global;
     composes: items-start from global;
     composes: justify-items-start from global;
     composes: leading-tight from global;
@@ -16,9 +16,8 @@
     composes: rounded-sm from global;
     composes: text-colorDefault from global;
     composes: text-sm from global;
-    composes: w-[20rem] from global;
+    composes: w-[25rem] from global;
     animation: toast-pulsate 0.5s 1s;
-    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.5);
     grid-template-areas: 'icon message controls';
     grid-auto-columns: min-content auto min-content;
 }
@@ -39,52 +38,22 @@
     grid-area: icon;
 }
 
-.infoToast {
-    composes: root;
-
-    composes: border-b-4 from global;
-    composes: border-solid from global;
-    @apply border-info;
-}
-
 .infoToast > .icon {
-    --stroke: rgb(0, 104, 108);
-}
-
-.warningToast {
-    composes: root;
-
-    composes: border-b-4 from global;
-    composes: border-solid from global;
-    @apply border-warning;
+    --stroke: hsl(var(--cultured));
 }
 
 .warningToast > .icon {
-    --stroke: rgb(var(--venia-global-color-orange));
+    --stroke: hsl(var(--cultured));
 }
-
-.errorToast {
-    composes: root;
-
-    composes: border-b-4 from global;
-    composes: border-solid from global;
-    @apply border-error;
-}
-
 .errorToast > .icon {
-    --stroke: rgb(220, 20, 60);
+    --stroke: hsl(var(--cultured));
 }
 
-.successToast {
+.errorToast,
+.successToast,
+.infoToast,
+.warningToast {
     composes: root;
-
-    composes: border-b-4 from global;
-    composes: border-solid from global;
-    @apply border-success;
-}
-
-.successToast > .icon {
-    --stroke: rgb(var(--venia-global-color-green-500));
 }
 
 .message {
@@ -102,6 +71,11 @@
     word-break: break-all;
     /* Instead use this non-standard one: */
     word-break: break-word;
+
+    font-size: 18px;
+    line-height: 24px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
 }
 
 .actions {
@@ -128,4 +102,15 @@
 
 .dismissButton {
     composes: text-subtle from global;
+}
+
+@media (max-width: 425px) {
+    .root {
+        border-radius: 0px;
+        align-items: flex-start;
+        column-gap: 8px;
+    }
+    .message {
+        font-size: 14px;
+    }
 }

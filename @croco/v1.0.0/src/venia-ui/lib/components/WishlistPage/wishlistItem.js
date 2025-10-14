@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { Trash2 } from 'react-feather';
 import { useIntl } from 'react-intl';
 import { useToasts } from '@magento/peregrine';
-import { useWishlistItem } from '@magento/peregrine/lib/talons/WishlistPage/useWishlistItem';
+import { useWishlistItem } from '@croco/v1.0.0/src/peregrine/lib/talons/WishlistPage/useWishlistItem.js';
 
 import { useStyle } from '../../classify';
 import Icon from '../Icon';
@@ -107,17 +107,14 @@ const WishlistItem = props => {
         <div className={rootClass} data-cy="wishlistItem-root">
             <a
                 href={product.url_key + '.html'}
-                className={classes.name}
+                className={classes.imageContainer}
                 data-cy="wishlistItem-productLink"
             >
                 <Image {...imageProps} />
-                <span
-                    className={classes.name}
-                    data-cy="wishlistItem-productName"
-                >
-                    {name}
-                </span>
             </a>
+            <span className={classes.name} data-cy="wishlistItem-productName">
+                {name}
+            </span>
             <div
                 className={classes.priceContainer}
                 data-cy="wishlistItem-priceContainer"

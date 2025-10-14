@@ -1,5 +1,5 @@
-import React, { Fragment, useEffect } from 'react';
-import { FormattedMessage } from 'react-intl';
+import React, { Fragment, useEffect, useState } from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
 import {
     Lock as LockIcon,
     AlertCircle as AlertCircleIcon
@@ -16,8 +16,6 @@ import StockStatusMessage from '../StockStatusMessage';
 import ProductList from './ProductList';
 import defaultClasses from './miniCart.module.css';
 import operations from './miniCart.gql';
-
-const errorIcon = <Icon src={AlertCircleIcon} size={20} />;
 
 /**
  * The MiniCart component shows a limited view of the user's cart.
@@ -66,6 +64,13 @@ const MiniCart = React.forwardRef((props, ref) => {
 
     const announceMiniCartCount = 'There are no items in your cart.';
 
+    const { formatMessage } = useIntl();
+
+    const miniCartTital = formatMessage({
+        id: 'miniCart.tital',
+        defaultMessage: 'Cart'
+    });
+
     useEffect(() => {
         if (errorMessage) {
             addToast({
@@ -83,57 +88,74 @@ const MiniCart = React.forwardRef((props, ref) => {
             <div className={classes.stockStatusMessageContainer}>
                 <StockStatusMessage cartItems={productList} />
             </div>
-            {console.log('totalQuantity', totalQuantity)}
-            <span
-                data-cy="MiniCart-totalQuantity"
-                className={quantityClassName}
-            >
-                <FormattedMessage
-                    id={'miniCart.totalQuantity'}
-                    defaultMessage={'{totalQuantity} Items'}
-                    values={{ totalQuantity }}
-                />
-                asljkkl
-            </span>
             <span data-cy="MiniCart-subtotalPrice" className={priceClassName}>
                 <span data-cy="MiniCart-subtotalPriceLabel">
                     <FormattedMessage
                         id={'miniCart.subtotal'}
-                        defaultMessage={'Subtotal: '}
+                        defaultMessage={'Total: '}
                     />
                 </span>
-                <Price
-                    currencyCode={subTotal.currency}
-                    value={subTotal.value}
-                />
+                <div>
+                    <Price
+                        currencyCode={subTotal.currency}
+                        value={subTotal.value}
+                    />
+                </div>
             </span>
         </Fragment>
     ) : null;
 
     const contents = isCartEmpty ? (
         <div className={classes.emptyCart}>
+            <div className={classes.clothBtn}>
+                <span>{miniCartTital}</span>
+                <button
+                    onClick={closeMiniCart}
+                    aria-label={formatMessage({
+                        id: 'miniCart.close',
+                        defaultMessage: 'Close mini cart'
+                    })}
+                >
+                    x
+                </button>
+            </div>
             <div
                 className={classes.emptyMessage}
                 data-cy="MiniCart-emptyMessage"
             >
-                <FormattedMessage
-                    id={'miniCart.emptyMessage'}
-                    defaultMessage={'There are no items in your cart.'}
-                />
-                <span
-                    hidden
-                    role="status"
-                    aria-hidden="false"
-                    aria-live="polite"
-                >
-                    {announceMiniCartCount}
-                </span>
+                <div>
+                    <FormattedMessage
+                        id={'miniCart.emptyMessage'}
+                        defaultMessage={'There are no items in your cart.'}
+                    />
+                </div>
+                <div>
+                    <span
+                        hidden
+                        role="status"
+                        aria-hidden="false"
+                        aria-live="polite"
+                    >
+                        {announceMiniCartCount}
+                    </span>
+                </div>
             </div>
         </div>
     ) : (
         <Fragment>
-            <div className={classes.header}>{header}</div>
             <div className={classes.body} data-cy="MiniCart-body">
+                <div className={classes.clothBtn}>
+                    <span>{miniCartTital}</span>
+                    <button
+                        onClick={closeMiniCart}
+                        aria-label={formatMessage({
+                            id: 'miniCart.close',
+                            defaultMessage: 'Close mini cart'
+                        })}
+                    >
+                        x
+                    </button>
+                </div>
                 <ProductList
                     items={productList}
                     loading={loading}
@@ -145,37 +167,33 @@ const MiniCart = React.forwardRef((props, ref) => {
                 />
             </div>
             <div className={classes.footer}>
-                <Button
-                    onClick={handleProceedToCheckout}
-                    priority="high"
-                    className={classes.checkoutButton}
-                    disabled={loading || isCartEmpty}
-                    data-cy="Minicart-checkoutButton"
-                >
-                    <Icon
-                        size={16}
-                        src={LockIcon}
-                        classes={{
-                            icon: classes.checkoutIcon
-                        }}
-                    />
-                    <FormattedMessage
-                        id={'miniCart.checkout'}
-                        defaultMessage={'CHECKOUT'}
-                    />
-                </Button>
-                <Button
-                    onClick={handleEditCart}
-                    priority="high"
-                    className={classes.editCartButton}
-                    disabled={loading || isCartEmpty}
-                    data-cy="Minicart-editCartButton"
-                >
-                    <FormattedMessage
-                        id={'miniCart.editCartButton'}
-                        defaultMessage={'Edit Shopping Bag'}
-                    />
-                </Button>
+                <div className={classes.header}>{header}</div>
+                <div className={classes.footerBtns}>
+                    <Button
+                        onClick={handleProceedToCheckout}
+                        priority="high"
+                        className={classes.checkoutButton}
+                        disabled={loading || isCartEmpty}
+                        data-cy="Minicart-checkoutButton"
+                    >
+                        <FormattedMessage
+                            id={'miniCart.checkout'}
+                            defaultMessage={'Complete Payment'}
+                        />
+                    </Button>
+                    <Button
+                        onClick={handleEditCart}
+                        priority="high"
+                        className={classes.editCartButton}
+                        disabled={loading || isCartEmpty}
+                        data-cy="Minicart-editCartButton"
+                    >
+                        <FormattedMessage
+                            id={'miniCart.editCartButton'}
+                            defaultMessage={'Go To Cart'}
+                        />
+                    </Button>
+                </div>
             </div>
         </Fragment>
     );

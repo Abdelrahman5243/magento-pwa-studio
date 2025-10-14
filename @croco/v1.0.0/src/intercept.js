@@ -31,6 +31,17 @@ module.exports = targets => {
         // redirectTo: '/'
         // });
 
+        routesArray.push({
+            name: 'cart',
+            pattern: '/cart',
+            path:
+                '@croco/v1.0.0/src/venia-ui/lib/components/CartPage/cartPage.js',
+        exact: true,
+        authed: true,
+        redirectTo: '/'
+        });
+
+
 
         return routesArray;
     });

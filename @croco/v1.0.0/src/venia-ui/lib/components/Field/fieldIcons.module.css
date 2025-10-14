@@ -62,7 +62,7 @@
 }
 
 .after {
-    grid-area: before;
+    grid-area: after;
 }
 
 .before svg {

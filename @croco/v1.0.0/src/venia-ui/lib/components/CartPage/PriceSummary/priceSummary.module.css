@@ -1,6 +1,3 @@
-.root {
-}
-
 .errorText {
     composes: leading-normal from global;
     composes: text-error from global;
@@ -38,11 +35,8 @@
     composes: opacity-0 from global;
 }
 
-.checkoutButton_container {
-    composes: items-center from global;
-    composes: inline-flex from global;
-    composes: justify-center from global;
+.checkoutButton {
     composes: mt-xs from global;
     composes: w-full from global;
-    min-height: 5.5rem;
+    composes: root from '@croco/v1.0.0/src/venia-ui/lib/components/Button/button.module.css';
 }

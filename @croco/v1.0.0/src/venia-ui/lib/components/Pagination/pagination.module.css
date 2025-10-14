@@ -8,6 +8,7 @@
     composes: px-0 from global;
     composes: text-center from global;
     grid-auto-columns: minmax(2rem, auto);
+    margin-bottom: 22px;
 }
 .root > button:first-child,
 .root > button:last-child {

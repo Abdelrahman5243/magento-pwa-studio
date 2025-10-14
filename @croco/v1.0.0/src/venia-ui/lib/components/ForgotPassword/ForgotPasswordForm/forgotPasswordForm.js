@@ -38,6 +38,7 @@ const ForgotPasswordForm = props => {
             >
                 <TextInput
                     autoComplete="email"
+                    placeholder="example@gmail.com"
                     field="email"
                     validate={isRequired}
                     data-cy="email"
@@ -46,20 +47,8 @@ const ForgotPasswordForm = props => {
             <GoogleReCaptcha {...recaptchaWidgetProps} />
             <div className={classes.buttonContainer}>
                 <Button
-                    className={classes.cancelButton}
-                    disabled={isResettingPassword}
-                    type="button"
-                    priority="low"
-                    onClick={onCancel}
-                >
-                    <FormattedMessage
-                        id={'forgotPasswordForm.cancelButtonText'}
-                        defaultMessage={'Cancel'}
-                    />
-                </Button>
-                <Button
                     className={classes.submitButton}
-                    disabled={isResettingPassword}
+                    disabled={!!isResettingPassword}
                     type="submit"
                     priority="high"
                     data-cy="forgotPasswordForm-submitButton"
@@ -69,6 +58,18 @@ const ForgotPasswordForm = props => {
                         defaultMessage={'Submit'}
                     />
                 </Button>
+                <button
+                    className={classes.cancelButton}
+                    disabled={!!isResettingPassword}
+                    type="button"
+                    priority="low"
+                    onClick={onCancel}
+                >
+                    <FormattedMessage
+                        id={'createAccount.alreadyHaveAccount'}
+                        defaultMessage={'Already have an account? Sign in'}
+                    />
+                </button>
             </div>
         </Form>
     );

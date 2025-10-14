@@ -97,7 +97,7 @@
 
 .overlay {
     position: fixed;
-    top: 170px;
+    top: 204px;
     left: 0;
     width: 100vw;
     height: calc(100vh - 170px);

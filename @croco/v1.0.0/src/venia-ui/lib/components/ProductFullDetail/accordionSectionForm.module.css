@@ -1,0 +1,53 @@
+.root {
+    width: 100%;
+    margin: 0 auto;
+    composes: lg_px-xs from global;
+    padding-inline: 1rem;
+}
+
+.item {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.button {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    background: none;
+    border: none;
+    text-align: left;
+    font-weight: 500;
+    font-size: 1rem;
+    color: #1f2937;
+    cursor: pointer;
+}
+
+.button:focus {
+    outline: none;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    font-size: 1.25rem;
+    color: #4b5563; /* gray-600 */
+}
+
+.content {
+    padding-bottom: 1rem;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+    .button {
+        font-size: 0.95rem;
+    }
+    .content {
+        font-size: 0.9rem;
+    }
+}

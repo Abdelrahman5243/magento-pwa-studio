@@ -3,7 +3,7 @@
     composes: inline-flex from global;
     composes: items-center from global;
     min-height: 3rem;
-    composes: min-w-[3rem] from global;
+    min-width: 3rem;
 }
 
 .root_selected {
@@ -14,4 +14,23 @@
     --stroke: var(--selectedColor);
 
     composes: no-underline from global;
+}
+
+.iconOnly {
+    composes: inline-flex from global;
+    composes: items-center from global;
+    composes: justify-center from global;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: hsl(var(--white));
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    
+}
+
+.iconOnly_selected {
+    composes: iconOnly;
+    --selectedColor: rgb(var(--venia-global-color-red-400));
+    --fill: var(--selectedColor);
+    --stroke: var(--selectedColor);
 }

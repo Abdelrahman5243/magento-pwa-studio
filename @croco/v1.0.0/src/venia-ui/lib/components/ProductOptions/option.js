@@ -79,7 +79,7 @@ const Option = props => {
                 >
                     <FormattedMessage
                         id="productOptions.selectedLabel"
-                        defaultMessage="Selected {label}:"
+                        defaultMessage="{label}:"
                         values={{ label }}
                     />
                 </dt>

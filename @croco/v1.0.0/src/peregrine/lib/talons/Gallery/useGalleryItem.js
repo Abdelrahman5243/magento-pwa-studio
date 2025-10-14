@@ -88,16 +88,26 @@ export const useGalleryItem = (props = {}) => {
         : null;
     const isSupportedProductType = isSupported(productType);
 
-    const wishlistButtonProps =
-        storeConfig && storeConfig.magento_wishlist_general_is_enabled === '1'
-            ? {
-                  item: {
-                      sku: item.sku,
-                      quantity: 1
-                  },
-                  storeConfig
-              }
-            : null;
+    // const wishlistButtonProps =
+    //     storeConfig && storeConfig.magento_wishlist_general_is_enabled === '1'
+    //         ? {
+    //               item: {
+    //                   sku: item.sku,
+    //                   quantity: 1
+    //               },
+    //               storeConfig
+    //           }
+    //         : null;
+
+    const wishlistButtonProps = storeConfig
+        ? {
+              item: {
+                  sku: item.sku,
+                  quantity: 1
+              },
+              storeConfig
+          }
+        : null;
 
     return {
         ...props,

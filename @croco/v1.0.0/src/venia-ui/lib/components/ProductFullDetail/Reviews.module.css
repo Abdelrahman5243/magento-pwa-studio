@@ -1,0 +1,140 @@
+.container {
+    margin-top: 2rem;
+    width: 100%;
+    margin: 0 auto;
+    composes: lg_px-xs from global;
+    padding-inline: 1rem;
+    margin-top: 2rem;
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.overall {
+    padding-right: 1rem;
+}
+
+.overallTitle {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.overallScore {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.overallText {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.addReviewText {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+    color: hsl(var(--dark-liver));
+    margin: 10px 0;
+}
+
+.addReviewText span {
+    font-size: 14px;
+}
+.stars {
+    display: flex;
+    margin: 0.5rem 0;
+    flex-wrap: wrap;
+}
+
+.reviewsSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.reviewItem {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 0;
+}
+
+.reviewItem:last-child {
+    border: none;
+}
+
+.reviewHeader {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.reviewStars {
+    display: flex;
+    margin: 0.3rem 0;
+}
+
+.reviewText {
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.5;
+}
+
+.reviewDate {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    display: block;
+    margin-top: 0.3rem;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .overall {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 1rem;
+    }
+
+    .overallScore {
+        font-size: 1.8rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .title {
+        font-size: 1.25rem;
+    }
+
+    .overallScore {
+        font-size: 1.5rem;
+    }
+
+    .overallText {
+        font-size: 0.8rem;
+    }
+
+    .reviewHeader {
+        font-size: 0.9rem;
+    }
+
+    .reviewText {
+        font-size: 0.85rem;
+    }
+
+    .reviewDate {
+        font-size: 0.75rem;
+    }
+}

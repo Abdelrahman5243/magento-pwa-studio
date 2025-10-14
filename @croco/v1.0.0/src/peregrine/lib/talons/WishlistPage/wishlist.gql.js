@@ -1,6 +1,5 @@
 import { gql } from '@apollo/client';
 
-import { WishlistPageFragment } from './wishlistFragment.gql';
 import { WishlistItemFragment } from './wishlistItemFragments.gql';
 
 export const GET_CUSTOMER_WISHLIST = gql`
@@ -9,11 +8,11 @@ export const GET_CUSTOMER_WISHLIST = gql`
         customer {
             wishlists {
                 id
-                ...WishlistPageFragment
+                items_count
+                sharing_code
             }
         }
     }
-    ${WishlistPageFragment}
 `;
 
 export const GET_CUSTOMER_WISHLIST_ITEMS = gql`

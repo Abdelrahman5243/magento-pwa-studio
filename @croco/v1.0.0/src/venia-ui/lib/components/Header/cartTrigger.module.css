@@ -11,6 +11,7 @@
     composes: text-sm from global;
     composes: text-white from global;
     composes: top-1.5 from global;
+    background: hsl(var(--international-orange));
 }
 
 .trigger {

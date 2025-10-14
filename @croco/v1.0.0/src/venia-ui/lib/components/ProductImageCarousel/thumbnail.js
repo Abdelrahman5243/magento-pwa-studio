@@ -37,7 +37,7 @@ const Thumbnail = props => {
 
         return file ? (
             <Image
-                alt={label}
+                alt={label || ""}
                 classes={{ image: classes.image }}
                 height={DEFAULT_THUMBNAIL_HEIGHT}
                 resource={file}
@@ -45,7 +45,7 @@ const Thumbnail = props => {
             />
         ) : (
             <Image
-                alt={label}
+                alt={label || ""}
                 classes={{ image: classes.image }}
                 src={transparentPlaceholder}
             />

@@ -4,7 +4,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 
 import { useCreateAccountPage } from '@magento/peregrine/lib/talons/CreateAccountPage/useCreateAccountPage';
 import { useStyle } from '@magento/venia-ui/lib/classify';
-import CreateAccount from '@magento/venia-ui/lib/components/CreateAccount';
+import CreateAccount from '../CreateAccount';
 import { StoreTitle } from '@magento/venia-ui/lib/components/Head';
 
 import defaultClasses from './createAccountPage.module.css';
@@ -24,7 +24,7 @@ const CreateAccountPage = props => {
             </StoreTitle>
             <h1 className={classes.header}>
                 <FormattedMessage
-                    id="createAccountPage.header"
+                    id="createAccount.createAccountText"
                     defaultMessage="Create an Account"
                 />
             </h1>

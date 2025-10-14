@@ -10,6 +10,9 @@
     transition-duration: 384ms;
     transition-property: opacity;
     transition-timing-function: var(--venia-global-anim-standard);
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
 }
 
 .root_disabled {
@@ -23,11 +26,11 @@
     grid-row: 1 / span 6;
 }
 
-.thumbnail {
+/* .thumbnail {
     composes: border from global;
     composes: border-solid from global;
     composes: border-subtle from global;
-}
+} */
 
 .name {
     composes: font-semibold from global;

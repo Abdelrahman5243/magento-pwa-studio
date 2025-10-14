@@ -15,7 +15,6 @@ export const ADD_TO_WISHLIST = gql`
             }
             wishlist {
                 id
-                name
             }
         }
     }
@@ -33,7 +32,6 @@ export const GET_WISHLISTS = gql`
         customer {
             wishlists {
                 id
-                name
             }
         }
     }

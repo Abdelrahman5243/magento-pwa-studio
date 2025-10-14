@@ -3,6 +3,8 @@
 
     composes: lg_flex from global;
     composes: lg_flex-nowrap from global;
+    composes: w-full from global;
+    composes: gap-4 from global;
 }
 
 .noResult {
@@ -10,23 +12,24 @@
 }
 
 .headerButtons {
-    composes: basis-full from global;
     composes: flex from global;
-    composes: justify-center from global;
-    composes: mx-0 from global;
-    composes: my-xs from global;
+    composes: p-sm from global;
+    composes: basis-full from global;
 
-    composes: lg_justify-end from global;
+    composes: lg_pb-0 from global;
 }
 
 .heading {
     composes: flex from global;
     composes: flex-wrap from global;
     composes: justify-center from global;
+    composes: pb-2xs from global;
 
     composes: lg_flex-nowrap from global;
     composes: lg_items-center from global;
     composes: lg_justify-between from global;
+    composes: lg_pb-sm from global;
+    composes: lg_w-full from global;
 }
 
 .searchContent {
@@ -55,9 +58,31 @@
 
 .sidebar {
     composes: hidden from global;
-
     composes: lg_flex from global;
     composes: lg_self-start from global;
-    composes: lg_pt-16 from global;
-    composes: lg_w-filterSidebarWidth from global;
+}
+
+@media (min-width: 768px) {
+    .sidebar,
+    .searchContent {
+        border: solid 1px #e4e4e4;
+        border-radius: 10px;
+        overflow: hidden;
+        min-width: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .headerButtons {
+        position: fixed;
+        bottom: 20px;
+        z-index: 1000;
+    }
+}
+
+.headerButtons > button:first-child {
+    background-color: hsl(var(--black));
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #e4e4e4;
 }

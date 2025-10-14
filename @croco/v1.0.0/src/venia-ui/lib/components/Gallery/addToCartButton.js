@@ -19,14 +19,6 @@ const AddToCartButton = props => {
 
     const classes = useStyle(defaultClasses, props.classes);
 
-    const AddToCartIcon = (
-        <Icon
-            classes={{ icon: classes.icon }}
-            src={ShoppingBag}
-            attrs={{ width: 16 }}
-        />
-    );
-
     const OutOfStockIcon = (
         <Icon
             classes={{ icon: classes.icon }}
@@ -48,7 +40,6 @@ const AddToCartButton = props => {
             priority="high"
             type="button"
         >
-            {/* {AddToCartIcon} */}
             <span className={classes.text}>
                 <FormattedMessage
                     id="addToCartButton.addItemToCart"

@@ -7,6 +7,7 @@
 
 .container {
     composes: relative from global;
+    mix-blend-mode: multiply;
 }
 
 .image {

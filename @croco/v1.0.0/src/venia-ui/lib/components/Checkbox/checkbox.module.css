@@ -56,7 +56,7 @@
 }
 
 .icon {
-    composes: h-[1.5rem] from global;
+    /* composes: h-[1.5rem] from global; */
     composes: pointer-events-none from global;
     composes: w-[1.5rem] from global;
     grid-area: input;

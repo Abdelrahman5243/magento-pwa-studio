@@ -52,12 +52,12 @@ const SignIn = props => {
 
     return (
         <div data-cy="SignIn-root" className={classes.root}>
-            <span data-cy="SignIn-title" className={classes.title}>
+            {/* <span data-cy="SignIn-title" className={classes.title}>
                 <FormattedMessage
                     id={'signIn.titleText'}
                     defaultMessage={'Sign-in to Your Account'}
                 />
-            </span>
+            </span> */}
             <FormError errors={Array.from(errors.values())} />
             <Form
                 getApi={setFormApi}
@@ -70,13 +70,14 @@ const SignIn = props => {
                     id="emailSignIn"
                     label={formatMessage({
                         id: 'signIn.emailAddressText',
-                        defaultMessage: 'Email address'
+                        defaultMessage: 'E-mail'
                     })}
                 >
                     <TextInput
                         id="emailSignIn"
                         data-cy="SignIn-email"
                         autoComplete="email"
+                        placeholder="example@gmail.com"
                         field="email"
                         validate={isRequired}
                         data-cy="email"
@@ -95,6 +96,7 @@ const SignIn = props => {
                         defaultMessage: 'Password'
                     })}
                     validate={isRequired}
+                    placeholder="enter your password"
                     autoComplete="current-password"
                     isToggleButtonHidden={false}
                     data-cy="password"
@@ -137,6 +139,7 @@ const SignIn = props => {
                         onClick={handleCreateAccount}
                         data-cy="CreateAccount-initiateButton"
                         onKeyDown={handleEnterKeyPress}
+                        class={classes.sec}
                     >
                         <FormattedMessage
                             id={'signIn.createAccountText'}

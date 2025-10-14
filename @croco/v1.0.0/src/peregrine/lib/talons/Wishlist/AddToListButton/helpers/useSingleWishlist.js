@@ -46,8 +46,33 @@ export const useSingleWishlist = props => {
                     await beforeAdd();
                 }
 
+                // Build a valid WishlistItemInput from the gallery item
+                // Only include fields allowed by the schema: sku (required), quantity (required),
+                // and optionally selected_options / entered_options if present in the item.
+                const wishlistItemInput = {
+                    sku: item && item.sku ? item.sku : '',
+                    quantity: 1
+                };
+
+                // If the item carries pre-selected options in the expected shapes, include them.
+                if (
+                    Array.isArray(item?.selected_options) &&
+                    item.selected_options.length > 0
+                ) {
+                    wishlistItemInput.selected_options = item.selected_options;
+                }
+                if (
+                    Array.isArray(item?.entered_options) &&
+                    item.entered_options.length > 0
+                ) {
+                    wishlistItemInput.entered_options = item.entered_options;
+                }
+
                 await addProductToWishlist({
-                    variables: { wishlistId: '0', itemOptions: item }
+                    variables: {
+                        wishlistId: '0',
+                        itemOptions: wishlistItemInput
+                    }
                 });
 
                 client.writeQuery({

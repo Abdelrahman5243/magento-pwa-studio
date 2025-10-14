@@ -36,36 +36,32 @@ const PriceAdjustments = props => {
 
     return (
         <div className={classes.root} data-cy="PriceAdjustments-root">
-            <Accordion canOpenMultiple={true}>
-                <Section
-                    id={'shipping_method'}
-                    data-cy="PriceAdjustments-shippingMethodSection"
-                    title={formatMessage({
-                        id: 'priceAdjustments.shippingMethod',
-                        defaultMessage: 'Estimate your Shipping'
-                    })}
-                >
-                    <Suspense fallback={<LoadingIndicator />}>
-                        <ShippingMethods
-                            setIsCartUpdating={setIsCartUpdating}
-                        />
-                    </Suspense>
-                </Section>
-                <Section
-                    id={'coupon_code'}
-                    data-cy="PriceAdjustments-couponCodeSection"
-                    title={formatMessage({
-                        id: 'priceAdjustments.couponCode',
-                        defaultMessage: 'Enter Coupon Code'
-                    })}
-                >
-                    <Suspense fallback={<LoadingIndicator />}>
-                        <CouponCode setIsCartUpdating={setIsCartUpdating} />
-                    </Suspense>
-                </Section>
-                <GiftCardSection setIsCartUpdating={setIsCartUpdating} />
-                <GiftOptionsSection />
-            </Accordion>
+            {/* <div
+                id={'shipping_method'}
+                data-cy="PriceAdjustments-shippingMethodSection"
+                title={formatMessage({
+                    id: 'priceAdjustments.shippingMethod',
+                    defaultMessage: 'Estimate your Shipping'
+                })}
+            >
+                <Suspense fallback={<LoadingIndicator />}>
+                    <ShippingMethods setIsCartUpdating={setIsCartUpdating} />
+                </Suspense>
+            </div> */}
+            <div
+                id={'coupon_code'}
+                data-cy="PriceAdjustments-couponCodeSection"
+                title={formatMessage({
+                    id: 'priceAdjustments.couponCode',
+                    defaultMessage: 'Enter Coupon Code'
+                })}
+            >
+                <Suspense fallback={<LoadingIndicator />}>
+                    <CouponCode setIsCartUpdating={setIsCartUpdating} />
+                </Suspense>
+            </div>
+            {/* <GiftCardSection setIsCartUpdating={setIsCartUpdating} />
+                <GiftOptionsSection /> */}
         </div>
     );
 };

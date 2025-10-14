@@ -1,20 +1,20 @@
 import React, { Fragment, Suspense } from 'react';
 import { shape, string } from 'prop-types';
+import { ShoppingCart as ShoppingCartIcon } from 'react-feather';
 import { useIntl } from 'react-intl';
 
 import { useCartTrigger } from '@magento/peregrine/lib/talons/Header/useCartTrigger';
-import { useMiniCart } from '@magento/peregrine/lib/talons/MiniCart/useMiniCart';
+
 import { useStyle } from '../../classify';
+import Icon from '../Icon';
 import defaultClasses from './cartTrigger.module.css';
 import { GET_ITEM_COUNT_QUERY } from './cartTrigger.gql';
-import cartIcon from './cart.svg';
-import { useNavigationTrigger } from '../../../../peregrine/lib/talons/Cart/useNavigationTrigger';
+import { useMiniCart } from '@magento/peregrine/lib/talons/MiniCart/useMiniCart';
 import operations from '../MiniCart/miniCart.gql.js';
 
-
+const MiniCart = React.lazy(() => import('../MiniCart'));
 
 const CartTrigger = props => {
-    const { handleOpenCartNavigation } = useNavigationTrigger();
     const {
         handleLinkClick,
         handleTriggerClick,
@@ -38,6 +38,7 @@ const CartTrigger = props => {
         totalQuantity
     } = talonProps;
 
+
     const classes = useStyle(defaultClasses, props.classes);
     const { formatMessage } = useIntl();
     const buttonAriaLabel = formatMessage(
@@ -48,21 +49,13 @@ const CartTrigger = props => {
         },
         { count: itemCount }
     );
-    const cartText = formatMessage({
-        id: 'header.cart',
-        defaultMessage: 'Cart'
-    });
     const itemCountDisplay = totalQuantity > 99 ? '99+' : totalQuantity;
-
     const triggerClassName = miniCartIsOpen
         ? classes.triggerContainer_open
         : classes.triggerContainer;
 
     const maybeItemCounter = totalQuantity ? (
-        <span
-            className={`${classes.counter} ${classes.cartProductsNumbers}`}
-            data-cy="CartTrigger-counter"
-        >
+        <span className={classes.counter} data-cy="CartTrigger-counter">
             {itemCountDisplay}
         </span>
     ) : null;
@@ -77,11 +70,10 @@ const CartTrigger = props => {
                     aria-expanded={miniCartIsOpen}
                     aria-label={buttonAriaLabel}
                     className={classes.trigger}
-                    onClick={() => handleOpenCartNavigation()}
+                    onClick={handleTriggerClick}
                     data-cy="CartTrigger-trigger"
                 >
-                    <img src={cartIcon} alt="cart-icon" />
-                    <span>{cartText}</span>
+                    <Icon src={ShoppingCartIcon} />
                     {maybeItemCounter}
                 </button>
             </div>
@@ -91,16 +83,16 @@ const CartTrigger = props => {
                 className={classes.link}
                 onClick={handleLinkClick}
             >
-                <img src={cartIcon} alt="cart-icon" />
+                <Icon src={ShoppingCartIcon} />
                 {maybeItemCounter}
             </button>
-            {/* <Suspense fallback={null}>
+            <Suspense fallback={null}>
                 <MiniCart
                     isOpen={miniCartIsOpen}
                     setIsOpen={setMiniCartIsOpen}
                     ref={miniCartRef}
                 />
-            </Suspense> */}
+            </Suspense>
         </Fragment>
     );
 

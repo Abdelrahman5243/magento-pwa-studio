@@ -10,10 +10,13 @@
     composes: grid from global;
     grid-area: main;
     grid-template-columns: repeat(3, 1fr);
+    background-color: #eaeaeaad;
+    border-radius: 12px;
 }
 
 .imageContainer {
     grid-area: 1 / 1 / 2 / 4;
+    mix-blend-mode: multiply;
 }
 
 .currentImage {
@@ -73,4 +76,10 @@
     justify-content: center;
     gap: 0.5rem;
     margin-top: 1rem;
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    .thumbnailList {
+        opacity: 0;
+    }
 }

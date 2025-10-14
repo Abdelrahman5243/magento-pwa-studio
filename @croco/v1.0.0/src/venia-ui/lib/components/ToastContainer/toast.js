@@ -3,6 +3,7 @@ import { bool, func, number, object, oneOf, string } from 'prop-types';
 import defaultClasses from './toast.module.css';
 import { useStyle } from '../../classify';
 import Icon from '../Icon';
+import successIcon from './successIcon.svg';
 
 import { X as CloseIcon } from 'react-feather';
 
@@ -23,7 +24,16 @@ const Toast = props => {
 
     const classes = useStyle(defaultClasses, {});
 
-    const iconElement = icon ? <>{icon}</> : null;
+    const iconElement =
+        type === 'success' ? (
+            <img
+                src={successIcon}
+                alt="success icon"
+                className={classes.iconImg}
+            />
+        ) : (
+            icon
+        );
 
     const controls =
         onDismiss || dismissable ? (

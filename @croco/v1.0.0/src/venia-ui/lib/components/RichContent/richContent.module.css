@@ -57,6 +57,8 @@
     @apply max-w-full;
     @apply my-4;
     @apply mx-0;
+    width:var(--width);
+    height:var(--height);
 }
 
 .root ol,

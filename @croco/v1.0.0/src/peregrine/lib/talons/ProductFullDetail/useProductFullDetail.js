@@ -472,6 +472,21 @@ export const useProductFullDetail = props => {
         async formValues => {
             const { quantity } = formValues;
 
+            // Ensure we have a valid cart before attempting to add items
+            if (!cartId) {
+                addToast({
+                    type: 'error',
+                    message: (
+                        <FormattedMessage
+                            id="productFullDetail.cartUnavailable"
+                            defaultMessage="There was a problem with your cart. Please refresh and try again."
+                        />
+                    ),
+                    timeout: 3000
+                });
+                return;
+            }
+
             /*
                 @deprecated in favor of general addProductsToCart mutation. Will support until the next MAJOR.
              */
@@ -684,7 +699,8 @@ export const useProductFullDetail = props => {
             product,
             productPrice,
             productType,
-            selectedOptionsArray
+            selectedOptionsArray,
+            addToast
         ]
     );
     const handleSelectionChange = useCallback(
@@ -778,7 +794,8 @@ export const useProductFullDetail = props => {
             isMissingOptions ||
             isAddConfigurableLoading ||
             isAddSimpleLoading ||
-            isAddProductLoading,
+            isAddProductLoading ||
+            !cartId,
         isSupportedProductType,
         mediaGalleryEntries,
         imagesToDisplay,

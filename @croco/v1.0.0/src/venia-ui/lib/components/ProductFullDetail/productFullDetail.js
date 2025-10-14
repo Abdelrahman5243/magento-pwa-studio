@@ -8,6 +8,9 @@ import Price from '@magento/venia-ui/lib/components/Price';
 import { useProductFullDetail } from '@magento/peregrine/lib/talons/ProductFullDetail/useProductFullDetail';
 import { isProductConfigurable } from '@magento/peregrine/lib/util/isProductConfigurable';
 
+import tabbayIcon from './tabbayIcon.svg';
+import tamaraIcon from './tamaraIcon.svg';
+import infoIcon from './infoIcon.svg';
 import { useStyle } from '../../classify';
 import Breadcrumbs from '../Breadcrumbs';
 import Button from '../Button';
@@ -18,9 +21,15 @@ import RichContent from '../RichContent/richContent';
 import { ProductOptionsShimmer } from '../ProductOptions';
 import CustomAttributes from './CustomAttributes';
 import defaultClasses from './productFullDetail.module.css';
-
+import deliveryIcon from './deliveryIcon.svg';
+import refundIcon from './refundIcon.svg';
 const WishlistButton = React.lazy(() => import('../Wishlist/AddToListButton'));
 const Options = React.lazy(() => import('../ProductOptions'));
+import AccordionSectionForm from './accordionSectionForm';
+import RelatedProducts from './relatedProducts';
+import CmsBlockGroup from '@magento/venia-ui/lib/components/CmsBlock';
+import Specifications from './Specifications';
+import Reviews from './Reviews';
 
 // Correlate a GQL error message to a field. GQL could return a longer error
 // string but it may contain contextual info such as product id. We can use
@@ -35,6 +44,8 @@ const ERROR_MESSAGE_TO_FIELD_MAPPING = {
 const ERROR_FIELD_TO_MESSAGE_MAPPING = {
     quantity: 'The requested quantity is not available.'
 };
+
+const PRODUCT_SLIDER = 'product-page-slider';
 
 const ProductFullDetail = props => {
     const { product } = props;
@@ -119,7 +130,7 @@ const ProductFullDetail = props => {
             ]);
         }
 
-        // An unknown error should still present a readable message.
+        //  An unknown error should still present a readable message.
         if (!errors.size) {
             errors.set('form', [
                 new Error(
@@ -185,26 +196,24 @@ const ProductFullDetail = props => {
         );
     // Error message for screen reader
     const cartActionContent = isSupportedProductType ? (
-        <section className={classes.actButton}>
-            <Button
-                data-cy="ProductFullDetail-addToCartButton"
-                disabled={isAddToCartDisabled}
-                aria-disabled={isAddToCartDisabled}
-                aria-label={
-                    isEverythingOutOfStock
-                        ? formatMessage({
-                              id: 'productFullDetail.outOfStockProduct',
-                              defaultMessage:
-                                  'This item is currently out of stock'
-                          })
-                        : ''
-                }
-                priority="high"
-                type="submit"
-            >
-                {cartCallToActionText}
-            </Button>
-        </section>
+        <Button
+            data-cy="ProductFullDetail-addToCartButton"
+            disabled={isAddToCartDisabled}
+            aria-disabled={isAddToCartDisabled}
+            aria-label={
+                isEverythingOutOfStock
+                    ? formatMessage({
+                          id: 'productFullDetail.outOfStockProduct',
+                          defaultMessage: 'This item is currently out of stock'
+                      })
+                    : ''
+            }
+            priority="high"
+            style={{ width: '100%' }}
+            type="submit"
+        >
+            {cartCallToActionText}
+        </Button>
     ) : (
         <div className={classes.unavailableContainer}>
             <Info />
@@ -242,136 +251,223 @@ const ProductFullDetail = props => {
                 onSubmit={handleAddToCart}
             >
                 <section className={classes.imageCarousel}>
+                    <Suspense fallback={null}>
+                        <div className={classes.wishlistInCarousel}>
+                            <WishlistButton {...wishlistButtonProps} iconOnly="true" />
+                        </div>
+                    </Suspense>
                     <Carousel images={mediaGalleryEntries} />
                 </section>
-                <section className={classes.title}>
-                    <h1
-                        aria-live="polite"
-                        className={classes.productName}
-                        data-cy="ProductFullDetail-productName"
-                    >
-                        {productDetails.name}
-                    </h1>
-                    <p
-                        data-cy="ProductFullDetail-productPrice"
-                        className={classes.productPrice}
-                    >
+                <div className="w-full">
+                    <section className={classes.title}>
+                        <h1
+                            aria-live="polite"
+                            className={classes.productName}
+                            data-cy="ProductFullDetail-productName"
+                        >
+                            {productDetails.name}
+                        </h1>
+                    </section>
+                    {/* <section className={classes.productDescription}>{shortDescription}</section> */}
+                    <section className={classes.productPrice}>
                         <Price
                             currencyCode={productDetails.price.currency}
                             value={productDetails.price.value}
                         />
-                    </p>
-                    {shortDescription}
-                </section>
-                <FormError
-                    classes={{
-                        root: classes.formErrors
-                    }}
-                    errors={errors.get('form') || []}
-                />
-                <section className={classes.options}>{options}</section>
-                <section className={classes.quantity}>
-                    <span
-                        data-cy="ProductFullDetail-quantityTitle"
-                        className={classes.quantityTitle}
-                    >
-                        <FormattedMessage
-                            id={'global.quantity'}
-                            defaultMessage={'Quantity'}
-                        />
-                    </span>
-                    <QuantityStepper
-                        classes={{ root: classes.quantityRoot }}
-                        min={1}
-                        message={errors.get('quantity')}
+                    </section>
+                    <ul className={classes.paymentMethods}>
+                        <li>
+                            <p>
+                                <FormattedMessage
+                                    id={'payment.tabbay'}
+                                    defaultMessage={
+                                        'Pay in 4 interest-free installments of {productPrice} SAR.'
+                                    }
+                                    values={{
+                                        productPrice: (
+                                            productDetails.price.value / 4
+                                        ).toFixed(2)
+                                    }}
+                                />
+                            </p>
+                            <div>
+                                <span>
+                                    <img src={tabbayIcon} alt="tabbay" />
+                                </span>
+                                <span>
+                                    <img src={infoIcon} alt="info" />
+                                </span>
+                            </div>
+                        </li>
+                        <li>
+                            <p>
+                                <FormattedMessage
+                                    id={'payment.tamara'}
+                                    defaultMessage={
+                                        'Pay in 4 interest-free installments of {productPrice} SAR.'
+                                    }
+                                    values={{
+                                        productPrice: (
+                                            productDetails.price.value / 4
+                                        ).toFixed(2)
+                                    }}
+                                />
+                            </p>
+                            <div>
+                                <span>
+                                    <img src={tamaraIcon} alt="tamara" />
+                                </span>
+                                <span>
+                                    <img src={infoIcon} alt="info" />
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <FormError
+                        classes={{
+                            root: classes.formErrors
+                        }}
+                        errors={errors.get('form') || []}
                     />
-                </section>
-                <section className={classes.actions}>
-                    {cartActionContent}
-                    <Suspense fallback={null}>
-                        <WishlistButton {...wishlistButtonProps} />
-                    </Suspense>
-                </section>
-                <section className={classes.description}>
-                    <span
-                        data-cy="ProductFullDetail-descriptionTitle"
-                        className={classes.descriptionTitle}
-                    >
-                        <FormattedMessage
-                            id={'productFullDetail.description'}
-                            defaultMessage={'Description'}
-                        />
-                    </span>
-                    <RichContent html={productDetails.description} />
-                </section>
-                <section className={classes.details}>
-                    <span
-                        data-cy="ProductFullDetail-detailsTitle"
-                        className={classes.detailsTitle}
-                    >
-                        <FormattedMessage
-                            id={'productFullDetail.details'}
-                            defaultMessage={'Details'}
-                        />
-                    </span>
-                    <CustomAttributes
-                        customAttributes={customAttributesDetails.list}
-                    />
-                </section>
+                    <section className={classes.options}>{options}</section>
+                    <div className={`flex gap-4 ${classes.section}`}>
+                        <section className={classes.quantity}>
+                            <QuantityStepper
+                                classes={{ root: classes.quantityRoot }}
+                                min={1}
+                                message={errors.get('quantity')}
+                            />
+                        </section>
+                        <section className={classes.actions}>
+                            {cartActionContent}
+                        </section>
+                    </div>
+
+                    <section className={classes.shippingInfo}>
+                        <div>
+                            <span>
+                                <img src={deliveryIcon} alt="delivery-icon" />
+                            </span>
+                            <span>
+                                <FormattedMessage
+                                    id={'deliveryService'}
+                                    defaultMessage={
+                                        'Delivery service within 4-7 working days'
+                                    }
+                                />
+                            </span>
+                        </div>
+                        <div>
+                            <span>
+                                <img src={refundIcon} alt="refund-icon" />
+                            </span>
+                            <span>
+                                <FormattedMessage
+                                    id={'returnService'}
+                                    defaultMessage={
+                                        'Easy returns within 14 days'
+                                    }
+                                />
+                            </span>
+                        </div>
+                    </section>
+                </div>
+
                 {pageBuilderAttributes}
             </Form>
+
+            <AccordionSectionForm>
+                <AccordionSectionForm.Section title="About the product">
+                    {productDetails?.shortDescription?.html ? (
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: productDetails.shortDescription.html
+                            }}
+                        />
+                    ) : (
+                        <p>No description available.</p>
+                    )}
+                </AccordionSectionForm.Section>
+
+                <AccordionSectionForm.Section title="Specifications">
+                    <Specifications
+                        sku={product?.sku}
+                        color={
+                            product?.configurable_options?.[0]?.values
+                                ?.map(val => val?.label)
+                                ?.join(', ') || 'N/A'
+                        }
+                        size={
+                            product?.configurable_options?.[1]?.values
+                                ?.map(val => val?.label)
+                                ?.join(', ') || 'N/A'
+                        }
+                    />
+                </AccordionSectionForm.Section>
+
+                <AccordionSectionForm.Section title="Warranty">
+                    <p>2 Years Warranty</p>
+                </AccordionSectionForm.Section>
+            </AccordionSectionForm>
+
+            <CmsBlockGroup identifiers={PRODUCT_SLIDER} />
+
+            <Reviews sku={product.sku} />
+
+            {/* <RelatedProducts products={product.related_products} /> */}
         </Fragment>
     );
 };
 
-ProductFullDetail.propTypes = {
-    classes: shape({
-        cartActions: string,
-        description: string,
-        descriptionTitle: string,
-        details: string,
-        detailsPageBuilder: string,
-        detailsPageBuilderList: string,
-        detailsTitle: string,
-        imageCarousel: string,
-        options: string,
-        productName: string,
-        productPrice: string,
-        quantity: string,
-        quantityTitle: string,
-        quantityRoot: string,
-        root: string,
-        title: string,
-        unavailableContainer: string
-    }),
-    product: shape({
-        __typename: string,
-        id: number,
-        stock_status: string,
-        sku: string.isRequired,
-        price: shape({
-            regularPrice: shape({
-                amount: shape({
-                    currency: string.isRequired,
-                    value: number.isRequired
-                })
-            }).isRequired
-        }).isRequired,
-        media_gallery_entries: arrayOf(
-            shape({
-                uid: string,
-                label: string,
-                position: number,
-                disabled: bool,
-                file: string.isRequired
-            })
-        ),
-        description: string,
-        short_description: shape({
-            html: string,
-            __typename: string
-        })
-    }).isRequired
-};
+// ProductFullDetail.propTypes = {
+//     classes: shape({
+//         cartActions: string,
+//         description: string,
+//         descriptionTitle: string,
+//         details: string,
+//         detailsPageBuilder: string,
+//         detailsPageBuilderList: string,
+//         detailsTitle: string,
+//         imageCarousel: string,
+//         options: string,
+//         productName: string,
+//         productPrice: string,
+//         quantity: string,
+//         quantityTitle: string,
+//         quantityRoot: string,
+//         root: string,
+//         title: string,
+//         unavailableContainer: string
+//     }),
+//     product: shape({
+//         __typename: string,
+//         id: number,
+//         stock_status: string,
+//         sku: string.isRequired,
+//         price: shape({
+//             regularPrice: shape({
+//                 amount: shape({
+//                     currency: string.isRequired,
+//                     value: number.isRequired
+//                 })
+//             }).isRequired
+//         }).isRequired,
+//         media_gallery_entries: arrayOf(
+//             shape({
+//                 uid: string,
+//                 label: string,
+//                 position: number,
+//                 disabled: bool,
+//                 file: string.isRequired
+//             })
+//         ),
+//         description: string,
+//         short_description: shape({
+//             html: string,
+//             __typename: string
+//         })
+//     }).isRequired
+// };
 
 export default ProductFullDetail;

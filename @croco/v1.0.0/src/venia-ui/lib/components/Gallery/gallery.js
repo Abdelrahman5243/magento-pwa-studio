@@ -5,7 +5,7 @@ import { useStyle } from '../../classify';
 import GalleryItem from './item';
 import GalleryItemShimmer from './item.shimmer';
 import defaultClasses from './gallery.module.css';
-import { useGallery } from '@magento/peregrine/lib/talons/Gallery/useGallery';
+import { useGallery } from '@croco/v1.0.0/src/peregrine/lib/talons/Gallery/useGallery';
 
 /**
  * Renders a Gallery of items. If items is an array of nulls Gallery will render
@@ -21,7 +21,7 @@ const Gallery = props => {
 
     const galleryItems = useMemo(
         () =>
-            items.map((item, index) => {
+            items?.map((item, index) => {
                 if (item === null) {
                     return <GalleryItemShimmer key={index} />;
                 }

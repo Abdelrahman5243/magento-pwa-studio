@@ -1,22 +1,17 @@
 .root {
     composes: root from '../clickable.module.css';
 
-    composes: border from global;
-    composes: border-solid from global;
-    composes: border-strong from global;
-    composes: h-[3rem] from global;
-    composes: min-w-[3rem] from global;
-    composes: px-2xs from global;
     composes: py-0 from global;
-    composes: rounded-sm from global;
     position: relative;
+    border: solid 1px #969696;
 }
 
 .root_selected {
-    composes: root;
-
-    composes: bg-gray-900 from global;
-    composes: text-white from global;
+    font-size: 18px;
+    font-family: var(--loew-medium);
+    font-weight: var(--loew-medium-500);
+    border-radius: 4px;
+    border: solid 1px #656565;
 }
 
 .root_focused {
@@ -43,4 +38,13 @@
     composes: after_border-swatch from global;
     composes: after_w-swatch from global;
     composes: after_-rotate-45 from global;
+    border: 1px dashed #969696 !important;
+}
+.imgSrc {
+    width: 100%;
+}
+
+.root_outOfStock::after,
+.root_selected_outOfStock::after {
+    border: 0;
 }

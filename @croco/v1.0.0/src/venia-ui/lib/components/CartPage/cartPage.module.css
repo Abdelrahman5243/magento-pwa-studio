@@ -1,17 +1,14 @@
 .root {
-    composes: max-w-screen-lg from global;
     composes: mx-auto from global;
     composes: my-0 from global;
-    composes: px-sm from global;
-
-    composes: lg_px-lg from global;
     composes: lg_py-md from global;
+    composes: lg_px-xs from global;
 }
 
 .body {
     composes: grid from global;
-    composes: gap-md from global;
-    grid-template-columns: 1fr 18rem;
+    grid-template-columns: 1.5fr 1fr;
+    column-gap: 24px !important;
     /* The summary grid item spans the entire right column. */
     grid-template-areas:
         'items summary'
@@ -21,7 +18,7 @@
 .heading_container {
     composes: gap-y-xs from global;
     composes: grid from global;
-    composes: mb-xs from global;
+    margin-bottom: 24px;
 }
 
 .heading {
@@ -37,31 +34,65 @@
 }
 
 .price_adjustments_container {
-    grid-area: adjustments;
-}
-
-.summary_container {
-    composes: h-full from global;
     grid-area: summary;
 }
 
-.summary_contents {
-    composes: sticky from global;
-    /*
-     * TODO: Use CSS Properties (variables) or something instead of hardcoding this.
-     *  - 3.5rem = min-height of nav header. See the "toolbar" class in header.css.
-     *  - 2rem = padding-top of the cart page.
-     */
-    composes: top-[5.5rem] from global; /* TODO @TW: review */
+.price_adjustments_container > div {
+    border: 1px solid hsl(var(--bright-gray));
+    border-radius: 8px 8px 0 0;
+    padding: 24px;
 }
 
-@media screen(-lg) {
-    .body {
-        /* Only one column in mobile view. */
-        grid-template-columns: 100%;
-        grid-template-areas:
-            'items'
-            'adjustments'
-            'summary';
-    }
+.emptyCartContain {
+    display: flex;
+    padding-top: 132px;
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.emptyCartContent {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 2rem;
+}
+.emptyCartContent > div:nth-child(2) {
+    padding-block: 46px;
+}
+.emptyCartContent > div:nth-child(2) img {
+    width: 113.62px;
+    height: auto;
+}
+
+.emptyCartTittle {
+    font-size: 32px;
+    color: hsl(var(--onyx));
+    font-weight: var(--loew-bold-700);
+    font-family: var(--loew-bold);
+}
+
+.emptyLinkButton {
+    background-color: hsl(var(--international-orange));
+    color: white;
+    text-align: center;
+    width: 387px;
+    height: 48px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.emptyLinkButton:hover {
+    background-color: hsl(var(--blood));
+}
+.emptyLinkButton > button {
+    color: hsl(var(--cultured));
+    font-size: 18px;
+    line-height: 18px;
+    font-weight: var(--loew-bold-700);
+    font-family: var(--loew-bold);
+    text-decoration: none;
 }

@@ -1,0 +1,16 @@
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+.row:nth-child(odd) {
+    background-color: rgba(228, 228, 228, 0.4);
+}
+.table_row {
+    padding: 8px;
+}
+
+.table_row_title {
+    composes: table_row;
+    font-weight: bold;
+}

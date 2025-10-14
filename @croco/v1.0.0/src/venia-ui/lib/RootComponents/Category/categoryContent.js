@@ -129,10 +129,12 @@ const CategoryContent = props => {
         <RichContent html={categoryDescription} />
     ) : null;
     const categoryCmsBlock = cmsBlock ? (
-        // <div className={classes.cmsBlock} dangerouslySetInnerHTML={{ __html: cmsBlock }} />
-        <RichContent html={cmsBlock} />
-    ) : null;
-
+        <div
+            className={classes.cmsBlock}
+            dangerouslySetInnerHTML={{ __html: cmsBlock }}
+        />
+    ) : // <RichContent html={cmsBlock} />
+    null;
 
     const shouldRenderCmsOnly = categoryDisplayMode === DISPLAY_MODE.PAGE;
     const shouldRenderProducts =
@@ -189,13 +191,26 @@ const CategoryContent = props => {
                     data-cy="CategoryContent-root"
                 >
                     <div className={classes.categoryHeader}>
-
                         {categoryDescriptionElement}
                         {/* CMS Block always after description if shown */}
                         {(shouldRenderCmsOnly || shouldRenderCmsWithProducts) &&
                             cmsBlockContent && (
                                 <RichContent html={cmsBlockContent} />
                             )}
+                        {cmsBlockContent ? (
+                            <div
+                                className={classes.categoryCmsBlock}
+                                dangerouslySetInnerHTML={{
+                                    __html: (() => {
+                                        const textarea = document.createElement(
+                                            'textarea'
+                                        );
+                                        textarea.innerHTML = cmsBlockContent;
+                                        return textarea.value;
+                                    })()
+                                }}
+                            />
+                        ) : null}
                     </div>
                     {shouldRenderProducts && (
                         <div className={classes.contentWrapper}>
@@ -224,7 +239,7 @@ const CategoryContent = props => {
                                     </div> */}
                                     <div className={classes.headerButtons}>
                                         {maybeFilterButtons}
-                                        
+
                                         {maybeSortButton}
                                     </div>
                                     {/* {maybeSortContainer} */}

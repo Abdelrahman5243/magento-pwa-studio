@@ -27,6 +27,7 @@ export const useWishlistPage = (props = {}) => {
         return (data && data.customer.wishlists) || [];
     }, [data]);
 
+
     const errors = useMemo(() => {
         return new Map([['getCustomerWishlistQuery', error]]);
     }, [error]);

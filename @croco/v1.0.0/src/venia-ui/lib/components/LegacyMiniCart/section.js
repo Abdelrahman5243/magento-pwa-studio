@@ -51,7 +51,7 @@ const Section = props => {
                 data-cy="LegacyMiniCart-Section-button"
             >
                 <Icon classes={iconClasses} size={16} src={iconSrc} />
-                {/* <span className={classes.text}>{text}</span> */}
+                <span className={classes.text}>{text}</span>
             </button>
         </div>
     );

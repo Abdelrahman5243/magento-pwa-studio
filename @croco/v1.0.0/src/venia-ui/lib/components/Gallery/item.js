@@ -5,7 +5,7 @@ import { string, number, shape } from 'prop-types';
 import { Link } from 'react-router-dom';
 import Price from '@magento/venia-ui/lib/components/Price';
 import { UNCONSTRAINED_SIZE_KEY } from '@magento/peregrine/lib/talons/Image/useImage';
-import { useGalleryItem } from '@magento/peregrine/lib/talons/Gallery/useGalleryItem';
+import { useGalleryItem } from '@croco/v1.0.0/src/peregrine/lib/talons/Gallery/useGalleryItem.js';
 import resourceUrl from '@magento/peregrine/lib/util/makeUrl';
 
 import { useStyle } from '../../classify';
@@ -51,14 +51,15 @@ const GalleryItem = props => {
     const { name, price_range, small_image, url_key, rating_summary } = item;
 
     const { url: smallImageURL } = small_image;
-    const productLink = resourceUrl(`/${url_key}${productUrlSuffix || ''}.html`);
+    const productLink = resourceUrl(
+        `/${url_key}${productUrlSuffix || ''}.html`
+    );
 
     const wishlistButton = wishlistButtonProps ? (
         <WishlistGalleryButton {...wishlistButtonProps} />
     ) : null;
-
     const addButton = isSupportedProductType ? (
-        <AddToCartButton item={item} urlSuffix={productUrlSuffix} />
+        <AddToCartButton item={item} urlSuffix={productLink} />
     ) : (
         <div className={classes.unavailableContainer}>
             <Info />
@@ -94,6 +95,7 @@ const GalleryItem = props => {
 
     return (
         <div data-cy="GalleryItem-root" className={classes.root} ref={itemRef}>
+            {wishlistButton}
             <Link
                 aria-label={name}
                 onClick={handleLinkClick}
@@ -127,11 +129,7 @@ const GalleryItem = props => {
                 <Price value={priceSourceValue} currencyCode={currencyCode} />
             </div>
 
-            <div className={classes.actionsContainer}>
-                {' '}
-                {addButton}
-                {wishlistButton}
-            </div>
+            <div className={classes.actionsContainer}> {addButton}</div>
         </div>
     );
 };

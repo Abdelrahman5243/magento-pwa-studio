@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { element, func, shape, string } from 'prop-types';
+import { bool, element, func, shape, string } from 'prop-types';
 import { Heart } from 'react-feather';
 import { useAddToListButton } from '@magento/peregrine/lib/talons/Wishlist/AddToListButton/useAddToListButton';
 import { useButton } from 'react-aria';
@@ -28,11 +28,23 @@ const AddToListButton = props => {
     const { buttonProps: ariaButtonProps } = useButton(buttonProps, buttonRef);
 
     const classes = useStyle(defaultClasses, props.classes);
-    const buttonClass = isSelected ? classes.root_selected : classes.root;
+    const buttonClass = props.iconOnly
+        ? isSelected
+            ? classes.iconOnly_selected
+            : classes.iconOnly
+        : isSelected
+        ? classes.root_selected
+        : classes.root;
 
     return (
-        <button ref={buttonRef} className={buttonClass} {...ariaButtonProps}>
-            {props.icon} {buttonText}
+        <button
+            ref={buttonRef}
+            className={buttonClass}
+            {...ariaButtonProps}
+            aria-label={buttonText}
+        >
+            {props.icon}
+            {!props.iconOnly ? ` ${buttonText}` : null}
         </button>
     );
 };
@@ -40,7 +52,8 @@ const AddToListButton = props => {
 export default AddToListButton;
 
 AddToListButton.defaultProps = {
-    icon: HeartIcon
+    icon: HeartIcon,
+    iconOnly: false
 };
 
 AddToListButton.propTypes = {
@@ -50,5 +63,6 @@ AddToListButton.propTypes = {
         root: string,
         root_selected: string
     }),
-    icon: element
+    icon: element,
+    iconOnly: bool
 };

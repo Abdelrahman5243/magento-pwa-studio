@@ -1,4 +1,11 @@
 .root {
     composes: gap-sm from global;
     composes: grid from global;
+    overflow-x: auto;
+    max-height: 523px;
+    scrollbar-width: none;
+}
+
+.root::-webkit-scrollbar {
+  display: none;
 }

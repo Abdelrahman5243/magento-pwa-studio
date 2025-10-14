@@ -5,7 +5,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { useSignInPage } from '@magento/peregrine/lib/talons/SignInPage/useSignInPage';
 import { useStyle } from '@magento/venia-ui/lib/classify';
 import { StoreTitle } from '@magento/venia-ui/lib/components/Head';
-import SignIn from '@magento/venia-ui/lib/components/SignIn';
+import SignIn from '../SignIn';
 
 import defaultClasses from './signInPage.module.css';
 
@@ -25,9 +25,10 @@ const SignInPage = props => {
             <h1 className={classes.header}>
                 <FormattedMessage
                     id="signInPage.header"
-                    defaultMessage="Sign In or Create Account"
+                    defaultMessage="Welcome to alsannat"
                 />
             </h1>
+
             <div className={classes.contentContainer}>
                 <SignIn {...signInProps} />
             </div>
